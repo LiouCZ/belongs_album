@@ -53,9 +53,8 @@ if (nav) {
     const selected = stampQuotes[lastQuoteIndex];
     const t = (value) => window.BelongsI18n?.t(value) ?? value;
     quoteText.textContent = `“${t(selected.text)}”`;
-    quoteSource.textContent = window.BelongsI18n?.english()
-      ? `Official archive: ${t(selected.title)} · ${selected.year}`
-      : `官方图文《${selected.title}》 · ${selected.year}`;
+    quoteSource.textContent = window.BelongsI18n?.t("官方图文《{title}》 · {date}", { title: t(selected.title), date: selected.year })
+      ?? `官方图文《${selected.title}》 · ${selected.year}`;
   }
   window.addEventListener("belongs:language-change", renderQuote);
   trigger.addEventListener("click", () => {

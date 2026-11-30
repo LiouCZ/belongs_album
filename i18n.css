@@ -57,20 +57,20 @@
 .is-exporting .language-control { display: none; }
 .is-exporting .vip-header-actions { display: none; }
 
-html[lang="en"] .brand-description-line { display: inline; }
-html[lang="en"] .brand-description-line + .brand-description-line::before { content: " "; }
-html[lang="en"] .brand-description { max-width: 720px; line-height: 1.65; }
-html[lang="en"] .reading-copy,
-html[lang="en"] .detail-caption,
-html[lang="en"] .story-source-body { overflow-wrap: anywhere; word-break: normal; line-height: 1.8; }
-html[lang="en"] .vip-hero h1,
-html[lang="en"] .brand-title,
-html[lang="en"] .brand-subtitle { letter-spacing: 0; overflow-wrap: anywhere; }
-html[lang="en"] .brand-closing-quote { letter-spacing: 0; }
-html[lang="en"] .pills label { max-width: 100%; }
-html[lang="en"] .pills label span { overflow-wrap: anywhere; white-space: normal; }
-html[lang="en"] .detail-spec-row { grid-template-columns: minmax(80px, 110px) minmax(0, 1fr); }
-html[lang="en"] .release-nav { flex-wrap: wrap; }
+:is(html[lang="en"], html[lang="ja"]) .brand-description-line { display: inline; }
+:is(html[lang="en"], html[lang="ja"]) .brand-description-line + .brand-description-line::before { content: " "; }
+:is(html[lang="en"], html[lang="ja"]) .brand-description { max-width: 720px; line-height: 1.65; }
+:is(html[lang="en"], html[lang="ja"]) .reading-copy,
+:is(html[lang="en"], html[lang="ja"]) .detail-caption,
+:is(html[lang="en"], html[lang="ja"]) .story-source-body { overflow-wrap: anywhere; word-break: normal; line-height: 1.8; }
+:is(html[lang="en"], html[lang="ja"]) .vip-hero h1,
+:is(html[lang="en"], html[lang="ja"]) .brand-title,
+:is(html[lang="en"], html[lang="ja"]) .brand-subtitle { letter-spacing: 0; overflow-wrap: anywhere; }
+:is(html[lang="en"], html[lang="ja"]) .brand-closing-quote { letter-spacing: 0; }
+:is(html[lang="en"], html[lang="ja"]) .pills label { max-width: 100%; }
+:is(html[lang="en"], html[lang="ja"]) .pills label span { overflow-wrap: anywhere; white-space: normal; }
+:is(html[lang="en"], html[lang="ja"]) .detail-spec-row { grid-template-columns: minmax(80px, 110px) minmax(0, 1fr); }
+:is(html[lang="en"], html[lang="ja"]) .release-nav { flex-wrap: wrap; }
 
 @media (min-width: 761px) {
   .vip-page:not(.rules-page) .vip-header-actions > .language-control { zoom: 1.53846154; }
@@ -83,17 +83,17 @@ html[lang="en"] .release-nav { flex-wrap: wrap; }
   .language-control { height: 44px; }
   .vip-header-actions { gap: 8px; margin-bottom: 24px; }
   .vip-header-actions .back-link, .vip-header-actions .rules-link { min-height: 44px; padding-inline: 10px; font-size: 12px; }
-  html[lang="en"] .album-navigation .site-nav { gap: 2px; }
-  html[lang="en"] .album-navigation .site-nav .top-link { padding-inline: 6px; font-size: 12px; }
-  html[lang="en"] .brand-description { font-size: 12px; }
-  html[lang="en"] .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html[lang="en"] .controls .search-wrap { grid-column: 1 / -1; }
-  html[lang="en"] .official-album .category-wrap { grid-column: 1 / -1; }
-  html[lang="en"] .detail-spec-row { grid-template-columns: 76px minmax(0, 1fr); }
-  html[lang="en"] .player-album .controls { grid-template-columns: minmax(0, 1fr) 100px; }
-  html[lang="en"] .player-album .controls .search-wrap { grid-column: auto; }
-  html[lang="en"] .vip-hero h1 { font-size: 22px; line-height: 1.35; }
-  html[lang="en"] .back-link, html[lang="en"] .rules-link { font-size: 11px; padding-inline: 8px; }
+  :is(html[lang="en"], html[lang="ja"]) .album-navigation .site-nav { gap: 2px; }
+  :is(html[lang="en"], html[lang="ja"]) .album-navigation .site-nav .top-link { padding-inline: 6px; font-size: 12px; }
+  :is(html[lang="en"], html[lang="ja"]) .brand-description { font-size: 12px; }
+  :is(html[lang="en"], html[lang="ja"]) .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(html[lang="en"], html[lang="ja"]) .controls .search-wrap { grid-column: 1 / -1; }
+  :is(html[lang="en"], html[lang="ja"]) .official-album .category-wrap { grid-column: 1 / -1; }
+  :is(html[lang="en"], html[lang="ja"]) .detail-spec-row { grid-template-columns: 76px minmax(0, 1fr); }
+  :is(html[lang="en"], html[lang="ja"]) .player-album .controls { grid-template-columns: minmax(0, 1fr) 100px; }
+  :is(html[lang="en"], html[lang="ja"]) .player-album .controls .search-wrap { grid-column: auto; }
+  :is(html[lang="en"], html[lang="ja"]) .vip-hero h1 { font-size: 22px; line-height: 1.35; }
+  :is(html[lang="en"], html[lang="ja"]) .back-link, :is(html[lang="en"], html[lang="ja"]) .rules-link { font-size: 11px; padding-inline: 8px; }
 }
 
 @media (max-width: 580px) {
@@ -101,6 +101,12 @@ html[lang="en"] .release-nav { flex-wrap: wrap; }
 }
 
 @media (max-width: 360px) {
-  html[lang="en"] .album-navigation .site-nav { gap: 0; }
-  html[lang="en"] .album-navigation .site-nav .top-link { padding-inline: 3px; font-size: 11px; }
+  :is(html[lang="en"], html[lang="ja"]) .album-navigation .site-nav { gap: 0; }
+  :is(html[lang="en"], html[lang="ja"]) .album-navigation .site-nav .top-link { padding-inline: 3px; font-size: 11px; }
+}
+
+@media (max-width: 680px) {
+  html[lang="ja"] .brand-contact-label { white-space: normal; }
+  html[lang="ja"] .album-navigation .site-nav { flex-wrap: wrap; }
+  html[lang="ja"] .album-navigation .site-nav .top-link { flex-shrink: 1; }
 }

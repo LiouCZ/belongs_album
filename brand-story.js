@@ -359,9 +359,9 @@ function renderSource(story) {
     const article = element("section", "story-source-section");
     const copy = element("div", "reading-copy");
     const text = section.text.split("\n").map((line) => t(line)).join("\n");
-    copy.innerHTML = window.BelongsReading.format(text, { id: story.id }).html;
+    copy.innerHTML = window.BelongsReading.format(text, { id: story.id, language: window.BelongsI18n?.language() || "zh", source: section.text }).html;
     const label = section.label.replace(/^(\d{4})年(\d{1,2})月(\d{1,2})日(?: · 片段 (\d+))?$/, (_, year, month, day, part) => {
-      if (!window.BelongsI18n?.english()) return section.label;
+      if (!window.BelongsI18n || window.BelongsI18n.language() === "zh") return section.label;
       const date = window.BelongsI18n.date(`${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`);
       return part ? t("{date} · 片段 {part}", { date, part }) : date;
     });
@@ -380,7 +380,7 @@ function openSource(story) {
 function matches(story) {
   const yearMatches = state.year === "all" || story.year === state.year;
   const fields = ["title", "topic", "summary", "quote", "kind", "date", "year"];
-  const text = fields.flatMap((field) => [story[field], englishField(story, field)]).join(" ").toLowerCase();
+  const text = fields.flatMap((field) => [window.BelongsI18n?.searchText(story[field]) ?? story[field], englishField(story, field)]).join(" ").toLowerCase();
   return yearMatches && text.includes(state.query);
 }
 

@@ -2727,7 +2727,7 @@
     },
     "caption": {
       "source": "人生这场旅程，知晓开头，却无从了解何时终结。\n意外、冲突、纷争、灾难突然来临，裹挟着巨大冲击，就像一块巨石，狠狠砸进每个人胸口。\n年少时可以放声大哭，高声呐喊，悲歌三首，或大醉一场。\n年长后，生活的百味，大概只能在心底独自品尝，反复咀嚼，直至消化。\n这大概就是越长大、越孤独的含义罢。\n我们和大家一样，都是这芸芸众生中的沧海一粟。\n而同理心，又让彼此之间的距离靠得那么近。\n投身这份事业的出发点，是希望我们的工作，能够让大家在这喧嚣世界中，寻得片刻安宁与慰藉。\n每缕情绪，都需要一个出口。每个心灵，都值得一个港湾。\n爱与疼痛，前路茫茫漫长。但行好事，坦然面对明天。\n十字架（羽翼主题）\nK戒（首次推出，约日码19-20）\nB戒（花朵与爱主题，日码13）\n莫比乌斯镯（鹰头，尺码M）\n银饼（羽翼点金、鹰雕）",
-      "en": "On life's journey, we know the beginning, but not when it will end.\nAccidents, conflict, disputes and disasters arrive suddenly, striking the heart like a great stone.\nWhen young, we might cry aloud, shout, sing sad songs or drink too much.\nAs we grow older, life's many flavors may have to be tasted, revisited and digested quietly within.\nPerhaps this is what it means to grow older and lonelier.\nLike you, we are a drop in the sea of humanity.\nYet empathy brings us close.\nWe began this work hoping it might help you find a moment of peace and comfort in a noisy world.\nEvery feeling needs an outlet. Every heart deserves a harbor.\nLove and pain, and a long, uncertain road ahead. Do good, and face tomorrow calmly.\nCross (wing theme)\nK ring (first release, approximately Japanese size 19–20)\nB ring (flowers and love theme, Japanese size 13)\nMobius bracelet (eagle head, size M)\nSilver disc (wing gold accent, eagle carving)"
+      "en": "On life's journey, we know the beginning, but not when it will end.\nAccidents, conflict, disputes and disasters arrive suddenly, striking the heart like a great stone.\nWhen young, we might cry aloud, shout, sing three sorrowful songs or get thoroughly drunk.\nAs we grow older, life's many flavors may have to be tasted, revisited and digested quietly within.\nPerhaps this is what it means to grow older and lonelier.\nLike you, we are a drop in the sea of humanity.\nYet empathy brings us close.\nWe began this work hoping it might help you find a moment of peace and comfort in a noisy world.\nEvery feeling needs an outlet. Every heart deserves a harbor.\nLove and pain, and a long, uncertain road ahead. Do good, and face tomorrow calmly.\nCross (wing theme)\nK ring (first release, approximately Japanese size 19–20)\nB ring (flowers and love theme, Japanese size 13)\nMobius bracelet (eagle head, size M)\nSilver disc (wing gold accent, eagle carving)"
     },
     "heading": {
       "source": "春天和大雨",
@@ -2745,7 +2745,7 @@
     },
     "caption": {
       "source": "每个人，无论处在何种位置，都该为这社会、这世界做点什么。\n有些事，总需要有人迈出第一步践行。\n就像玄奘，历经八十一难取回经文。\n我们作为手工工匠，当尽心尽力，做好自己的原创工作，保持作品纯洁且优质。\n好的银饰，应该能够抚慰每颗疲惫的心灵。\n品尝美味食物，阅读真挚文字，倾听动人音乐时会情不自禁地流泪，也许便是同样的道理。\n因为我们一直在寻找的，其实并不是物件本身，而是它所承载的美学、意义与情感。\n意即把它戴在胸前，捧在掌心，由内向外的那份喜悦与慰藉。\n希望Belongs的作品为大家带来暖暖的阳光。\n银饼L（羽翼点金、符结点金、鹰蛇主题）\n方牌（首次推出）\n羽翼（#25）\n鹰盾（羽翼点金）\n十字架S（十字架点金、符结点金）\n银饼M（马点金、马主题）",
-      "en": "Everyone, wherever they stand, should do something for society and the world.\nSome things need someone to take the first step.\nLike Xuanzang, enduring eighty-one trials to bring back the scriptures.\nAs craftspeople, we should do our original work wholeheartedly and keep the pieces honest and well made.\nGood silver jewelry should comfort a tired heart.\nPerhaps it is like the tears that come unbidden when tasting good food, reading sincere words or hearing moving music.\nWhat we have been looking for is not really the object itself, but the aesthetics, meaning and feeling it holds.\nThe joy and comfort that come from within when it is worn close to the heart or held in the palm.\nMay Belongs' pieces bring you warm sunlight.\nSilver disc L (Wings gold accent, Tally gold accent, eagle-and-snake theme)\nSquare tag (first release)\nWings (#25)\nEagle shield (wing gold accent)\nS Cross (cross gold accent, Tally gold accent)\nSilver disc M (horse gold accent, horse theme)"
+      "en": "Everyone, wherever they stand, should do something for society and the world.\nSome things need someone to take the first step.\nLike Xuanzang, enduring eighty-one trials to bring back the scriptures.\nAs craftspeople, we should do our original work wholeheartedly and keep the pieces honest and well made.\nGood silver jewelry should comfort a tired heart.\nPerhaps it is like the tears that come unbidden when tasting good food, reading sincere words or hearing moving music.\nWhat we have been looking for is not really the object itself, but the aesthetics, meaning and feeling it holds.\nThe joy and comfort that come from within when it is worn close to the heart or held in the palm.\nMay Belongs' pieces bring you warm sunlight.\nSilver disc L (wing gold accent, gold Tally accent, eagle-and-snake theme)\nSquare tag (first release)\nWings (#25)\nEagle shield (wing gold accent)\nCross S (cross gold accent, gold Tally accent)\nSilver disc M (horse gold accent, horse theme)"
     },
     "heading": {
       "source": "三月本该是春意盎然的时节， 但接踵而至的负面情形遮云蔽日，似乎要吞噬掉所有光明。",
@@ -2781,7 +2781,7 @@
     },
     "caption": {
       "source": "忘了是哪一天开始，但这是我们的第4年。\n2021.4.15，Belongs官方公众号开始运营。\n本篇是第77次发文。\n只是一串数字，而这个故事、这段旅程，才刚开始。\n人生或许短暂，或许漫长。生活必需品之外，有些东西支撑我们勇敢前行，并带来长久热情，走过那些白云苍狗。\n就像那转山的旅人，就像那朝圣的信徒，就像那攀爬的探险家，就像那激昂的歌者。\n也许很多人难以理解单纯而固执的坚持。\n但正是这样的精神指引着我们的双手，去完成每一件作品，让它们好一点，再好一点。\n一点点去完善、去提高，并走向远方那座高耸入云的山巅。\n希望透过它们，把这样的能量传递给大家。\n即使面对逆境，也不用怀疑生活，质问这个世界是否会好。\n因为心中有光。\n因为那些你爱的人，总是温柔得那么柔软。\n莫比乌斯镯（鹰首、羽翼、羽毛、符结点金、尺码M）\n鹰盾（风景、鹰首）\n银饼（羽翼点金、鹰刻）\n十字架（即兴制作）\n平打镯（羽翼刻、双点金、内刻、内直径约6.2cm、不含开口周长约16cm、开口约2.5cm）",
-      "en": "I have forgotten the day we began, but this is our fourth year.\nThe Belongs official WeChat channel began operating on April 15, 2021.\nThis is our seventy-seventh post.\nJust a string of numbers, while this story and this journey are only beginning.\nLife may be short or long. Beyond necessities, certain things help us move forward bravely and sustain our passion through its changes.\nLike a traveler circling a sacred mountain, a pilgrim, a climbing explorer or an impassioned singer.\nMany may find such simple, stubborn persistence hard to understand.\nBut this spirit guides our hands in completing every piece, making it a little better, and better again.\nImproving little by little, moving toward that distant peak above the clouds.\nWe hope to pass this energy on to you through the work.\nEven in adversity, there is no need to doubt life or ask whether the world can be good.\nThere is light within.\nAnd those you love are always so tender.\nMobius bracelet (eagle head, Wings, feather, Tally gold accent, size M)\nEagle shield (landscape, eagle head)\nSilver disc (wing gold accent, eagle engraving)\nCross (improvised piece)\nFlat-hammered bracelet (wing engraving, two gold accents, interior engraving; inner diameter approx. 6.2 cm, circumference excluding opening approx. 16 cm, opening approx. 2.5 cm)"
+      "en": "I have forgotten the day we began, but this is our fourth year.\nThe Belongs official WeChat channel began operating on April 15, 2021.\nThis is our seventy-seventh post.\nJust a string of numbers, while this story and this journey are only beginning.\nLife may be short or long. Beyond necessities, certain things help us move forward bravely and sustain our passion through its changes.\nLike a traveler circling a sacred mountain, a pilgrim, a climbing explorer or an impassioned singer.\nMany may find such simple, stubborn persistence hard to understand.\nBut this spirit guides our hands in completing every piece, making it a little better, and better again.\nImproving little by little, moving toward that distant peak above the clouds.\nWe hope to pass this energy on to you through the work.\nEven in adversity, there is no need to doubt life or ask whether the world can be good.\nThere is light within.\nAnd those you love are always so tender.\nMobius bracelet (eagle head, wings, feather, gold Tally accent, size M)\nEagle shield (landscape, eagle head)\nSilver disc (wing gold accent, eagle engraving)\nCross (improvised piece)\nFlat-hammered bracelet (wing engraving, two gold accents, interior engraving; inner diameter approx. 6.2 cm, circumference excluding opening approx. 16 cm, opening approx. 2.5 cm)"
     },
     "heading": {
       "source": "4、1、77和1001",
@@ -2835,7 +2835,7 @@
     },
     "caption": {
       "source": "时间好快，转眼2022已经走过三分之一。\n做了很多，又好像什么都没做。\n有时，在午夜的工作台前抬起头，感觉一切似真亦幻。\n可能生命和思想就是在这样的进程中不断填充，清空，轮回，红与蓝，周而复始。\n该面对的，就勇敢去面对。要做的事，就静下心细作。\n虔诚一点，真实一点。\n意义不在于做出什么作品，而是用它们把温暖且坚定的力量传递给每一位朋友身上。\n它们是精神、文化的载体，发出光芒的小太阳。\n好像有点强作深奥了，还是祝大家长假快乐吧。\n1 - 军牌（唐草金闪电、鹰首唐草刻）\n2 – 鹰盾（黄金包镶红色天然宝石）\n3 – K戒（唐草马主题，日码18）\n4 – 平打戒指（细唐草、约日码17-18）\n5 – 莫比乌斯镯（鹰首刻、金花卷叶、S码）\n6 – 三角饼（大点金、羽翼刻印、鹰刻）\n7 – 三角饼（羽翼点金、闪电、鹰刻）\n8 – 鹰头坠（唐草鹰主题、符结点金）\n9 – 羽翼（#26，黄金包镶绿色天然宝石）\n10 – 蛇饼套装（即兴制作，花蛇主题，配特制钩扣、链、珠）",
-      "en": "Time passes quickly: already a third of 2022 has gone.\nWe have done so much, and yet it feels as though we have done nothing.\nSometimes I look up from the workbench at midnight and everything seems both real and unreal.\nPerhaps life and thought are filled and emptied in this process, cycling through red and blue, over and over.\nFace what must be faced with courage. Settle the mind and attend carefully to what must be done.\nA little more devotion, a little more honesty.\nThe point is not what pieces we make, but how they carry warm, steadfast strength to every friend.\nThey carry spirit and culture, small suns giving off light.\nPerhaps we're trying a little too hard to sound profound. Better just to wish you a happy long holiday.\n1 - Dog tag (scrolling-vine gold lightning, eagle-head and scrolling-vine engraving)\n2 – Eagle shield (gold bezel-set red natural gemstone)\n3 – K ring (scrolling-vine and horse theme, Japanese size 18)\n4 – Flat-hammered ring (fine scrolling vines, approx. Japanese size 17–18)\n5 – Mobius bracelet (eagle-head engraving, gold flowers and scrolling leaves, size S)\n6 – Triangular disc (large gold accent, wing stamp, eagle engraving)\n7 – Triangular disc (wing gold accent, lightning, eagle engraving)\n8 - Eagle-head pendant (scrolling-vine and eagle theme, Tally gold accent)\n9 – Wings (#26, gold bezel-set green natural gemstone)\n10 – Snake disc set (improvised, flower-and-snake theme, with special hook clasp, chain and beads)"
+      "en": "Time passes quickly: already a third of 2022 has gone.\nWe have done so much, and yet it feels as though we have done nothing.\nSometimes I look up from the workbench at midnight and everything seems both real and unreal.\nPerhaps life and thought are filled and emptied in this process, cycling through red and blue, over and over.\nFace what must be faced with courage. Settle the mind and attend carefully to what must be done.\nA little more devotion, a little more honesty.\nThe point is not what pieces we make, but how they carry warm, steadfast strength to every friend.\nThey carry spirit and culture, small suns giving off light.\nPerhaps we're trying a little too hard to sound profound. Better just to wish you a happy long holiday.\n1 - Dog tag (scrolling-vine gold lightning, eagle-head and scrolling-vine engraving)\n2 – Eagle shield (gold bezel-set red natural gemstone)\n3 – K ring (scrolling-vine and horse theme, Japanese size 18)\n4 – Flat-hammered ring (fine scrolling vines, approx. Japanese size 17–18)\n5 – Mobius bracelet (eagle-head engraving, gold flowers and scrolling leaves, size S)\n6 – Triangular disc (large gold accent, wing stamp, eagle engraving)\n7 – Triangular disc (wing gold accent, lightning, eagle engraving)\n8 – Eagle-head pendant (scrolling-vine and eagle theme, gold Tally accent)\n9 – Wings (#26, gold bezel-set green natural gemstone)\n10 – Snake disc set (improvised, flower-and-snake theme, with special hook clasp, chain and beads)"
     },
     "heading": {
       "source": "进程、思考、生命、意味",
@@ -2907,7 +2907,7 @@
     },
     "caption": {
       "source": "为什么要坚持，这是个问题。\n物质富足、娱乐盛行的现代社会，有足够多的诱因，让人选择舒适安逸的生活。\n艺术源于生活，又高于生活。它从凡间脱胎而出，却又超越世俗。\n世界手工银饰地图中，属于这片东方大陆的那盏灯，应该有人去点燃，让它发光发热。\n这是0到1的变化，这是一段漫长、艰辛却也喜悦的旅程。\n这需要点滴积累、投入、创作，不容虚假。\n坚持不懈才能开辟新的道路，收获属于自己的果实。\n坚持、不妥协、努力创作，才是艺术家真正的责任和使命。\n说明：\n*请大家按优先选择顺序编辑编码并发送至官方微信。\n*发送单条编码即可，请勿重复发送。\n本期内容：\n1 – K戒（唐草卷叶、金花、点金、日码21）\n2 – 银饼（特制符结点金、唐草蛇主题刻）\n3 – 银饼（长条形、羽翼刻印、鹰闪电刻）\n4 – 鹰首坠（点金、羽毛刻）",
-      "en": "Why persist? That is a question.\nAn affluent modern society full of entertainment offers plenty of reasons to choose an easy, comfortable life.\nArt comes from life yet reaches beyond it, born in the everyday but not confined to it.\nOn the world's map of handmade silver, someone should light the lamp belonging to this Eastern land and let it give light and warmth.\nThis is a change from 0 to 1: a long, difficult yet joyful journey.\nIt takes gradual accumulation, commitment and creation; there is no room for pretense.\nOnly persistence can open a new path and bring a harvest of our own.\nTo persist, refuse compromise and keep creating is an artist's true responsibility and calling.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account.\n*Send one code message only. Please do not repeat it.\nIn this release:\n1 – K ring (scrolling vines and leaves, gold flower, gold accent, Japanese size 21)\n2 - Silver disc (special Tally gold accent, scrolling-vine and snake engraving)\n3 – Silver disc (elongated form, wing stamp, eagle-and-lightning engraving)\n4 – Eagle-head pendant (gold accent, feather engraving)"
+      "en": "Why persist? That is a question.\nAn affluent modern society full of entertainment offers plenty of reasons to choose an easy, comfortable life.\nArt comes from life yet reaches beyond it, born in the everyday but not confined to it.\nOn the world's map of handmade silver, someone should light the lamp belonging to this Eastern land and let it give light and warmth.\nThis is a change from 0 to 1: a long, difficult yet joyful journey.\nIt takes gradual accumulation, commitment and creation; there is no room for pretense.\nOnly persistence can open a new path and bring a harvest of our own.\nTo persist, refuse compromise and keep creating is an artist's true responsibility and calling.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account.\n*Send one code message only. Please do not repeat it.\nIn this release:\n1 – K ring (scrolling vines and leaves, gold flower, gold accent, Japanese size 21)\n2 – Silver disc (special gold Tally accent, scrolling-vine and snake engraving)\n3 – Silver disc (elongated form, wing stamp, eagle-and-lightning engraving)\n4 – Eagle-head pendant (gold accent, feather engraving)"
     },
     "heading": {
       "source": "坚持的意义",
@@ -2979,7 +2979,7 @@
     },
     "caption": {
       "source": "因为在你那里有生命的泉源，在你的光中，我们必得见光。——《诗篇36:9》\n又有一大鹰，翅膀大，羽毛多。这葡萄树从栽种的畦中向这鹰弯过根来，发出枝子，好得它的浇灌。——《以西结书17:7》\n光，源自创世之初，无处不在，自由穿行、恬然遨游、遍及宇宙，为每个角落带来温暖。\n我们本能地畏惧黑暗，也许是因为潜意识深处与生俱来对光的向往和崇拜。\n完全张开的羽翼，满满庄严、神圣、生命、活力之感，让人内心坚强、带着勇气面对生活。\n手工银饰独一无二的魅力，关乎于它所承载的意义、传递的精神，以及在我们心中激起的共鸣。\n于是，Belongs把它们一一呈现给你。\n有光，所以明亮；有翼，所以远翔。\n说明：\n*请大家按优先选择顺序编辑编码并发送至官方微信，位数不限。\n*发送单条编码消息之后，请大家耐心等待。请勿连续发送消息反复询问，因为这将造成工作混乱、进展缓慢。\n*完成支付即代表确认购买。\n本期内容：\n1 – 银饼（光之翼、唐草信使鹰背刻）\n2 – K戒（光之翼、符结点银、条形点金、日码17.5）\n3 – 平打手镯（特制羽翼点金、羽毛点金、唐草花内刻；不含开口周长153mm，开口处27mm）\n4 – 鹰盾（光之翼、全鹰背刻）",
-      "en": "For with you is the fountain of life; in your light we shall see light. - Psalm 36:9\nThere was another great eagle, with great wings and many feathers. The vine bent its roots toward this eagle and sent out branches from its planting bed, seeking water from it. - Ezekiel 17:7\nLight has been here since creation: everywhere, moving freely and quietly through the universe, warming every corner.\nPerhaps our instinctive fear of darkness comes from an inborn longing and reverence for light.\nFully spread wings suggest solemnity, the sacred, life and vitality, strengthening the heart to face life with courage.\nThe unique appeal of handmade silver lies in the meaning it holds, the spirit it conveys and the response it stirs within us.\nBelongs presents these to you, one by one.\nLight lets us shine; wings let us fly far.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 – Silver disc (Wings of Light, scrolling-vine messenger eagle engraved on back)\n2 - K ring (Wings of Light, Tally silver accent, bar-shaped gold accent, Japanese size 17.5)\n3 – Flat-hammered bracelet (special wing gold accent, feather gold accent, scrolling-vine and flower interior engraving; circumference excluding opening 153 mm, opening 27 mm)\n4 – Eagle shield (Wings of Light, full eagle engraved on back)"
+      "en": "For with you is the fountain of life; in your light we shall see light. - Psalm 36:9\nThere was another great eagle, with great wings and many feathers. The vine bent its roots toward this eagle and sent out branches from its planting bed, seeking water from it. - Ezekiel 17:7\nLight has been here since creation: everywhere, moving freely and quietly through the universe, warming every corner.\nPerhaps our instinctive fear of darkness comes from an inborn longing and reverence for light.\nFully spread wings suggest solemnity, the sacred, life and vitality, strengthening the heart to face life with courage.\nThe unique appeal of handmade silver lies in the meaning it holds, the spirit it conveys and the response it stirs within us.\nBelongs presents these to you, one by one.\nLight lets us shine; wings let us fly far.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 – Silver disc (Wings of Light, scrolling-vine messenger eagle engraved on back)\n2 – K ring (Wings of Light, silver Tally accent, bar-shaped gold accent, Japanese size 17.5)\n3 – Flat-hammered bracelet (special wing gold accent, feather gold accent, scrolling-vine and flower interior engraving; circumference excluding opening 153 mm, opening 27 mm)\n4 – Eagle shield (Wings of Light, full eagle engraved on back)"
     },
     "heading": {
       "source": "光之翼",
@@ -2997,7 +2997,7 @@
     },
     "caption": {
       "source": "世界上的一切美好，都源于对女性的爱。\n这世界始终都是阴阳调和、男女平等的。女性的感性、坚韧、勤劳、付出与坚持，正是人类社会的构建基石。\n我们从母系社会繁衍兴盛，走向现代文明，在这个过程中女性作出了不可磨灭的贡献。因此，我们理应比蛮荒时代更加懂得如何尊重女性、关爱女性、保护女性。\n任何行业，任何领域，都有女性在默默付出，散发光热。\nBelongs每一件作品，从设计到最终完成的数十个环节，也都有女性的亲力亲为。\n我们以这些作品，对女性致以最高的致意。\n说明：\n*本期仅限女性玩家本人选购。\n本期内容：\n1 – 银饼1（S银饼、金花、花朵主题背刻）\n2 – 银饼2（M银饼、金银叠层花、芍药花背刻）\n3 – 平打手镯（双金花、细唐草刻、花朵主题内刻；女性专用尺码及外形；不含开口周长14.3cm，开口处2cm）\n4 – B戒（符结点金、花朵细唐草刻、日码8码、美码4.5码）\n5 – 十字架S（金花苞卷叶、花朵细唐草刻）",
-      "en": "Everything beautiful in the world comes from love for women.\nThis world has always held a balance of yin and yang and equality between women and men. Women's sensitivity, resilience, hard work, giving and persistence are the foundations of human society.\nWe grew and flourished from matriarchal societies into modern civilization, a process in which women made indelible contributions. We should therefore understand better than in primitive times how to respect, care for and protect women.\nIn every profession and field, women work quietly and give light and warmth.\nWomen take a hands-on part in the dozens of stages of every Belongs piece, from design to completion.\nWith these pieces, we offer women our highest regard.\nNotes:\n*This release is available only to women collectors purchasing for themselves.\nIn this release:\n1 – Silver disc 1 (silver disc S, gold flower, floral engraving on back)\n2 – Silver disc 2 (silver disc M, layered gold-and-silver flower, peony engraving on back)\n3 – Flat-hammered bracelet (two gold flowers, fine scrolling-vine engraving, floral interior engraving; shape and size for women; circumference excluding opening 14.3 cm, opening 2 cm)\n4 - B ring (Tally gold accent, flower and fine scrolling-vine engraving, Japanese size 8, US size 4.5)\n5 - S Cross (gold flower bud and scrolling leaves, flower and fine scrolling-vine engraving)"
+      "en": "Everything beautiful in the world comes from love for women.\nThis world has always held a balance of yin and yang and equality between women and men. Women's sensitivity, resilience, hard work, giving and persistence are the foundations of human society.\nWe grew and flourished from matriarchal societies into modern civilization, a process in which women made indelible contributions. We should therefore understand better than in primitive times how to respect, care for and protect women.\nIn every profession and field, women work quietly and give light and warmth.\nWomen take a hands-on part in the dozens of stages of every Belongs piece, from design to completion.\nWith these pieces, we offer women our highest regard.\nNotes:\n*This release is available only to women collectors purchasing for themselves.\nIn this release:\n1 – Silver disc 1 (silver disc S, gold flower, floral engraving on back)\n2 – Silver disc 2 (silver disc M, layered gold-and-silver flower, peony engraving on back)\n3 – Flat-hammered bracelet (two gold flowers, fine scrolling-vine engraving, floral interior engraving; shape and size for women; circumference excluding opening 14.3 cm, opening 2 cm)\n4 – B ring (gold Tally accent, flower and fine scrolling-vine engraving, Japanese size 8 / US size 4.5)\n5 - S Cross (gold flower bud and scrolling leaves, flower and fine scrolling-vine engraving)"
     },
     "heading": {
       "source": "伊甸园的芬芳",
@@ -3069,7 +3069,7 @@
     },
     "caption": {
       "source": "在复古银饰的世界中，各类经典元素与设计早已深入人心。\n但国银始终要脱离其他，开辟出一条全然不同的道路，一条属于自己的道路。\n这也许就是所谓的潮流。\n在Belongs，制银并不只是简单的制作。\n构思、设计、备料、试作等等繁琐工序一一铺开，直至最终出品。\n每项工作都会消耗大量时间与精力。\n手作银饰，远不止手作。更确切地说，我们认为它属于艺术创作的范畴。\n所以Belongs一直走在创作的路上。\n体验到独一无二的专属感，大家才会对作品本身产生情感认同。\n这可能是大家所说的“银饰的温度”。\n金银有价，情感无价，艺术无价。\n我们相信这才是手作银饰的真正魅力所在。\n说明：\n*请大家按优先选择顺序编辑编码并发送至官方微信，位数不限。\n*发送单条编码消息之后，请大家耐心等待。请勿连续发送消息反复询问，因为这将造成工作混乱、进展缓慢。\n*完成支付即代表确认购买。\n本期内容：\n1 – 鹰首（金眼、飞翔鹰背刻、符结大点银）\n2 – 鹰盾（原石金包镶、云层光晕背刻）\n3 – 莫比乌斯镯（M码、光之鹰元素）",
-      "en": "In vintage silver jewelry, classic motifs and designs have long been familiar.\nYet Chinese silver jewelry must find a path distinct from others, a path of its own.\nPerhaps that is what a new movement means.\nAt Belongs, silversmithing is not simply production.\nIdeas, design, material preparation, trials and many other demanding stages unfold before the final piece.\nEach stage takes considerable time and energy.\nHandmade silver is far more than handwork. More precisely, we see it as artistic creation.\nSo Belongs continues on a creative path.\nOnly through a sense of something uniquely one's own can a wearer form an emotional connection to a piece.\nPerhaps this is what people mean by the warmth of silver jewelry.\nGold and silver have a price. Feeling and art are beyond price.\nWe believe this is its true appeal.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 - Eagle head (gold eye, flying eagle engraved on the back, large Tally silver accent)\n2 – Eagle shield (gold bezel-set rough stone, clouds and halo engraved on back)\n3 – Mobius bracelet (size M, Eagle of Light motifs)"
+      "en": "In vintage silver jewelry, classic motifs and designs have long been familiar.\nYet Chinese silver jewelry must find a path distinct from others, a path of its own.\nPerhaps that is what a new movement means.\nAt Belongs, silversmithing is not simply production.\nIdeas, design, material preparation, trials and many other demanding stages unfold before the final piece.\nEach stage takes considerable time and energy.\nHandmade silver is far more than handwork. More precisely, we see it as artistic creation.\nSo Belongs continues on a creative path.\nOnly through a sense of something uniquely one's own can a wearer form an emotional connection to a piece.\nPerhaps this is what people mean by the warmth of silver jewelry.\nGold and silver have a price. Feeling and art are beyond price.\nWe believe this is its true appeal.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 – Eagle head (gold eyes, flying eagle engraved on back, large silver Tally accent)\n2 – Eagle shield (gold bezel-set rough stone, clouds and halo engraved on back)\n3 – Mobius bracelet (size M, Eagle of Light motifs)"
     },
     "heading": {
       "source": "持续创作",
@@ -3087,7 +3087,7 @@
     },
     "caption": {
       "source": "闪电，这种大气放电现象，在古今中外文化中占据着重要地位。\n它与雷鸣形成的连锁效应兼具力量感与艺术感。\n那是一瞬，亦是永恒。\n电闪雷鸣，让人清醒认识到宇宙和自然的宏大，以及自身的渺小。\n它像大自然的警告话语，也像盖亚在展示她的无所不能。\n从前，人们把它雕刻在图腾上，表达对自然之力的崇拜。\n现在，我们把它创作在银饰上，带给大家勇气与希望。\n尊重生命、敬畏自然、勇敢前行。\n配乐：The Last Sighs Of The Wind乐队作品《Thunder In Everyone Of Us》\n说明：\n*请大家按优先选择顺序编辑编码并发送至官方微信，位数不限。\n*发送单条编码消息之后，请大家耐心等待。请勿连续发送消息反复询问，因为这将造成工作混乱、进展缓慢。\n*完成支付即代表确认购买。\n本期内容：\n1 – 银饼（唐草闪电、衔尾蛇背刻）\n2 – 平打手镯（唐草闪电、光之鹰、花朵内刻、尺码M）\n3 – 十字架L（唐草闪电、羽翼点金、符结点金、羽翼鹰刻）\n4 – 带扣领结（即兴品、唐草卷叶点金古币扣、配皮绳、小羽、银珠若干）",
-      "en": "Lightning, an atmospheric discharge, has an important place in cultures across time and the world.\nIts interplay with thunder has both force and artistry.\nA moment, and an eternity.\nLightning and thunder make us aware of the vastness of the universe and nature, and our own smallness.\nLike a warning from nature, or Gaia showing her omnipotence.\nPeople once carved it into totems to express reverence for nature's forces.\nNow we create it in silver, to bring courage and hope.\nRespect life, revere nature and go forward with courage.\nMusic: \"Thunder In Everyone Of Us\" by The Last Sighs Of The Wind\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 – Silver disc (scrolling-vine lightning, ouroboros engraved on back)\n2 – Flat-hammered bracelet (scrolling-vine lightning, Eagle of Light, floral interior engraving, size M)\n3 - L Cross (scrolling-vine lightning, Wings gold accent, Tally gold accent, Wings and eagle engraving)\n4 – Clasp bolo tie (improvised; antique-coin clasp with scrolling-leaf gold accent, leather cord, small feather and assorted silver beads)"
+      "en": "Lightning, an atmospheric discharge, has an important place in cultures across time and the world.\nIts interplay with thunder has both force and artistry.\nA moment, and an eternity.\nLightning and thunder make us aware of the vastness of the universe and nature, and our own smallness.\nLike a warning from nature, or Gaia showing her omnipotence.\nPeople once carved it into totems to express reverence for nature's forces.\nNow we create it in silver, to bring courage and hope.\nRespect life, revere nature and go forward with courage.\nMusic: \"Thunder In Everyone Of Us\" by The Last Sighs Of The Wind\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 – Silver disc (scrolling-vine lightning, ouroboros engraved on back)\n2 – Flat-hammered bracelet (scrolling-vine lightning, Eagle of Light, floral interior engraving, size M)\n3 – Cross L (scrolling-vine lightning, wing gold accent, gold Tally accent, wing and eagle engraving)\n4 – Clasp bolo tie (improvised; antique-coin clasp with scrolling-leaf gold accent, leather cord, small feather and assorted silver beads)"
     },
     "heading": {
       "source": "划破长空",
@@ -3123,7 +3123,7 @@
     },
     "caption": {
       "source": "夏日炎炎，无情灼烧一切。\n这样的夏天，Belongs已经经历了数个。\n但没有一个，像这个夏天那般沉重。\n因为我们真切感受到各位的支持与期盼，也清晰了解自己背负的使命与责任。\n作为一个中国本土原创品牌，Belongs未来要去向何处。\n在时代的大浪中，Belongs将蜕化成何种样貌。\nBelongs能通过作品为大家、为社会带来些什么。\n这些问题萦绕在我们的心头，再转化为工作的方向和动力。\n完全理解大家对作品的期待，但对我们而言，其他工作远远重于发售。\nBelongs仍处在发展早期，前路漫漫，我们必须把大部分精力投入到创作本身。\n让Belongs的专属印记更加强烈、更加鲜明。\n艺术工作需要时间来赋予创意和灵感。\n无论如何，艺术都不应该因为时代节奏而变得肤浅且快餐化。\n所以我们用心唱给你们听，这首夏日衷曲。\n说明：\n*请大家按优先选择顺序编辑编码并发送至官方微信，位数不限。\n*发送单条编码消息之后，请大家耐心等待。请勿连续发送消息反复询问，因为这将造成工作混乱、进展缓慢。\n*完成支付即代表确认购买。\n本期内容：\n1 – S银饼（花朵卷叶、金环、背刻）\n2 – 马首坠（金缰绳、背刻）\n3 – 方牌（双蛇金花镶嵌主题、点金、背刻）\n4 – 别针A（银花金蕊卷叶）\n5 – 别针B（银花金蕊卷叶）\n6 – 耳钉A（符结、18K黄金）\n7 – 耳钉B（沙漏、18K玫瑰金）",
-      "en": "The fierce summer heat scorches everything.\nBelongs has lived through several summers like this.\nBut none has felt as heavy as this one.\nWe truly feel your support and hopes, and clearly understand the responsibility we carry.\nWhere should Belongs go as an original Chinese brand?\nWhat will it become amid the great waves of its time?\nWhat can its pieces bring to you and to society?\nThese questions stay with us, becoming direction and motivation for the work.\nWe understand your anticipation for new pieces, but for us, other work matters much more than releases.\nBelongs is still in its early development. The road is long, and most of our energy must go into creating itself.\nMaking the Belongs signature stronger and clearer.\nArtistic work needs time for ideas and inspiration.\nArt should never become shallow or disposable simply to match the pace of an age.\nSo we offer you this summer reflection from the heart.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 – Silver disc S (flowers and scrolling leaves, gold ring, back engraving)\n2 – Horse-head pendant (gold bridle, back engraving)\n3 – Square tag (two snakes and inset gold flower theme, gold accent, back engraving)\n4 – Pin A (silver flower, gold center, scrolling leaves)\n5 – Pin B (silver flower, gold center, scrolling leaves)\n6 - Stud earrings A (Tally, 18K gold)\n7 – Stud earrings B (hourglass, 18K rose gold)"
+      "en": "The fierce summer heat scorches everything.\nBelongs has lived through several summers like this.\nBut none has felt as heavy as this one.\nWe truly feel your support and hopes, and clearly understand the responsibility we carry.\nWhere should Belongs go as an original Chinese brand?\nWhat will it become amid the great waves of its time?\nWhat can its pieces bring to you and to society?\nThese questions stay with us, becoming direction and motivation for the work.\nWe understand your anticipation for new pieces, but for us, other work matters much more than releases.\nBelongs is still in its early development. The road is long, and most of our energy must go into creating itself.\nMaking the Belongs signature stronger and clearer.\nArtistic work needs time for ideas and inspiration.\nArt should never become shallow or disposable simply to match the pace of an age.\nSo we offer you this summer reflection from the heart.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 – Silver disc S (flowers and scrolling leaves, gold ring, back engraving)\n2 – Horse-head pendant (gold bridle, back engraving)\n3 – Square tag (two snakes and inset gold flower theme, gold accent, back engraving)\n4 – Pin A (silver flower, gold center, scrolling leaves)\n5 – Pin B (silver flower, gold center, scrolling leaves)\n6 – Stud earrings A (Tally, 18K gold)\n7 – Stud earrings B (hourglass, 18K rose gold)"
     },
     "heading": {
       "source": "夏日衷曲",
@@ -3141,7 +3141,7 @@
     },
     "caption": {
       "source": "你说，时间也会有尽头。\n那里隐藏着宇宙的真相。\n春夏万物生长，秋冬大地苍茫。\n生命从泥土中迸发，生于彷徨，终于凄凉。\n欢乐、痛苦、战争、平安。\n辉煌、暗淡、得意、伤感。\n有人高唱着欢快的乐章，迎接朝气蓬勃的新生。\n有人低吟起幽暗的离歌，悼念最后的乌托邦。\n生命与死亡，一线之隔。\n混沌般美丽，令人神往。\n有人说，生如夏花之绚烂，死若秋叶般静美。\n而我说，那无尽的永恒，仿佛就在这生死之间。\n像极了我们出生、相遇、欢笑，然后挥手作别。\n这样的轮回，似是造物主设定的宇宙法则，绝无毫厘之差。\n冰川在融化，江河奔涌流向大海。\n鱼儿在遨游，水中感受四季更迭。\n田野里的小麦，垂下它高昂的头颅。\n山坡上的野花，凋谢之后又在怒放。\n一切周而复始，生生不息。\n配乐来自乐队April Rain作品《Waiting for Sunrise》。\n说明：\n*请大家按优先选择顺序编辑编码并发送至官方微信，位数不限。\n*发送单条编码消息之后，请大家耐心等待。请勿连续发送消息反复询问，因为这将造成工作混乱、进展缓慢。\n*完成支付即代表确认购买。\n本期内容：\n1 – L银饼（符结点金、蛇骨刻）\n2 – 莫比乌斯镯（符结点金、金花、蛇骨刻、尺码M）\n3 – 平打戒指（金花、蛇骨刻、日码15.5）",
-      "en": "You say that time, too, has an end.\nThere lies the truth of the universe.\nLife grows in spring and summer; the earth lies vast in autumn and winter.\nLife bursts from the soil, born in uncertainty and ending in desolation.\nJoy, pain, war, peace.\nSplendor, dimness, pride, sorrow.\nSome sing joyfully to welcome vigorous new life.\nOthers murmur dark songs of parting, mourning the last utopia.\nLife and death, a line apart.\nBeautiful as chaos, drawing us in.\nSome say: live as brilliantly as summer flowers, die as quietly as autumn leaves.\nI say that endless eternity seems to lie between life and death.\nMuch like our being born, meeting, laughing, then waving goodbye.\nSuch cycles seem like a law of the universe set by the creator, without the slightest deviation.\nGlaciers melt; rivers rush toward the sea.\nFish swim, feeling the seasons change in the water.\nWheat in the fields lowers its once-proud head.\nWildflowers on the hillside wither, then bloom again.\nEverything returns in cycles; life continues.\nMusic: \"Waiting for Sunrise\" by April Rain.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 - Silver disc L (Tally gold accent, Serpent Bone engraving)\n2 - Mobius bracelet (Tally gold accent, gold flower, Serpent Bone engraving, size M)\n3 - Flat-hammered ring (gold flower, Serpent Bone engraving, Japanese size 15.5)"
+      "en": "You say that time, too, has an end.\nThere lies the truth of the universe.\nLife grows in spring and summer; the earth lies vast in autumn and winter.\nLife bursts from the soil, born in uncertainty and ending in desolation.\nJoy, pain, war, peace.\nSplendor, dimness, pride, sorrow.\nSome sing joyfully to welcome vigorous new life.\nOthers murmur dark songs of parting, mourning the last utopia.\nLife and death, a line apart.\nBeautiful as chaos, drawing us in.\nSome say: live as brilliantly as summer flowers, die as quietly as autumn leaves.\nI say that endless eternity seems to lie between life and death.\nMuch like our being born, meeting, laughing, then waving goodbye.\nSuch cycles seem like a law of the universe set by the creator, without the slightest deviation.\nGlaciers melt; rivers rush toward the sea.\nFish swim, feeling the seasons change in the water.\nWheat in the fields lowers its once-proud head.\nWildflowers on the hillside wither, then bloom again.\nEverything returns in cycles; life continues.\nMusic: \"Waiting for Sunrise\" by April Rain.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 – Silver disc L (gold Tally accent, snake-bone engraving)\n2 – Mobius bracelet (gold Tally accent, gold flower, snake-bone engraving, size M)\n3 - Flat-hammered ring (gold flower, Serpent Bone engraving, Japanese size 15.5)"
     },
     "heading": {
       "source": "生死之间",
@@ -3159,7 +3159,7 @@
     },
     "caption": {
       "source": "起初，混沌。\n一念之间，空间膨胀，宇宙形成。\n可见、不可见的点、线、面，千千万，数不尽。\n天地万物，山川湖泊，一棱一角，一撇一直。\n于是万物有了形状，也被赋予了性格。\n刚直、圆滑、锐利、平缓。\n我们惊叹于大自然的鬼斧神工，在无数形状构建的世界中浮沉。\n偶尔也会感叹，这一切如此奇妙，又如此美好。\n或许，几何之奥妙，正是宇宙法则的日常体现。\n所谓灵感，也不过宇宙知识的偶然闪回。\n既然如此，那就把它呈现在银饰上罢。\n让这方寸之间，也拥有一片天，一块地。\n说明：\n*请大家按优先选择顺序编辑编码并发送至官方微信，位数不限。\n*发送单条编码消息之后，请大家耐心等待。请勿连续发送消息反复询问，因为这将造成工作混乱、进展缓慢。\n*完成支付即代表确认购买。\n本期内容：\n1 – 银饼L（手工金马首、马主题背刻）\n2 – 平打手镯（双花刻、内刻、内直径6.7cm、不含开口周长16cm、开口处3cm）\n3 – K戒（三花主题、日码21）\n4 – 十字架L（原石黄金镶嵌、符结点金）\n5 – 鹰首（金眼、主题雕刻、远翔鹰背点金）",
-      "en": "In the beginning, chaos.\nIn a thought, space expanded and the universe took form.\nVisible and invisible points, lines and planes, countless in number.\nAll things, mountains and lakes, every edge and angle, every stroke and line.\nThings acquired shapes, and with them, character.\nStraight, rounded, sharp, gentle.\nWe marvel at nature's workmanship, moving through a world built from countless shapes.\nSometimes we stop to wonder how extraordinary and beautiful it all is.\nPerhaps geometry's mystery is the everyday expression of the universe's laws.\nWhat we call inspiration may be a passing flash of the universe's knowledge.\nThen let us give it form in silver.\nLet this small space hold a sky and a patch of earth of its own.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 – Silver disc L (handmade gold horse head, horse-themed back engraving)\n2 – Flat-hammered bracelet (two-flower engraving, interior engraving; inner diameter 6.7 cm, circumference excluding opening 16 cm, opening 3 cm)\n3 – K ring (three-flower theme, Japanese size 21)\n4 - L Cross (rough stone set in gold, Tally gold accent)\n5 - Eagle head (gold eye, thematic carving, far-flying eagle gold accent on the back)"
+      "en": "In the beginning, chaos.\nIn a thought, space expanded and the universe took form.\nVisible and invisible points, lines and planes, countless in number.\nAll things, mountains and lakes, every edge and angle, every stroke and line.\nThings acquired shapes, and with them, character.\nStraight, rounded, sharp, gentle.\nWe marvel at nature's workmanship, moving through a world built from countless shapes.\nSometimes we stop to wonder how extraordinary and beautiful it all is.\nPerhaps geometry's mystery is the everyday expression of the universe's laws.\nWhat we call inspiration may be a passing flash of the universe's knowledge.\nThen let us give it form in silver.\nLet this small space hold a sky and a patch of earth of its own.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 – Silver disc L (handmade gold horse head, horse-themed back engraving)\n2 – Flat-hammered bracelet (two-flower engraving, interior engraving; inner diameter 6.7 cm, circumference excluding opening 16 cm, opening 3 cm)\n3 – K ring (three-flower theme, Japanese size 21)\n4 – Cross L (rough stone set in gold, gold Tally accent)\n5 - Eagle head (gold eye, thematic carving, far-flying eagle gold accent on the back)"
     },
     "heading": {
       "source": "几何之妙",
@@ -3267,7 +3267,7 @@
     },
     "caption": {
       "source": "家，在中国人的心中，始终有着难以割舍的情怀。\n敬畏天地，孝顺父母，自古就深深刻在了我们的信条中。\n无论长多大，走多远，脑海中永远都会浮现有关家的回忆片段。\n离巢的鸟儿，无论飞得多高，有时也会感觉倦怠，开始想念家的温暖。\n我们也会组建自己的家，而曾经的那个家，却随着父母的垂垂老矣而日渐清冷。\n遍及天涯海角，历经大浪淘沙。\n有时唤醒我们的，就是记忆中家的一口热汤，或是一碗面条。\n世间有爱，但家的温暖，无可取代。\n蓦然回首，它始终在那里，如春天般美好。\n希望家的温暖，始终与你同在。\n长假快乐。\n说明：\n*请大家按优先选择顺序编辑编码并发送至官方微信，位数不限。\n*发送单条编码消息之后，请大家耐心等待。请勿连续发送消息反复询问，因为这将造成工作混乱、进展缓慢。\n*完成支付即代表确认购买。\n本期内容：\n1 -> 马首（家庭主题、大浮雕、背刻）\n2 -> S饼（点金、鎏金蛇头）\n3 -> B戒（符结点金、向日葵、戒指日码11.5）\n4 -> 莫比乌斯镯（家庭主题、尺码L）\n5 -> 古币牌（古币改制、鹰及羽毛主题雕刻）\n6 -> 狗牌（锤纹、鹰头浮雕、背刻）",
-      "en": "For Chinese people, home holds a feeling that is hard to leave behind.\nReverence for heaven and earth and care for one's parents have long been part of our beliefs.\nHowever old we grow or far we travel, fragments of home always return to mind.\nA bird away from its nest, however high it flies, sometimes tires and misses home's warmth.\nWe build homes of our own, while the old home grows quieter as our parents age.\nAcross the farthest places, through life's great waves.\nSometimes what awakens us is the memory of a warm soup or bowl of noodles at home.\nThere is love in the world, but nothing replaces the warmth of home.\nLooking back, it is still there, as beautiful as spring.\nMay the warmth of home always stay with you.\nHave a happy long holiday.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 -> Horse head (family theme, large relief, back engraving)\n2 -> Disc S (gold accent, gilded snake head)\n3 -> B ring (Tally gold accent, sunflower, Japanese size 11.5)\n4 -> Mobius bracelet (family theme, size L)\n5 -> Antique-coin tag (reworked antique coin, eagle and feather carving)\n6 -> Dog tag (hammered texture, eagle-head relief, back engraving)"
+      "en": "For Chinese people, home holds a feeling that is hard to leave behind.\nReverence for heaven and earth and care for one's parents have long been part of our beliefs.\nHowever old we grow or far we travel, fragments of home always return to mind.\nA bird away from its nest, however high it flies, sometimes tires and misses home's warmth.\nWe build homes of our own, while the old home grows quieter as our parents age.\nAcross the farthest places, through life's great waves.\nSometimes what awakens us is the memory of a warm soup or bowl of noodles at home.\nThere is love in the world, but nothing replaces the warmth of home.\nLooking back, it is still there, as beautiful as spring.\nMay the warmth of home always stay with you.\nHave a happy long holiday.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 -> Horse head (family theme, large relief, back engraving)\n2 -> Disc S (gold accent, gilded snake head)\n3 -> B ring (gold Tally accent, sunflower, Japanese size 11.5)\n4 -> Mobius bracelet (family theme, size L)\n5 -> Antique-coin tag (reworked antique coin, eagle and feather carving)\n6 -> Dog tag (hammered texture, eagle-head relief, back engraving)"
     },
     "heading": {
       "source": "家的方向",
@@ -3285,7 +3285,7 @@
     },
     "caption": {
       "source": "生命在他里头，这生命就是人的光。光照在黑暗里，黑暗却不接受光。\n我知道我的救赎主活着，末了必站在地上。\n祂爱众人，也宽恕众人。\nCross即是爱与救赎的象征。\n它无处不在地散发着光芒，照亮世间百态。\n把它挂在胸前，也许不只是潮流时尚，更关乎真、善、美，以及对生命、自然、宇宙的思考与敬畏。\n我们生来就是孤独，死去亦孑然一身。\n唯独光、爱、救赎，伴随整个旅途。\n*配乐来自影片《Django Unchained》原声集。\n说明：\n*请大家按优先选择顺序编辑编码并发送至官方微信，位数不限。\n*发送单条编码消息之后，请大家耐心等待。请勿连续发送消息反复询问，因为这将造成工作混乱、进展缓慢。\n*完成支付即代表确认购买。\n本期内容：\n1 -> M十字架（Cross点金、背刻）\n2 -> M十字架（符结点金、背刻）\n3 -> M十字架（金花、背刻）\n4 -> M十字架（羽翼点金、背刻）",
-      "en": "In him was life, and that life was the light of humanity. The light shines in darkness, but the darkness does not receive it.\nI know that my redeemer lives, and in the end he will stand upon the earth.\nHe loves everyone and forgives everyone.\nThe Cross is a symbol of love and redemption.\nIts light is everywhere, illuminating the many faces of the world.\nWearing it close to the heart may be about more than fashion: truth, kindness and beauty, and reflection and reverence for life, nature and the universe.\nWe are born alone and leave alone.\nOnly light, love and redemption accompany the whole journey.\n*Music from the Django Unchained soundtrack.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 -> M Cross (Cross gold accent, back engraving)\n2 -> M Cross (Tally gold accent, back engraving)\n3 -> M Cross (gold flower, back engraving)\n4 -> M Cross (Wings gold accent, back engraving)"
+      "en": "In him was life, and that life was the light of humanity. The light shines in darkness, but the darkness does not receive it.\nI know that my redeemer lives, and in the end he will stand upon the earth.\nHe loves everyone and forgives everyone.\nThe Cross is a symbol of love and redemption.\nIts light is everywhere, illuminating the many faces of the world.\nWearing it close to the heart may be about more than fashion: truth, kindness and beauty, and reflection and reverence for life, nature and the universe.\nWe are born alone and leave alone.\nOnly light, love and redemption accompany the whole journey.\n*Music from the Django Unchained soundtrack.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 -> M Cross (Cross gold accent, back engraving)\n2 -> Cross M (gold Tally accent, back engraving)\n3 -> M Cross (gold flower, back engraving)\n4 -> M Cross (Wings gold accent, back engraving)"
     },
     "heading": {
       "source": "爱与救赎",
@@ -3303,7 +3303,7 @@
     },
     "caption": {
       "source": "那光是真光，照亮一切生在世上的人。————《约1:9》\n是的，烛火可以驱散夜晚的黑暗，然而唯有爱与救赎可以指引我们到走出心中的迷雾，抵达正确的终点。\n祂的光比启明星更耀眼，比宇宙星辰更广阔。\n祂会照亮我们前方的路直到永远。\n*配乐选自《Christian Songs Music》原声集。\n说明：\n*请大家按优先选择顺序编辑编码并发送至官方微信，位数不限。\n*发送单条编码消息之后，请大家耐心等待。请勿连续发送消息反复询问，因为这将造成工作混乱、进展缓慢。\n*完成支付即代表确认购买。\n本期内容：\n1 -> L十字架（Cross点金、背刻花藤+符结点金）\n2 -> 茄形牌（Cross点金、背刻唐草云+圣光）\n3 -> M饼（Cross点金、背刻祥云+圣光）\n4 -> S饼（Cross点金、背刻花草+十字）\n5 -> 鹰盾（cross点银、符节点金、背刻十字）\n6 -> pin （cross点金）",
-      "en": "That light is the true light, illuminating everyone born into the world. - John 1:9\nYes, a candle can dispel the darkness of night, but only love and redemption can guide us out of the mist within and toward the right destination.\nHis light is brighter than the morning star, vaster than the stars of the universe.\nHe will light the road ahead of us forever.\n*Music from Christian Songs Music.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 -> L Cross (Cross gold accent, floral vines engraved on the back + Tally gold accent)\n2 -> Eggplant-shaped tag (Cross gold accent, scrolling-vine clouds + holy light engraved on back)\n3 -> Disc M (Cross gold accent, auspicious clouds + holy light engraved on back)\n4 -> Disc S (Cross gold accent, flowers and vines + cross engraved on back)\n5 -> Eagle shield (cross silver accent, Tally gold accent, cross engraved on the back)\n6 -> Pin (cross gold accent)"
+      "en": "That light is the true light, illuminating everyone born into the world. - John 1:9\nYes, a candle can dispel the darkness of night, but only love and redemption can guide us out of the mist within and toward the right destination.\nHis light is brighter than the morning star, vaster than the stars of the universe.\nHe will light the road ahead of us forever.\n*Music from Christian Songs Music.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\nIn this release:\n1 -> Cross L (Cross gold accent, floral-vine back engraving + gold Tally accent)\n2 -> Eggplant-shaped tag (Cross gold accent, scrolling-vine clouds + holy light engraved on back)\n3 -> Disc M (Cross gold accent, auspicious clouds + holy light engraved on back)\n4 -> Disc S (Cross gold accent, flowers and vines + cross engraved on back)\n5 -> Eagle shield (cross silver accent, Tally gold accent, cross engraved on the back)\n6 -> Pin (cross gold accent)"
     },
     "heading": {
       "source": "照亮前路",
@@ -3591,7 +3591,7 @@
     },
     "caption": {
       "source": "2月春风逐残霾，暖阳抚嫩芽，晨露慰草木，\n人间青绿可爱。\n而我们也将跟着风的节奏，朝着光的方向，带着希望的感动，继续在艺术的长河里奔流向前。\n本期内容：\n1 -> L十字架（守望鹰首点金、金梗羽毛、满雕刻、于公立2022年制作）\n2 -> 银饼（鹰主题雕刻、点金眼、羽翼点金、背刻浪草、点金逐日鹰刻印）\n3 -> 平打开口戒指（日码16.5、金花、唐草雕刻）\n4 -> 银饼（火焰主题雕刻、羽翼点金、背刻逐火飞鹰）",
-      "en": "February's spring breeze chases away the lingering haze; warm sunlight caresses new shoots; morning dew comforts the plants.\nThe world is green and lovely.\nWe too will follow the rhythm of the wind toward the light, moved by hope, flowing onward in the long river of art.\nIn this release:\n1 -> L Cross (watchful-eagle-head gold accent, feather with gold shaft, fully engraved, made in 2022)\n2 -> Silver medallion (eagle-themed carving, gold eye, gold Wings accent, waves and vines engraved on the back, sun-chasing eagle stamp on a gold accent)\n3 -> Flat-forged open ring (Japanese size 16.5, gold flower, scrolling-vine engraving)\n4 -> Silver medallion (flame-themed carving, gold Wings accent, eagle chasing fire engraved on the back)"
+      "en": "February's spring breeze chases away the lingering haze; warm sunlight caresses new shoots; morning dew comforts the plants.\nThe world is green and lovely.\nAnd we will follow the rhythm of the wind toward the light, moved by hope as we flow onward in the river of art.\nIn this release:\n1 -> L Cross (watchful-eagle-head gold accent, feather with gold shaft, fully engraved, made in 2022)\n2 -> Silver medallion (eagle-themed carving, gold eye, gold Wings accent, waves and vines engraved on the back, sun-chasing eagle stamp on a gold accent)\n3 -> Flat-forged open ring (Japanese size 16.5, gold flower, scrolling-vine engraving)\n4 -> Silver medallion (flame-themed carving, gold Wings accent, eagle chasing fire engraved on the back)"
     },
     "heading": {
       "source": "2月春风",
@@ -3663,7 +3663,7 @@
     },
     "caption": {
       "source": "和风吹醒了大地，吹醒了甜睡中的你；\n你伸了个懒腰，抖了抖肩膀上的泥，\n环望四周，此时漫山遍野都是你；\n你向着阳光微笑，你迎着劲风摇曳，\n一丛丛欢愉的精灵，一曲曲浪漫的旋律；\n就这样，你哼着歌，我哼着你；\n就这样，你负责绽放，我负责铭记；\n最后，我把你藏进我的春天，藏进我的心。\n说明：\n*请大家按优先选择顺序编辑编码并发送至官方微信，位数不限。\n*发送单条编码消息之后，请大家耐心等待。请勿连续发送消息反复询问，因为这将造成工作混乱、进展缓慢。\n*完成支付即代表确认购买。\n*发售结束会在朋友圈统一说明，不做一一回复。\n本期内容：\n1 -> K戒（符节金雏菊花、刻Blossom）\n2 -> B戒（符节点金、内B点金、刻Pure）\n3 -> 平打戒指（雏菊点金、刻Vitality）\n4 -> 莫比乌斯戒指（雏菊点金、金钉、刻Eternity）",
-      "en": "A gentle breeze wakes the earth, and wakes you from sweet sleep;\nYou stretch and shake the soil from your shoulders.\nYou look around: now the hills and fields are full of you;\nYou smile toward the sunlight and sway in the strong wind,\nclusters of joyful spirits, one romantic melody after another;\nAnd so, you hum a song, and I hum you;\nAnd so, you bloom, and I remember;\nAt last, I tuck you into my spring, into my heart.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\n*We will announce the end of the release on WeChat Moments rather than reply individually.\nIn this release:\n1 -> K ring (gold daisy on the tally motif, inscribed Blossom)\n2 -> B ring (gold tally accent, gold B accent inside, inscribed Pure)\n3 -> Flat-forged ring (gold daisy accent, inscribed Vitality)\n4 -> Mobius ring (gold daisy accent, gold stud, inscribed Eternity)"
+      "en": "A gentle breeze wakes the earth, and wakes you from sweet sleep;\nYou stretch and shake the soil from your shoulders.\nYou look around: now the hills and fields are full of you;\nYou smile toward the sunlight and sway in the strong wind,\nclusters of joyful spirits, romantic melodies;\nAnd so, you hum a song, and I hum you;\nAnd so, you bloom, and I remember;\nAt last, I tuck you into my spring, into my heart.\nNotes:\n*Send your item codes, in order of preference, to the official WeChat account. There is no limit to the number listed.\n*After sending one code message, please wait patiently. Repeated messages and inquiries disrupt the work and slow progress.\n*Payment confirms the purchase.\n*We will announce the end of the release on WeChat Moments rather than reply individually.\nIn this release:\n1 -> K ring (gold daisy on the tally motif, inscribed Blossom)\n2 -> B ring (gold tally accent, gold B accent inside, inscribed Pure)\n3 -> Flat-forged ring (gold daisy accent, inscribed Vitality)\n4 -> Mobius ring (gold daisy accent, gold stud, inscribed Eternity)"
     },
     "heading": {
       "source": "我的春天里藏着一曲雏菊。",
@@ -4725,7 +4725,7 @@
     },
     "caption": {
       "source": "Through hill and valley every breezeHad sunk to rest with folded wings:Keen was the air, but could not freeze,Nor check, the music of the strings;So stout and hardy were the bandThat scraped the chords with strenuous hand.\nAnd who but listened?…\n\"Merry Christmas\" wished to all.\n穿过山谷的每一阵微风下沉收起翅膀：风是那么锋利，但永不冷漠，也不核对，弦音声声；一层层又如此的强烈刚强，用热烈的手摩擦着弦柱。这一刻是谁在倾听？\n祝福大家：❄️圣诞快乐呀❄️\n——William Wordsworth 《The Minstrels》",
-      "en": "Through hill and valley every breezeHad sunk to rest with folded wings:Keen was the air, but could not freeze,Nor check, the music of the strings;So stout and hardy were the bandThat scraped the chords with strenuous hand.\nAnd who but listened?…\n\"Merry Christmas\" wished to all.\nEvery breeze passing through the valley sinks down and folds its wings: the wind is so sharp, yet never indifferent, nor does it cross-check; the strings sound on and on. Layer upon layer, so strong and unyielding, rubbing the tuning pegs with fervent hands. Who is listening at this moment?\nWishing everyone: ❄️Merry Christmas❄️\n——William Wordsworth 《The Minstrels》"
+      "en": "Through hill and valley every breezeHad sunk to rest with folded wings:Keen was the air, but could not freeze,Nor check, the music of the strings;So stout and hardy were the bandThat scraped the chords with strenuous hand.\nAnd who but listened?…\n\"Merry Christmas\" wished to all.\nAcross hill and valley, every breeze had folded its wings and come to rest. The air was keen, but could neither freeze nor still the music of the strings, so strong and hardy were the musicians who played them with vigorous hands. And who could fail to listen?\nWishing everyone: ❄️Merry Christmas❄️\n——William Wordsworth 《The Minstrels》"
     },
     "heading": {
       "source": "Merry Christma！",
@@ -5099,7 +5099,7 @@
   "legacy:2024-020-1ca356fa4f": {
     "title": {
       "source": "4.方牌套装（浮雕守望鹰首！冲破乌云，逆光守护守护。搭配：金环、0.3*55cm唐草OT角链，甜甜圈/对）",
-      "en": "4. Square Tag Set (a watchful eagle head in relief! Breaking through dark clouds, keeping watch, keeping watch against the light. Paired with a gold ring, a 0.3*55cm scrolling-vine OT angular-link chain, and donut beads/pair)"
+      "en": "4. Square Tag Set (a watchful eagle head in relief! Breaking through dark clouds, keeping watch in the backlight. Paired with a gold ring, a 0.3*55cm scrolling-vine OT angular-link chain, and donut beads/pair)"
     },
     "caption": {
       "source": "*材质：配方S925、Au750",
@@ -5111,7 +5111,7 @@
     },
     "lead": {
       "source": "（浮雕守望鹰首！冲破乌云，逆光守护守护。搭配：金环、0.3*55cm唐草OT角链，甜甜圈/对）",
-      "en": "(A watchful eagle head in relief! Breaking through dark clouds, keeping watch, keeping watch against the light. Paired with a gold ring, a 0.3*55cm scrolling-vine OT angular-link chain, and donut beads/pair)"
+      "en": "(A watchful eagle head in relief! Breaking through dark clouds, keeping watch in the backlight. Paired with a gold ring, a 0.3*55cm scrolling-vine OT angular-link chain, and donut beads/pair)"
     }
   },
   "legacy:2024-021-87b445eeb9": {
@@ -7133,7 +7133,7 @@
   "legacy:2024-133-de40a63790": {
     "title": {
       "source": "5.方牌（浮雕鹰首，因自由而生，如火般炙热，坚定且温柔。而配方做旧）",
-      "en": "5. Square Tag (eagle head in relief, born of freedom, ardent as fire, steadfast yet gentle. And a formulated antiqued finish)"
+      "en": "5. Square Tag (eagle head in relief, born of freedom, ardent as fire, steadfast yet gentle. With a specially formulated antiqued finish)"
     },
     "caption": {
       "source": "*材质：配方S925 Au750",
@@ -7145,7 +7145,7 @@
     },
     "lead": {
       "source": "（浮雕鹰首，因自由而生，如火般炙热，坚定且温柔。而配方做旧）",
-      "en": "(Eagle head in relief, born of freedom, ardent as fire, steadfast yet gentle. And a formulated antiqued finish)"
+      "en": "(Eagle head in relief, born of freedom, ardent as fire, steadfast yet gentle. With a specially formulated antiqued finish)"
     }
   },
   "legacy:2024-134-8fdd1ca2e3": {
@@ -7259,7 +7259,7 @@
   "legacy:2024-140-261c0adad5": {
     "title": {
       "source": "2.k戒指（秋韵，戒面闪着金色光芒，欢快的松果和松果叶围绕着）",
-      "en": "2. k Ring (autumn rhythms; the ring face shines with golden light, surrounded by cheerful pinecones and pinecone leaves)"
+      "en": "2. k Ring (autumn rhythms; the ring face shines with golden light, surrounded by cheerful pinecones and pine foliage)"
     },
     "caption": {
       "source": "*规格：港码58\n*材质：配方S925 Au750",
@@ -7271,13 +7271,13 @@
     },
     "lead": {
       "source": "（秋韵，戒面闪着金色光芒，欢快的松果和松果叶围绕着）",
-      "en": "(Autumn rhythms; the ring face shines with golden light, surrounded by cheerful pinecones and pinecone leaves)"
+      "en": "(Autumn rhythms; the ring face shines with golden light, surrounded by cheerful pinecones and pine foliage)"
     }
   },
   "legacy:2024-141-6de2ef4a3b": {
     "title": {
       "source": "3.狗牌套装（羽翼下是欢快的松果叶，这一刻守望鹰在哼着歌…。搭配：甜甜圈2、0.3*60cm闪点B印台莫比乌斯丸链。配方做旧）",
-      "en": "3. Dog Tag Set (beneath the wings, cheerful pinecone leaves; at this moment, the watchful eagle is humming... Paired with 2 donut beads and a 0.3*60cm sparkle-dot B stamp-base Mobius round-link chain. Formulated antiqued finish)"
+      "en": "3. Dog Tag Set (beneath the wings, cheerful pine foliage; at this moment, the watchful eagle is humming... Paired with 2 donut beads and a 0.3*60cm sparkle-dot B stamp-base Mobius round-link chain. Formulated antiqued finish)"
     },
     "caption": {
       "source": "*材质：配方S925 Au750",
@@ -7289,13 +7289,13 @@
     },
     "lead": {
       "source": "（羽翼下是欢快的松果叶，这一刻守望鹰在哼着歌…。搭配：甜甜圈2、0.3*60cm闪点B印台莫比乌斯丸链。配方做旧）",
-      "en": "(Beneath the wings, cheerful pinecone leaves; at this moment, the watchful eagle is humming... Paired with 2 donut beads and a 0.3*60cm sparkle-dot B stamp-base Mobius round-link chain. Formulated antiqued finish)"
+      "en": "(Beneath the wings, cheerful pine foliage; at this moment, the watchful eagle is humming... Paired with 2 donut beads and a 0.3*60cm sparkle-dot B stamp-base Mobius round-link chain. Formulated antiqued finish)"
     }
   },
   "legacy:2024-142-0b99c0f288": {
     "title": {
       "source": "4.M十字套装（麦穗与葡萄叶的呼应着，守护这收获的季节。搭配：金环、甜甜圈2、0.3*60cm沙漏印台莫比乌斯丸链。配方做旧）",
-      "en": "4. M Cross Set (wheat ears and grape leaves echo one another, guarding this harvest season. Paired with a gold ring, 2 donut beads, and a 0.3*60cm hourglass stamp-base Mobius round-link chain. Formulated antiqued finish)"
+      "en": "4. M Cross set (wheat and grape leaves echo one another, guarding the harvest season. Pairing: gold ring, 2 donut beads, 0.3 * 60 cm Mobius round-link chain with an hourglass stamp base. Formulated antiqued finish)"
     },
     "caption": {
       "source": "*材质：配方S925 Au750",
@@ -7331,7 +7331,7 @@
   "legacy:2024-144-85c130e148": {
     "title": {
       "source": "6.L十字套装（敏捷与自由的隼 衔着松果叶欢快的于天空翱翔。飞过之处闪着收获的光。“RISE AND SHINE”字样，搭配：圆光珠2，圆南瓜2、皮绳、花扣）",
-      "en": "6. L Cross Set (a swift, free falcon carries pinecone leaves in its beak, soaring joyfully through the sky. The light of harvest shines wherever it passes. With the words \"RISE AND SHINE\", paired with 2 round polished beads, 2 round pumpkin beads, leather cord, and flower clasp)"
+      "en": "6. L Cross Set (a swift, free falcon carries pine foliage in its beak, soaring joyfully through the sky. The light of harvest shines wherever it passes. With the words \"RISE AND SHINE\", paired with 2 round polished beads, 2 round pumpkin beads, leather cord, and flower clasp)"
     },
     "caption": {
       "source": "*材质：配方S925 Au750",
@@ -7343,7 +7343,7 @@
     },
     "lead": {
       "source": "（敏捷与自由的隼 衔着松果叶欢快的于天空翱翔。飞过之处闪着收获的光。“RISE AND SHINE”字样，搭配：圆光珠2，圆南瓜2、皮绳、花扣）",
-      "en": "(A swift, free falcon carries pinecone leaves in its beak, soaring joyfully through the sky. The light of harvest shines wherever it passes. With the words \"RISE AND SHINE\", paired with 2 round polished beads, 2 round pumpkin beads, leather cord, and flower clasp)"
+      "en": "(A swift, free falcon carries pine foliage in its beak, soaring joyfully through the sky. The light of harvest shines wherever it passes. With the words \"RISE AND SHINE\", paired with 2 round polished beads, 2 round pumpkin beads, leather cord, and flower clasp)"
     }
   },
   "legacy:2024-145-001b3d7af8": {
@@ -7605,7 +7605,7 @@
     },
     "caption": {
       "source": "●主件\n1.平打手镯（簇拥符节的茛召叶随风飘扬，元素的碰撞诞生飞叶鹰首）\n*规格：镯体外围15.7cm+开口3cm\n*材质：配方S925 Au750",
-      "en": "Main pieces\n1. Flat-Forged Cuff (genzhao leaves gathered around a Tally flutter in the breeze; the meeting of these motifs gives rise to a flying-leaf eagle head)\n*Size: outer cuff body 15.7cm + opening 3cm\nMaterials: formulated S925, Au750"
+      "en": "Main pieces\n1. Flat-Forged Cuff (acanthus leaves gathered around a Tally flutter in the breeze; the meeting of these motifs gives rise to a flying-leaf eagle head)\n*Size: outer cuff body 15.7cm + opening 3cm\nMaterials: formulated S925, Au750"
     },
     "heading": {
       "source": "生命力",
@@ -7655,7 +7655,7 @@
   "legacy:2024-162-e7c9a0f705": {
     "title": {
       "source": "4.马首套装（装饰着象征生命永恒的茛召叶的头饰。搭配：0.38*60cm符节鎏金丸链。配方做旧）",
-      "en": "4. Horse Head Set (a headdress adorned with genzhao leaves symbolizing eternal life. Paired with a 0.38*60cm gilded Tally round-link chain. Formulated antiqued finish)"
+      "en": "4. Horse Head Set (a headdress adorned with acanthus leaves symbolizing eternal life. Paired with a 0.38*60cm gilded Tally round-link chain. Formulated antiqued finish)"
     },
     "caption": {
       "source": "*材质：配方S925 Au750",
@@ -7667,7 +7667,7 @@
     },
     "lead": {
       "source": "（装饰着象征生命永恒的茛召叶的头饰。搭配：0.38*60cm符节鎏金丸链。配方做旧）",
-      "en": "(A headdress adorned with genzhao leaves symbolizing eternal life. Paired with a 0.38*60cm gilded Tally round-link chain. Formulated antiqued finish)"
+      "en": "(A headdress adorned with acanthus leaves symbolizing eternal life. Paired with a 0.38*60cm gilded Tally round-link chain. Formulated antiqued finish)"
     }
   },
   "legacy:2024-163-16ac13e0c3": {
@@ -7677,7 +7677,7 @@
     },
     "caption": {
       "source": "5.大符节包扣（阳光下的茛召随着曲线向上生长，远处是飞羽鹰首。配方做旧）\n*材质：配方S925 Au750",
-      "en": "5. Large Tally Bag Buckle (genzhao grows upward along the curves in the sun; in the distance, an eagle head with flight feathers. Formulated antiqued finish)\nMaterials: formulated S925, Au750"
+      "en": "5. Large Tally Bag Buckle (acanthus grows upward along the curves in the sun; in the distance, an eagle head with flight feathers. Formulated antiqued finish)\nMaterials: formulated S925, Au750"
     },
     "heading": {
       "source": "●配件",
@@ -7709,7 +7709,7 @@
   "legacy:2024-165-94133166a8": {
     "title": {
       "source": "7.八字扣胸针（金色的茛召叶与鹰盾。配方做旧）",
-      "en": "7. Figure-Eight Clasp Brooch (golden genzhao leaves and eagle shield. Formulated antiqued finish)"
+      "en": "7. Figure-Eight Clasp Brooch (golden acanthus leaves and eagle shield. Formulated antiqued finish)"
     },
     "caption": {
       "source": "*材质：配方S925 Au750",
@@ -7721,13 +7721,13 @@
     },
     "lead": {
       "source": "（金色的茛召叶与鹰盾。配方做旧）",
-      "en": "(Golden genzhao leaves and eagle shield. Formulated antiqued finish)"
+      "en": "(Golden acanthus leaves and eagle shield. Formulated antiqued finish)"
     }
   },
   "legacy:2024-166-0151be9360": {
     "title": {
       "source": "8.如意夹（茛召叶与符节。配方做旧）",
-      "en": "8. Ruyi Clip (genzhao leaves and Tally. Formulated antiqued finish)"
+      "en": "8. Ruyi Clip (acanthus leaves and Tally. Formulated antiqued finish)"
     },
     "caption": {
       "source": "*材质：配方S925 Au750",
@@ -7739,13 +7739,13 @@
     },
     "lead": {
       "source": "（茛召叶与符节。配方做旧）",
-      "en": "(Genzhao leaves and Tally. Formulated antiqued finish)"
+      "en": "(Acanthus leaves and Tally. Formulated antiqued finish)"
     }
   },
   "legacy:2024-167-7d63eac40c": {
     "title": {
       "source": "9.莫比乌斯扣（茛召叶与符节。配方做旧）",
-      "en": "9. Mobius Clasp (genzhao leaves and Tally. Formulated antiqued finish)"
+      "en": "9. Mobius Clasp (acanthus leaves and Tally. Formulated antiqued finish)"
     },
     "caption": {
       "source": "*材质：配方S925 Au750",
@@ -7757,7 +7757,7 @@
     },
     "lead": {
       "source": "（茛召叶与符节。配方做旧）",
-      "en": "(Genzhao leaves and Tally. Formulated antiqued finish)"
+      "en": "(Acanthus leaves and Tally. Formulated antiqued finish)"
     }
   },
   "legacy:2024-168-734eb2a8df": {
@@ -7979,7 +7979,7 @@
   "legacy:2024-180-e455ab61d6": {
     "title": {
       "source": "4.M镂空十字套装（光影中的先金羽毛与金葡萄的组合。叶搭配：圆南瓜珠2，0.3*60cm 符节胶囊丸链）",
-      "en": "4. M Openwork Cross Set (a Gold-Tipped Feather and gold grapes together in light and shadow. Leaf pairing: 2 round pumpkin beads, 0.3*60cm Tally capsule round-link chain)"
+      "en": "4. M Openwork Cross Set (a Gold-Tipped Feather and gold grape leaves together in light and shadow. Pairing: 2 round pumpkin beads, 0.3*60cm Tally capsule round-link chain)"
     },
     "caption": {
       "source": "*材质：配方S925 Au750",
@@ -7991,7 +7991,7 @@
     },
     "lead": {
       "source": "（光影中的先金羽毛与金葡萄的组合。叶搭配：圆南瓜珠2，0.3*60cm 符节胶囊丸链）",
-      "en": "(A Gold-Tipped Feather and gold grapes together in light and shadow. Leaf pairing: 2 round pumpkin beads, 0.3*60cm Tally capsule round-link chain)"
+      "en": "(A Gold-Tipped Feather and gold grape leaves together in light and shadow. Pairing: 2 round pumpkin beads, 0.3*60cm Tally capsule round-link chain)"
     }
   },
   "legacy:2024-181-7708176d3b": {
@@ -8177,7 +8177,7 @@
   "legacy:2024-191-24223ceb2b": {
     "title": {
       "source": "4.蛇骨OT手链（麦穗与蛇骨，生命的延续与守护、守护。）",
-      "en": "4. Serpent-Bone OT Bracelet (wheat ears and Serpent Bone, life's continuation and protection, protection.)"
+      "en": "4. Serpent-Bone OT Bracelet (wheat ears and Serpent Bone, life's continuity and protection.)"
     },
     "caption": {
       "source": "*规格：内圈约19cm\n*材质：配方S925 Au750 天然宝石",
@@ -8189,7 +8189,7 @@
     },
     "lead": {
       "source": "（麦穗与蛇骨，生命的延续与守护、守护。）",
-      "en": "(Wheat ears and Serpent Bone, life's continuation and protection, protection.)"
+      "en": "(Wheat ears and Serpent Bone, life's continuity and protection.)"
     }
   },
   "legacy:2024-192-8ef0eafa0d": {
@@ -9221,7 +9221,7 @@
   "legacy:2025-039-877bc39009": {
     "title": {
       "source": "4.绳牌",
-      "en": "4. Rope Tag"
+      "en": "4. Cord Tag"
     },
     "caption": {
       "source": "羽毛遇到麦穗，你分享收获，我带你飞向远方。\n*搭配：扁南瓜2、0.3*60cm符节丸链\n*材质：配方S925 Au750",
@@ -9229,7 +9229,7 @@
     },
     "heading": {
       "source": "4.绳牌",
-      "en": "4. Rope Tag"
+      "en": "4. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -9365,7 +9365,7 @@
   "legacy:2025-047-31a246b9a4": {
     "title": {
       "source": "4.绳牌",
-      "en": "4. Rope Tag"
+      "en": "4. Cord Tag"
     },
     "caption": {
       "source": "垂首饮清露，轻羽掠春塘\n*搭配：扁南瓜1、金扁南瓜1、花扣1、皮绳1\n*材质：配方S925 Au750",
@@ -9373,7 +9373,7 @@
     },
     "heading": {
       "source": "4.绳牌",
-      "en": "4. Rope Tag"
+      "en": "4. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -9725,7 +9725,7 @@
   "legacy:2025-067-cfe26bd79f": {
     "title": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "caption": {
       "source": "愿景，花繁荣而生。\n*搭配：扁隔珠2、扁南瓜珠2、0.3*60mm符节丸链\n*材质：配方S925 Au750",
@@ -9733,7 +9733,7 @@
     },
     "heading": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -9905,7 +9905,7 @@
   "legacy:2025-077-08200cfc6e": {
     "title": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "caption": {
       "source": "绽放\n*搭配：扁南瓜2、0.3*60cm符节丸链\n*材质：配方S925 Au750",
@@ -9913,7 +9913,7 @@
     },
     "heading": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -10319,7 +10319,7 @@
   "legacy:2025-100-966a33ccd6": {
     "title": {
       "source": "6.绳牌",
-      "en": "6. Rope Tag"
+      "en": "6. Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌型吊坠\n已固定造型独立雕刻\n羽翼羽毛沙漏箭矢 飞羽鹰光十字Light\n*搭配：甜甜圈2、0.3*60cm符节丸链\n*规格：标准\n*材质：配方S925 Au750",
@@ -10327,7 +10327,7 @@
     },
     "heading": {
       "source": "6.绳牌",
-      "en": "6. Rope Tag"
+      "en": "6. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -10337,7 +10337,7 @@
   "legacy:2025-101-7a1be010d4": {
     "title": {
       "source": "7.浮雕绳牌",
-      "en": "7. Relief Rope Tag"
+      "en": "7. Relief Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌型浮雕工艺吊坠\n已固定造型独立雕刻\n金嘴鹰首 缰绳B字母点金\n*搭配：圆南瓜2、0.3*60cm 符节丸链。\n*规格：标准\n*材质：配方S925 Au750",
@@ -10345,7 +10345,7 @@
     },
     "heading": {
       "source": "7.浮雕绳牌",
-      "en": "7. Relief Rope Tag"
+      "en": "7. Relief Cord Tag"
     },
     "lead": {
       "source": "",
@@ -10499,7 +10499,7 @@
   "legacy:2025-110-afbd877a64": {
     "title": {
       "source": "6.绳牌",
-      "en": "6. Rope Tag"
+      "en": "6. Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌型吊坠\n已固定造型独立雕刻\n羽翼 符节点金 鎏金bls\n*搭配：扁南瓜2、0.3*60cm十字胶囊丸链\n*规格：标准\n*材质：配方S925 Au750",
@@ -10507,7 +10507,7 @@
     },
     "heading": {
       "source": "6.绳牌",
-      "en": "6. Rope Tag"
+      "en": "6. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -10769,7 +10769,7 @@
   "legacy:2025-125-9eb3780b32": {
     "title": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌形吊坠\n已固定造型独立雕刻\n鹰盾 羽翼 唐草 鹰首 麦穗 love hope\n*搭配：皮绳 花扣 圆珠*2\n*规格：标准\n*材质：配方S925 Au750",
@@ -10777,7 +10777,7 @@
     },
     "heading": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -10787,7 +10787,7 @@
   "legacy:2025-126-981fd5dbdc": {
     "title": {
       "source": "4.浮雕绳牌",
-      "en": "4. Relief Rope Tag"
+      "en": "4. Relief Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌形吊坠\n非固定造型独立雕刻\n蛇 花 缰绳B\n*搭配：皮绳 花扣 甜甜圈珠*2\n*规格：标准\n*材质：配方S925 Au750",
@@ -10795,7 +10795,7 @@
     },
     "heading": {
       "source": "4.浮雕绳牌",
-      "en": "4. Relief Rope Tag"
+      "en": "4. Relief Cord Tag"
     },
     "lead": {
       "source": "",
@@ -10949,7 +10949,7 @@
   "legacy:2025-135-ef645c6e8a": {
     "title": {
       "source": "4.绳牌",
-      "en": "4. Rope Tag"
+      "en": "4. Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌型浮雕工艺吊坠\n已固定造型独立雕刻\n沙漏点金 骏马 花草 FREE\n*搭配：甜甜圈2、0.3*60cm 十字胶囊珠链\n*规格：L\n*材质：配方S925 Au750",
@@ -10957,7 +10957,7 @@
     },
     "heading": {
       "source": "4.绳牌",
-      "en": "4. Rope Tag"
+      "en": "4. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -11111,7 +11111,7 @@
   "legacy:2025-144-9b01a887f0": {
     "title": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌型吊坠\n已固定造型独立雕刻\n金沙漏 唐草 花\n*搭配：甜甜圈2、0.3*60符节丸链\n*规格：标准\n*材质：配方S925 Au750",
@@ -11119,7 +11119,7 @@
     },
     "heading": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -11291,7 +11291,7 @@
   "legacy:2025-154-72f772f551": {
     "title": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌型吊坠\n已固定造型独立雕刻\n金沙漏 蛇骨 唐草 蛇 金花\n*搭配：扁光珠4、0.3*60符节丸链\n*规格：标准\n*材质：配方S925 Au750",
@@ -11299,7 +11299,7 @@
     },
     "heading": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -11615,7 +11615,7 @@
   "legacy:2026-003-9ca3482015": {
     "title": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌型吊坠\n已固定造型独立雕刻\n隼 金嘴隼刻 金沙漏\n*搭配：圆南瓜2、0.3*60符节胶囊珠链\n*规格：标准\n*材质：配方S925 Au750",
@@ -11623,7 +11623,7 @@
     },
     "heading": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -11939,7 +11939,7 @@
   "legacy:2026-021-0dc687d2df": {
     "title": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌型吊坠\n已固定造型独立雕刻\n金花 茛苕 风景 花 鎏金山\n*搭配：无\n*规格：标准\n*材质：配方S925 Au750",
@@ -11947,7 +11947,7 @@
     },
     "heading": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -12065,7 +12065,7 @@
   "legacy:2026-028-327afcb834": {
     "title": {
       "source": "2.浮雕绳牌",
-      "en": "2. Relief Rope Tag"
+      "en": "2. Relief Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌型吊坠\n已固定造型独立雕刻\n金沙漏 金葡萄叶 浮雕马 葡萄叶 十字 26\n*搭配：无\n*规格：标准\n*材质：配方S925 Au750",
@@ -12073,7 +12073,7 @@
     },
     "heading": {
       "source": "2.浮雕绳牌",
-      "en": "2. Relief Rope Tag"
+      "en": "2. Relief Cord Tag"
     },
     "lead": {
       "source": "",
@@ -12191,7 +12191,7 @@
   "legacy:2026-035-73de1f4228": {
     "title": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌型吊坠\n已固定造型独立雕刻\n金符节 马 茛苕叶 金光 反战 卷轴\n*搭配：无\n*规格：标准\n*材质：配方S925 Au750",
@@ -12199,7 +12199,7 @@
     },
     "heading": {
       "source": "3.绳牌",
-      "en": "3. Rope Tag"
+      "en": "3. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -12443,7 +12443,7 @@
   "legacy:2026-049-8ad253c033": {
     "title": {
       "source": "2.绳牌",
-      "en": "2. Rope Tag"
+      "en": "2. Cord Tag"
     },
     "caption": {
       "source": "缰绳元素吊坠\n固定造型独立錾刻\n金沙漏 鎏金 鹿角蕨 光十字\n*搭配：无\n*规格：标准\n*材质：配方S925 Au750",
@@ -12451,7 +12451,7 @@
     },
     "heading": {
       "source": "2.绳牌",
-      "en": "2. Rope Tag"
+      "en": "2. Cord Tag"
     },
     "lead": {
       "source": "",
@@ -12695,7 +12695,7 @@
   "legacy:2026-063-5e33839ff3": {
     "title": {
       "source": "2.浮雕绳牌",
-      "en": "2. Relief Rope Tag"
+      "en": "2. Relief Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌型吊坠\n固定造型独立錾刻\n金符节 鎏金绳 浮雕鹰 鹰首雕\n*搭配：无\n*规格：标准\n*材质：配方S925 Au750",
@@ -12703,7 +12703,7 @@
     },
     "heading": {
       "source": "2.浮雕绳牌",
-      "en": "2. Relief Rope Tag"
+      "en": "2. Relief Cord Tag"
     },
     "lead": {
       "source": "",
@@ -13985,7 +13985,7 @@
   "wechat:zAgTUUI6DRLU7rFtnm-LSg:03": {
     "title": {
       "source": "浮雕绳牌",
-      "en": "Relief Rope Tag"
+      "en": "Relief Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌型吊坠\n固定品类\n金符节 鹿角蕨兔 百合\n搭配：无\n规格：标准\n材质：配方S925 Au750 氧化效果\n\n——月圆人圆 万事皆甜——",
@@ -13993,7 +13993,7 @@
     },
     "heading": {
       "source": "浮雕绳牌",
-      "en": "Relief Rope Tag"
+      "en": "Relief Cord Tag"
     },
     "lead": {
       "source": "",
@@ -14007,7 +14007,7 @@
   "wechat:zAgTUUI6DRLU7rFtnm-LSg:04": {
     "title": {
       "source": "绳牌",
-      "en": "Rope Tag"
+      "en": "Cord Tag"
     },
     "caption": {
       "source": "缰绳元素牌型吊坠\n固定品类\n金符节 唐草 飞耳马与唐草\n金眼与鎏金\n搭配：无\n规格：标准\n材质：配方S925 Au750 氧化效果\n\n——月圆人圆 万事皆甜——",
@@ -14015,7 +14015,7 @@
     },
     "heading": {
       "source": "绳牌",
-      "en": "Rope Tag"
+      "en": "Cord Tag"
     },
     "lead": {
       "source": "",

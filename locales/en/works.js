@@ -54,7 +54,7 @@
     "Mini金饼": "Mini Gold Medallion", "Mini银饼": "Mini Silver Medallion", "Mini金银饼": "Mini Gold and Silver Medallion",
     "熔币饼": "Melted-Coin Medallion", "古币饼": "Antique-Coin Medallion", "金饼": "Gold Medallions", "银饼": "Silver Medallions",
     "S羽翼": "S Wings", "贝贝羽": "Bebe Feather", "AB羽": "AB Feather", "C羽": "C Feather", "初心羽": "Original Intention Feather", "蛇羽": "Serpent Feather", "先金羽翼": "Gold-Tipped Wings", "羽翼": "Wings",
-    "狗牌": "Dog Tags", "浮雕绳牌": "Relief Rope Tag", "缰绳牌": "Rein Tag", "合心牌": "Joined Hearts Tag", "方牌": "Square Tags", "茄形牌": "Aubergine-Shaped Tag", "银牌": "Silver Tags", "金牌": "Gold Tags",
+    "狗牌": "Dog Tags", "浮雕绳牌": "Relief Cord Tag", "缰绳牌": "Rein Tag", "合心牌": "Joined Hearts Tag", "方牌": "Square Tags", "茄形牌": "Aubergine-Shaped Tag", "银牌": "Silver Tags", "金牌": "Gold Tags",
     "鹰盾": "Eagle Shield", "鹰首": "Eagle Head", "马首": "Horse Head", "蛇首": "Serpent Head", "口哨": "Whistles", "十字": "Crosses", "吊坠": "Pendants",
     "包扣": "Bag Buckles", "莫比乌斯扣": "Mobius Clasp", "八字扣": "Figure-Eight Clasp", "花扣": "Flower Clasp", "皮带扣": "Belt Buckles", "扣饰": "Clasps and Buckles",
     "钥匙": "Keys", "银勺": "Silver Spoons", "盘子": "Plates", "如意夹": "Ruyi Clip", "钞票夹": "Money Clips", "牌夹": "Tag Clips", "方巾扣": "Scarf Rings", "珠饰": "Beads", "打火机": "Lighters", "印戳": "Stamps", "配饰": "Accessories", "其他图文": "Other Works",

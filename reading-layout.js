@@ -88,10 +88,11 @@
   function format(value, { id = "", theme = "", trustedSpecs = false, language = "zh", source = "" } = {}) {
     const raw = String(value || "");
     const translated = language === "en" && !/[\u3400-\u9fff]/u.test(raw);
+    const localizedLabel = (label) => language === "zh" ? label : window.BelongsI18n?.t(label) ?? (translated ? ({ "制作类型": "Making", "元素": "Elements" })[label] : label);
     const suffix = theme && raw.endsWith(`\n\n${theme}`) ? `\n\n${theme}` : "";
     const body = suffix ? raw.slice(0, -suffix.length) : raw;
     const parts = body.split(/(\r\n|\n|\r)/);
-    const sourceParts = language === "en" && raw !== source && source.split(/\r\n|\n|\r/).length === raw.split(/\r\n|\n|\r/).length
+    const sourceParts = language !== "zh" && raw !== source && source.split(/\r\n|\n|\r/).length === raw.split(/\r\n|\n|\r/).length
       ? source.split(/(\r\n|\n|\r)/) : null;
     const lines = [];
     for (let index = 0; index < parts.length; index += 2) {
@@ -102,7 +103,7 @@
     if (rule.inlineType) {
       const index = lines.findIndex((line) => line.original === rule.inlineType.text);
       const line = lines[index];
-      const type = sourceParts ? rule.inlineType.englishType : rule.inlineType.type;
+      const type = sourceParts ? language === "en" ? rule.inlineType.englishType : window.BelongsI18n?.t(rule.inlineType.type) : rule.inlineType.type;
       if (type && line.text.startsWith(type) && line.text.length > type.length) {
         lines.splice(index, 1, { text: type, original: rule.inlineType.type, after: "" },
           { text: line.text.slice(type.length), original: rule.inlineType.text.slice(rule.inlineType.type.length), after: line.after });
@@ -119,20 +120,21 @@
         && !heading.test(lines[end].original) && !numbering.test(lines[end].original) && !signature.test(lines[end].original)) end += 1;
       const labels = lines.slice(end, end + 3).map((line) => line.original.match(field)?.[2]);
       if (end === index + 1 || labels.join("|") !== "搭配|规格|材质") continue;
-      inferred.set(index, { label: translated ? "Making" : "制作类型", content: lines[index].text, count: 1, derived: true });
+      inferred.set(index, { label: localizedLabel("制作类型"), content: lines[index].text, count: 1, derived: true });
       const elements = lines.slice(index + 1, end);
-      inferred.set(index + 1, { label: translated ? "Elements" : "元素", content: elements.map((line, offset) =>
+      inferred.set(index + 1, { label: localizedLabel("元素"), content: elements.map((line, offset) =>
         line.text + (offset < elements.length - 1 ? line.after : "")).join(""), count: elements.length, derived: true });
       for (let offset = 0; offset < 3; offset += 1) verifiedSpecs.add(end + offset);
     }
     for (const element of rule.elements || []) {
       const index = lines.findIndex((line) => line.original === element);
-      inferred.set(index, { label: translated ? "Elements" : "元素", content: lines[index].text, count: 1, derived: true });
+      inferred.set(index, { label: localizedLabel("元素"), content: lines[index].text, count: 1, derived: true });
     }
     const specification = (index) => {
       if (inferred.has(index)) return inferred.get(index);
       const original = lines[index]?.original.match(field);
-      const found = lines[index]?.text.match(field) || (language === "en" && original ? lines[index]?.text.match(englishField) : null);
+      const found = lines[index]?.text.match(field) || (language === "en" && original ? lines[index]?.text.match(englishField) : null)
+        || (sourceParts && original ? lines[index]?.text.match(/^([ \t]*[*＊]?[ \t]*)([^：:]+)([：:][ \t]*)(.+)$/) : null);
       if (!found) return null;
       const [, prefix, label, colon, content] = found;
       const sourcePrefix = original?.[1] ?? prefix;

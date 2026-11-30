@@ -35,6 +35,8 @@ const state = {
 const t = (source, variables = {}) => window.BelongsI18n?.t(source, variables)
   ?? String(source).replace(/\{(\w+)\}/g, (match, key) => variables[key] ?? match);
 const english = () => Boolean(window.BelongsI18n?.english());
+const language = () => window.BelongsI18n?.language() || "zh";
+const searchable = (source) => window.BelongsI18n?.searchText(source) ?? source;
 const displayDate = (value) => window.BelongsI18n?.date(value) ?? value;
 
 function translatedWork(item, field, source) {
@@ -190,9 +192,9 @@ function searchableText(group) {
     .join(" ");
   const item = group.items[0];
   const translations = window.BELONGS_EN?.works?.[item.workId || item.id];
-  const translated = ["title", "caption"].map((field) => translations?.[field]?.source === group[field] ? translations[field].en : "");
-  const categories = (group.categories || []).map((category) => window.BELONGS_EN?.text?.[category] || "");
-  return normalize([group.collection, window.BELONGS_EN?.text?.[group.collection], group.year, group.date, group.title, group.caption, group.imageCount, itemText, ...translated, ...categories].join(" "));
+  const translated = ["title", "caption"].map((field) => translations?.[field] && translations[field].source === group[field] ? translations[field].en : "");
+  const categories = (group.categories || []).map(searchable);
+  return normalize([group.collection, searchable(group.collection), group.year, group.date, searchable(group.title), searchable(group.caption), group.imageCount, itemText, ...translated, ...categories].join(" "));
 }
 
 function escapeHtml(value) {
@@ -490,7 +492,7 @@ function renderDiscoveryCopy() {
   els.dailyPick.innerHTML = `<img src="${escapeHtml(daily.thumb)}" alt="" width="${daily.thumbWidth}" height="${daily.thumbHeight}" /><span><strong>${escapeHtml(workCopy(daily).title)}</strong><small>${escapeHtml(displayDate(daily.date))}</small></span>`;
   els.timeTraceLabel.textContent = exact
     ? t("往年今日 · {month}月{day}日", { month, day })
-    : sameMonth ? (english() ? `From the archive · ${new Intl.DateTimeFormat("en", { month: "long" }).format(new Date(2000, month - 1, 1))}` : monthLabel) : t("往年作品");
+    : sameMonth ? (english() ? `From the archive · ${new Intl.DateTimeFormat("en", { month: "long" }).format(new Date(2000, month - 1, 1))}` : language() === "zh" ? monthLabel : t("{month}月旧作", { month })) : t("往年作品");
   els.timeTrace.innerHTML = trace.map(({ group }) => `
     <button type="button" class="discovery-trace-item" data-discovery-id="${escapeHtml(group.id)}" title="${escapeHtml(t("查看 {title}", { title: workCopy(group).title }))}" aria-label="${escapeHtml(t("查看 {title}", { title: workCopy(group).title }))}">
       <img src="${escapeHtml(group.thumb)}" alt="" width="${group.thumbWidth}" height="${group.thumbHeight}" />
@@ -559,10 +561,10 @@ function buildSummary() {
   const collectionLabel = els.collectionFilter ? (state.collection === "all" ? "全部合集" : state.collection) : "";
   const queryLabel = state.query ? `，关键词「${state.query}」` : "";
   const imageCount = state.filtered.reduce((total, group) => total + group.imageCount, 0);
-  if (english()) {
+  if (language() !== "zh") {
     const scope = els.playerAlbum ? t(collectionLabel) : [els.releaseNav ? releaseLabel() : t(collectionLabel), state.year === "all" ? t("全部年份") : state.year, state.category === "all" ? "" : t(state.category)].filter(Boolean).join(" · ");
     const query = state.query ? ` · “${state.query}”` : "";
-    return `${scope}${query} · ${state.filtered.length} works · ${imageCount} photos · Page ${state.page}/${totalPages()} · ${state.pageSize} per page`;
+    return t("{scope}{query} · {count} 组图文 · {images} 张图片 · 第 {page}/{pages} 页 · 每页 {size} 组", { scope, query, count: state.filtered.length, images: imageCount, page: state.page, pages: totalPages(), size: state.pageSize });
   }
   if (els.playerAlbum) {
     return `${collectionLabel}${queryLabel}：找到 ${state.filtered.length} 组图文，${imageCount} 张图片。当前第 ${state.page}/${totalPages()} 页，每页 ${state.pageSize} 组。`;
@@ -604,7 +606,7 @@ function renderDetailCaption(group) {
   const work = article?.works.find((candidate) => candidate.id === group.items[0].workId);
   const result = window.BelongsReading.format(caption, {
     id: group.items[0].workId || group.items[0].id,
-    language: english() ? "en" : "zh",
+    language: language(),
     source: copy.sourceCaption,
     theme: work ? articleTheme(article).trim() : "",
     trustedSpecs: Boolean(work),
@@ -682,7 +684,7 @@ function renderArticle(article) {
         `).join("")}</div>
         <figcaption>
           <span class="article-work-number">${String(index + 1).padStart(2, "0")}</span>
-          <div><h3>${escapeHtml(translatedWork(work, "title", work.title))}</h3><div class="reading-copy">${window.BelongsReading.format(translatedWork(work, "description", work.description), { id: work.id, language: english() ? "en" : "zh", source: work.description, trustedSpecs: true }).html}</div></div>
+          <div><h3>${escapeHtml(translatedWork(work, "title", work.title))}</h3><div class="reading-copy">${window.BelongsReading.format(translatedWork(work, "description", work.description), { id: work.id, language: language(), source: work.description, trustedSpecs: true }).html}</div></div>
         </figcaption>
       </figure>
     `).join("")}</div>

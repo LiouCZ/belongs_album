@@ -33,7 +33,7 @@ try {
         });
         assert.equal(layout.inBrand, true, `${route} ${width}: language control belongs in the brand row`);
         assert.equal(layout.alongsideTitle, true, `${route} ${width}: selector sits beside the title without overlap`);
-        assert.deepEqual(layout.labels, ["中文", "English"]);
+        assert.deepEqual(layout.labels, ["简体中文", "繁體中文", "English", "日本語"]);
       } else {
         assert.equal(await page.locator("#languageSelect").evaluate((node) => node.closest(".vip-header-actions") !== null), true,
           `${route}: language control shares the header utility row`);

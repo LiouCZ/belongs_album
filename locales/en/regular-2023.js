@@ -26,7 +26,7 @@
     "1.莫比乌斯扣2.别针3.小坠": "1. Mobius clasp 2. Pin 3. Small pendant",
     "2月春风逐残霾，暖阳抚嫩芽，晨露慰草木，": "February's spring breeze chases away the lingering haze; warm sunlight caresses new shoots; morning dew comforts the plants.",
     "人间青绿可爱。": "The world is green and lovely.",
-    "而我们也将跟着风的节奏，朝着光的方向，带着希望的感动，继续在艺术的长河里奔流向前。": "We too will follow the rhythm of the wind toward the light, moved by hope, flowing onward in the long river of art.",
+    "而我们也将跟着风的节奏，朝着光的方向，带着希望的感动，继续在艺术的长河里奔流向前。": "And we will follow the rhythm of the wind toward the light, moved by hope as we flow onward in the river of art.",
     "2 -> 银饼（鹰主题雕刻、点金眼、羽翼点金、背刻浪草、点金逐日鹰刻印）": "2 -> Silver medallion (eagle-themed carving, gold eye, gold Wings accent, waves and vines engraved on the back, sun-chasing eagle stamp on a gold accent)",
     "4 -> 银饼（火焰主题雕刻、羽翼点金、背刻逐火飞鹰）": "4 -> Silver medallion (flame-themed carving, gold Wings accent, eagle chasing fire engraved on the back)",
     "如期": "On Time",
@@ -51,7 +51,7 @@
     "和风吹醒了大地，吹醒了甜睡中的你；": "A gentle breeze wakes the earth, and wakes you from sweet sleep;",
     "环望四周，此时漫山遍野都是你；": "You look around: now the hills and fields are full of you;",
     "你向着阳光微笑，你迎着劲风摇曳，": "You smile toward the sunlight and sway in the strong wind,",
-    "一丛丛欢愉的精灵，一曲曲浪漫的旋律；": "clusters of joyful spirits, one romantic melody after another;",
+    "一丛丛欢愉的精灵，一曲曲浪漫的旋律；": "clusters of joyful spirits, romantic melodies;",
     "就这样，你哼着歌，我哼着你；": "And so, you hum a song, and I hum you;",
     "就这样，你负责绽放，我负责铭记；": "And so, you bloom, and I remember;",
     "最后，我把你藏进我的春天，藏进我的心。": "At last, I tuck you into my spring, into my heart.",
@@ -237,7 +237,7 @@
     "4.方牌（金嘴守望鹰首，携麦穗从远方飞来的场景）": "4. Square tag (gold-beaked watchful eagle head, a scene of flying from afar carrying wheat)",
     "4.方牌": "4. Square tag",
     "（金嘴守望鹰首，携麦穗从远方飞来的场景）": "(Gold-beaked watchful eagle head, a scene of flying from afar carrying wheat)",
-    "穿过山谷的每一阵微风下沉收起翅膀：风是那么锋利，但永不冷漠，也不核对，弦音声声；一层层又如此的强烈刚强，用热烈的手摩擦着弦柱。这一刻是谁在倾听？": "Every breeze passing through the valley sinks down and folds its wings: the wind is so sharp, yet never indifferent, nor does it cross-check; the strings sound on and on. Layer upon layer, so strong and unyielding, rubbing the tuning pegs with fervent hands. Who is listening at this moment?",
+    "穿过山谷的每一阵微风下沉收起翅膀：风是那么锋利，但永不冷漠，也不核对，弦音声声；一层层又如此的强烈刚强，用热烈的手摩擦着弦柱。这一刻是谁在倾听？": "Across hill and valley, every breeze had folded its wings and come to rest. The air was keen, but could neither freeze nor still the music of the strings, so strong and hardy were the musicians who played them with vigorous hands. And who could fail to listen?",
     "祝福大家：❄️圣诞快乐呀❄️": "Wishing everyone: ❄️Merry Christmas❄️",
   });
 })();

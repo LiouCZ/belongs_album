@@ -50,7 +50,7 @@
     "莫比乌斯手镯": "Mobius Cuff",
     "蛇骨链": "Serpent-Bone Chain",
     "符节戒指": "Tally Ring",
-    "方钻戒指": "Square Diamond Ring",
+    "方钻戒指": "Square Diamond-Form Ring",
     "雏羽戒指": "Young Feather Ring",
     "初心羽戒指": "Original Intention Feather Ring",
     "羽翼戒指": "Wings Ring",

@@ -4,7 +4,7 @@
   const stories = english.stories ||= {};
   Object.assign(text, {
     "BELONGS B&K | 品牌故事": "BELONGS B&K | Brand Story",
-    "手作银饰 · 创作与影像": "Handcrafted silver · Works and stories",
+    "手作银饰 · 创作与影像": "Handcrafted silver · Creation and imagery",
     "官方账号": "Official accounts",
     "小红书：BELONGS（新标签页）": "Xiaohongshu: BELONGS (new tab)",
     "打开 BELONGS 小红书主页（新标签页）": "Open BELONGS on Xiaohongshu (new tab)",
@@ -28,7 +28,7 @@
     "BELONGS / 创作理念": "BELONGS / Creative philosophy",
     "让银饰承载时间与情感": "Silver that holds time and feeling",
     "阳光落在木桌上，手绘羽毛与 BLS.K 字样留在木纹之间": "Sunlight on a wooden table, with a hand-drawn feather and BLS.K lettering among the grain",
-    "在 Belongs 的官方画册里，银饰不仅是佩戴之物。手作、自然、自由与守护反复出现，成为作品与人之间的语言。以下内容依据官方图文归纳，并非逐字引述。": "Across the Belongs archive, silver carries more than its form. Handwork, nature, freedom and protection return from piece to piece, connecting the work with the people who wear it. These chapters follow those threads through the original posts.",
+    "在 Belongs 的官方画册里，银饰不仅是佩戴之物。手作、自然、自由与守护反复出现，成为作品与人之间的语言。以下内容依据官方图文归纳，并非逐字引述。": "In the Belongs archive, silver jewelry is more than something to wear. Handwork, nature, freedom and protection recur throughout the pieces, forming a language between the work and its wearer. The following summaries draw on official posts; they are not verbatim quotations.",
     "“以金银为纸布，以刻刀作画笔。”": '"Gold and silver as our canvas; the graver as our brush."',
     "官方画册《启程》 · 2021": 'Official archive, "Setting Out" · 2021',
     "Belongs B&K 的双人卡通形象": "An illustrated portrait of the two people behind Belongs B&K",
@@ -119,7 +119,7 @@
     "跨年主题所引代表作品的原始图文文字；各作品并非同一篇文章。": "Selected passages from different posts, brought together around this theme.",
     "{date} · 片段 {part}": "{date} · Excerpt {part}",
     "侘寂：真实的手工感": "Wabi-sabi: the hand at work",
-    "《侘寂之美》把材料配制、旧化、裂纹与日后的把玩放在一起讨论，也明确指出侘寂不等于粗制滥造。看似不规整的表面，背后仍需要细致的制作。": 'Alloy, patina, fine cracks and years of handling: "The Beauty of Wabi-sabi" follows the life of a surface. Its irregularities are carefully made, not a substitute for good workmanship.',
+    "《侘寂之美》把材料配制、旧化、裂纹与日后的把玩放在一起讨论，也明确指出侘寂不等于粗制滥造。看似不规整的表面，背后仍需要细致的制作。": '"The Beauty of Wabi-sabi" considers alloy preparation, patina, fine cracks and years of handling together. It makes clear that wabi-sabi does not mean careless workmanship: even an irregular surface takes meticulous work.',
     "初心羽：出发的理由": "Original Intention Feather: a reason to begin",
     "《风中飞扬》从“初心”谈到漂流的羽毛，说明这件定款作品是为纪念最初从业时的心路历程。原文称它为 Belongs 的首支定款羽毛，而非品牌第一件羽毛。": 'A drifting feather, and the reasons for beginning. "Drifting in the Wind" looks back at the maker\'s early years through the Original Intention Feather: Belongs\' first established feather design, though not its first feather piece.',
     "手作与独件性": "Handwork and individuality",
@@ -131,9 +131,9 @@
     "配件与佩戴者": "Accessories and the wearer",
     "《配件的发售》谈到配件如何调整主件的视觉平衡。作品被佩戴、组合与重新诠释，创作者留下的空间也成为佩戴者参与表达的地方。": '"Accessory Releases" considers how accessories adjust the visual balance of a principal piece. As pieces are worn, combined and reinterpreted, the room left by the maker becomes a place for the wearer\'s own expression.',
     "灯塔、光与信念": "The lighthouse, light and faith",
-    "《灯塔》把航行者的光与作者仰望十字时获得的信念相连。光、远行和守望在其他作品中反复出现，但这篇文字的个人信仰语境应当保留。": 'A lighthouse guides a sailor; the cross gives the author faith. Light and watchfulness run through many Belongs pieces, but "The Lighthouse" speaks from a particular, personal belief.',
+    "《灯塔》把航行者的光与作者仰望十字时获得的信念相连。光、远行和守望在其他作品中反复出现，但这篇文字的个人信仰语境应当保留。": '"The Lighthouse" connects the light that guides a sailor with the faith the author finds in looking up at the cross. Light, journeys and watchfulness recur elsewhere in the work, but this text retains its own personal religious context.',
     "麦穗与生长的意象": "Wheat and images of growth",
-    "从《收获》中的麦穗、羽翼与沙漏，到后续作品里的葡萄叶和衔尾蛇，自然元素持续进入银饰造型。这是跨年观察线索，并非一篇现成的官方长文。": 'Wheat, wings and an hourglass in "Harvest"; grape leaves and ouroboros in later work. These pieces, drawn from posts across several years, follow the changing forms of nature in silver.',
+    "从《收获》中的麦穗、羽翼与沙漏，到后续作品里的葡萄叶和衔尾蛇，自然元素持续进入银饰造型。这是跨年观察线索，并非一篇现成的官方长文。": 'From the wheat, wings and hourglass in "Harvest" to grape leaves and ouroboros in later pieces, natural motifs continue to take shape in silver. This is an editorial thread across several years, not a standalone official essay.',
   });
 
   // Snapshots are independent of the live catalog. Reused IDs retain their separate editorial fields.
@@ -1095,7 +1095,7 @@ Yet as a culture, it will also develop and evolve, finding new forms of expressi
 Flat-hammered bracelet, flat-hammered ring, Mobius ring (also wearable as a pendant), gold-tip feather disc
 On life's journey, we know the beginning, but not when it will end.
 Accidents, conflict, disputes and disasters arrive suddenly, striking the heart like a great stone.
-When young, we might cry aloud, shout, sing sad songs or drink too much.
+When young, we might cry aloud, shout, sing three sorrowful songs or get thoroughly drunk.
 As we grow older, life's many flavors may have to be tasted, revisited and digested quietly within.
 Perhaps this is what it means to grow older and lonelier.
 Like you, we are a drop in the sea of humanity.
@@ -1117,11 +1117,11 @@ Perhaps it is like the tears that come unbidden when tasting good food, reading 
 What we have been looking for is not really the object itself, but the aesthetics, meaning and feeling it holds.
 The joy and comfort that come from within when it is worn close to the heart or held in the palm.
 May Belongs' pieces bring you warm sunlight.
-Silver disc L (wing gold accent, knot gold accent, eagle-and-snake theme)
+Silver disc L (wing gold accent, gold Tally accent, eagle-and-snake theme)
 Square tag (first release)
 Wings (#25)
 Eagle shield (wing gold accent)
-Cross S (cross gold accent, knot gold accent)
+Cross S (cross gold accent, gold Tally accent)
 Silver disc M (horse gold accent, horse theme)
 Suddenly there are tears, but no words.
 For those raised in peaceful times, war and famine can seem impossibly distant.
@@ -1151,7 +1151,7 @@ We hope to pass this energy on to you through the work.
 Even in adversity, there is no need to doubt life or ask whether the world can be good.
 There is light within.
 And those you love are always so tender.
-Mobius bracelet (eagle head, wings, feather, knot gold accent, size M)
+Mobius bracelet (eagle head, wings, feather, gold Tally accent, size M)
 Eagle shield (landscape, eagle head)
 Silver disc (wing gold accent, eagle engraving)
 Cross (improvised piece)
@@ -1192,7 +1192,7 @@ Perhaps that sounds a little too earnest. Wishing you a happy long holiday.
 5 – Mobius bracelet (eagle-head engraving, gold flowers and scrolling leaves, size S)
 6 – Triangular disc (large gold accent, wing stamp, eagle engraving)
 7 – Triangular disc (wing gold accent, lightning, eagle engraving)
-8 – Eagle-head pendant (scrolling-vine and eagle theme, knot gold accent)
+8 – Eagle-head pendant (scrolling-vine and eagle theme, gold Tally accent)
 9 – Wings (#26, gold bezel-set green natural gemstone)
 10 – Snake disc set (improvised, flower-and-snake theme, with special hook clasp, chain and beads)
 The spade represents an olive leaf and peace; the club is clover, representing luck.
@@ -1410,7 +1410,7 @@ This is a change from zero to one: a long, difficult and joyful journey.
 It takes gradual accumulation, commitment and creation; there is no room for pretense.
 Only persistence can open a new path and bring a harvest of our own.
 1 – K ring (scrolling vines and leaves, gold flower, gold accent, Japanese size 21)
-2 – Silver disc (special knot gold accent, scrolling-vine and snake engraving)
+2 – Silver disc (special gold Tally accent, scrolling-vine and snake engraving)
 3 – Silver disc (elongated form, wing stamp, eagle-and-lightning engraving)
 4 – Eagle-head pendant (gold accent, feather engraving)
 Perhaps handmade silver is compelling because it returns to an original state.
@@ -1462,7 +1462,7 @@ Fully spread wings suggest solemnity, the sacred, life and vitality, strengtheni
 The unique appeal of handmade silver lies in the meaning it holds, the spirit it conveys and the response it stirs within us.
 Belongs presents these to you, one by one.
 1 – Silver disc (Wings of Light, scrolling-vine messenger eagle engraved on back)
-2 – K ring (Wings of Light, knot silver accent, bar-shaped gold accent, Japanese size 17.5)
+2 – K ring (Wings of Light, silver Tally accent, bar-shaped gold accent, Japanese size 17.5)
 3 – Flat-hammered bracelet (special wing gold accent, feather gold accent, scrolling-vine and flower interior engraving; circumference excluding opening 153 mm, opening 27 mm)
 4 – Eagle shield (Wings of Light, full eagle engraved on back)
 Everything beautiful in the world comes from love for women.
@@ -1474,7 +1474,7 @@ With these pieces, we offer women our highest regard.
 1 – Silver disc 1 (silver disc S, gold flower, floral engraving on back)
 2 – Silver disc 2 (silver disc M, layered gold-and-silver flower, peony engraving on back)
 3 – Flat-hammered bracelet (two gold flowers, fine scrolling-vine engraving, floral interior engraving; shape and size for women; circumference excluding opening 14.3 cm, opening 2 cm)
-4 – B ring (knot gold accent, flower and fine scrolling-vine engraving, Japanese size 8 / US size 4.5)
+4 – B ring (gold Tally accent, flower and fine scrolling-vine engraving, Japanese size 8 / US size 4.5)
 5 – Cross S (gold flower bud and scrolling leaves, flower and fine scrolling-vine engraving)
 Belongs' aims and aspirations have not changed since we began.
 Thank you for your support. We know the road is long and much remains to do; we cannot be careless.
@@ -1530,7 +1530,7 @@ So Belongs continues on a creative path.
 Only through a sense of something uniquely one's own can a wearer form an emotional connection to a piece.
 Perhaps this is what people mean by the warmth of silver jewelry.
 We believe this is its true appeal.
-1 – Eagle head (gold eyes, flying eagle engraved on back, large knot silver accent)
+1 – Eagle head (gold eyes, flying eagle engraved on back, large silver Tally accent)
 2 – Eagle shield (gold bezel-set rough stone, clouds and halo engraved on back)
 3 – Mobius bracelet (size M, Eagle of Light motifs)
 Lightning, an atmospheric discharge, has an important place in cultures across time and the world.
@@ -1543,7 +1543,7 @@ Now we create it in silver, to bring courage and hope.
 Music: "Thunder In Everyone Of Us" by The Last Sighs Of The Wind
 1 – Silver disc (scrolling-vine lightning, ouroboros engraved on back)
 2 – Flat-hammered bracelet (scrolling-vine lightning, Eagle of Light, floral interior engraving, size M)
-3 – Cross L (scrolling-vine lightning, wing gold accent, knot gold accent, wing and eagle engraving)
+3 – Cross L (scrolling-vine lightning, wing gold accent, gold Tally accent, wing and eagle engraving)
 4 – Clasp bolo tie (improvised; antique-coin clasp with scrolling-leaf gold accent, leather cord, small feather and assorted silver beads)
 We are all small boats on this vast sea, carried by its currents.
 Steam fills breakfast shops; late-night food stalls glow with cooking fires.
@@ -1576,7 +1576,7 @@ So we offer you this summer reflection from the heart.
 3 – Square tag (two snakes and inset gold flower theme, gold accent, back engraving)
 4 – Pin A (silver flower, gold center, scrolling leaves)
 5 – Pin B (silver flower, gold center, scrolling leaves)
-6 – Stud earrings A (knot, 18K gold)
+6 – Stud earrings A (Tally, 18K gold)
 7 – Stud earrings B (hourglass, 18K rose gold)
 You say that time, too, has an end.
 There lies the truth of the universe.
@@ -1797,8 +1797,8 @@ Fish swim, feeling the seasons change in the water.
 Wheat in the fields lowers its once-proud head.
 Wildflowers on the hillside wither, then bloom again.
 Music: "Waiting for Sunrise" by April Rain.
-1 – Silver disc L (knot gold accent, snake-bone engraving)
-2 – Mobius bracelet (knot gold accent, gold flower, snake-bone engraving, size M)
+1 – Silver disc L (gold Tally accent, snake-bone engraving)
+2 – Mobius bracelet (gold Tally accent, gold flower, snake-bone engraving, size M)
 3 – Flat-hammered ring (gold flower, snake-bone engraving, Japanese size 15.5)
 In the beginning, chaos.
 In a thought, space expanded and the universe took form.
@@ -1814,7 +1814,7 @@ Then let us give it form in silver.
 1 – Silver disc L (handmade gold horse head, horse-themed back engraving)
 2 – Flat-hammered bracelet (two-flower engraving, interior engraving; inner diameter 6.7 cm, circumference excluding opening 16 cm, opening 3 cm)
 3 – K ring (three-flower theme, Japanese size 21)
-4 – Cross L (rough stone set in gold, knot gold accent)
+4 – Cross L (rough stone set in gold, gold Tally accent)
 5 – Eagle head (gold eyes, thematic carving, far-flying eagle gold accent on back)
 At first, we did not know what kind of piece we would make.
 Almost by intuition, we completed its first form, step by step.
@@ -1929,7 +1929,7 @@ May the warmth of home always stay with you.
 Have a happy long holiday.
 1 -> Horse head (family theme, large relief, back engraving)
 2 -> Disc S (gold accent, gilded snake head)
-3 -> B ring (knot gold accent, sunflower, Japanese size 11.5)
+3 -> B ring (gold Tally accent, sunflower, Japanese size 11.5)
 4 -> Mobius bracelet (family theme, size L)
 5 -> Antique-coin tag (reworked antique coin, eagle and feather carving)
 6 -> Dog tag (hammered texture, eagle-head relief, back engraving)
@@ -1942,7 +1942,7 @@ We are born alone and leave alone.
 Only light, love and redemption accompany the whole journey.
 *Music from the Django Unchained soundtrack.
 1 -> Cross M (Cross gold accent, back engraving)
-2 -> Cross M (knot gold accent, back engraving)
+2 -> Cross M (gold Tally accent, back engraving)
 3 -> Cross M (gold flower, back engraving)
 4 -> Cross M (wing gold accent, back engraving)
 The true light illuminates everyone born into the world. (Translated from the source's quotation of John 1:9.)
@@ -1950,7 +1950,7 @@ Yes, a candle can dispel the darkness of night, but only love and redemption can
 His light is brighter than the morning star, vaster than the stars of the universe.
 He will light the road ahead of us forever.
 *Music from Christian Songs Music.
-1 -> Cross L (Cross gold accent, floral-vine back engraving + knot gold accent)
+1 -> Cross L (Cross gold accent, floral-vine back engraving + gold Tally accent)
 2 -> Eggplant-shaped tag (Cross gold accent, scrolling-vine clouds + holy light engraved on back)
 3 -> Disc M (Cross gold accent, auspicious clouds + holy light engraved on back)
 4 -> Disc S (Cross gold accent, flowers and vines + cross engraved on back)
@@ -2034,7 +2034,7 @@ Let what you held and what you missed become warm memories. Smile gently, and tr
     "6->马头坠（金眼，银花金蕊，背刻抽象马）": "6 -> Horse-head pendant (gold eye, silver flower with gold center, abstract horse engraved on the back)",
     "2月春风逐残霾，暖阳抚嫩芽，晨露慰草木，": "February winds clear the last haze. Warm sun touches new shoots; morning dew settles on the leaves.",
     "人间青绿可爱。": "The world is green and lovely again.",
-    "而我们也将跟着风的节奏，朝着光的方向，带着希望的感动，继续在艺术的长河里奔流向前。": "We follow the wind toward the light, carrying that hope into the work ahead.",
+    "而我们也将跟着风的节奏，朝着光的方向，带着希望的感动，继续在艺术的长河里奔流向前。": "And we will follow the rhythm of the wind toward the light, moved by hope as we flow onward in the river of art.",
     "1 -> L十字架（守望鹰首点金、金梗羽毛、满雕刻、于公立2022年制作）": "1 -> L Cross (watchful-eagle-head gold accent, feather with gold shaft, fully engraved, made in 2022)",
     "2 -> 银饼（鹰主题雕刻、点金眼、羽翼点金、背刻浪草、点金逐日鹰刻印）": "2 -> Silver medallion (eagle carving, gold eye, wing gold accent, waves and vines engraved on the back, sun-chasing eagle stamp on a gold accent)",
     "3 -> 平打开口戒指（日码16.5、金花、唐草雕刻）": "3 -> Flat-forged open ring (Japanese size 16.5, gold flower, scrolling-vine engraving)",
@@ -2055,7 +2055,7 @@ Let what you held and what you missed become warm memories. Smile gently, and tr
     "你伸了个懒腰，抖了抖肩膀上的泥，": "You stretch and shake the soil from your shoulders.",
     "环望四周，此时漫山遍野都是你；": "Look around: the hills are full of you.",
     "你向着阳光微笑，你迎着劲风摇曳，": "You smile toward the sun and sway in the wind,",
-    "一丛丛欢愉的精灵，一曲曲浪漫的旋律；": "clusters of small, joyful spirits, melodies of spring.",
+    "一丛丛欢愉的精灵，一曲曲浪漫的旋律；": "clusters of joyful spirits, romantic melodies;",
     "就这样，你哼着歌，我哼着你；": "You hum a song. I hum you.",
     "就这样，你负责绽放，我负责铭记；": "You bloom. I remember.",
     "最后，我把你藏进我的春天，藏进我的心。": "I keep you in my spring, and in my heart.",
@@ -2184,7 +2184,7 @@ Let what you held and what you missed become warm memories. Smile gently, and tr
     "7.羽翼（#30 敏锐的隼于羽毛卷叶的海洋中遨游，愿美好常伴，初心不泯。）": "7. Wings (#30: a keen-eyed falcon travels through a sea of feathers and scrolling leaves. May goodness stay close, and the first intention endure.)",
     "*材质：配方Au750": "Materials: formulated Au750",
     "2.银饼套装（代表自由的羽翼在正午的阳光下闪着金色的光芒，万里碧空，猎鹰盘旋，远处雄鹰于高处眺望。搭配：金环，0.3*60珠链/符节Logo，圆珠2）": "2. Silver medallion set (wings of freedom shine gold in the midday sun. A falcon circles in a clear sky; far away, an eagle watches from above. Pairing: gold ring, 0.3 * 60 bead chain / tally logo, 2 round beads)",
-    "4.M十字套装（麦穗与葡萄叶的呼应着，守护这收获的季节。搭配：金环、甜甜圈2、0.3*60cm沙漏印台莫比乌斯丸链。配方做旧）": "4. M Cross set (wheat and grape leaves echo one another, guarding the harvest season. Pairing: gold ring, 2 donut beads, 0.3 * 60 cm round-link chain with hourglass stamp base and Mobius clasp. Formulated antiqued finish)",
+    "4.M十字套装（麦穗与葡萄叶的呼应着，守护这收获的季节。搭配：金环、甜甜圈2、0.3*60cm沙漏印台莫比乌斯丸链。配方做旧）": "4. M Cross set (wheat and grape leaves echo one another, guarding the harvest season. Pairing: gold ring, 2 donut beads, 0.3 * 60 cm Mobius round-link chain with an hourglass stamp base. Formulated antiqued finish)",
     "●配件": "Components",
     "6.双生衔尾蛇胸针": "6. Twin Ouroboros Brooch",
     "一支金色的小麦穗。金银蛇首相望相伴，构成生命的循环，轮回无数，彼此守护。": "An ear of gold wheat. Gold and silver serpent heads face one another, companions in life's endless cycle, each guarding the other.",
