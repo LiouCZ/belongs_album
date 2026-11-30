@@ -11,7 +11,7 @@ const playwrightRequire = process.env.PLAYWRIGHT_MODULE_DIR
 const { chromium } = playwrightRequire("playwright");
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const pageUrl = `file://${path.join(root, "vip.html")}`;
+const pageUrl = `file://${path.join(root, "vip.html")}?lang=zh`;
 const outputDir = path.join(root, "tmp-test-output");
 const onePixelPng =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=";
@@ -94,7 +94,7 @@ async function assertCustomRulesPageLinkAndContent(browser) {
   const rulesLink = page.getByRole("link", { name: "查看定制规则" });
   await expectVisible(rulesLink);
   await rulesLink.click();
-  await page.waitForURL(/custom-rules\.html$/);
+  await page.waitForURL(/custom-rules\.html\?lang=zh$/);
 
   await expectVisible(page.getByRole("heading", { name: "VIP 定制规则", exact: true }));
   await expectVisible(page.getByRole("heading", { name: "积分规则", exact: true }));

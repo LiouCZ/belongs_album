@@ -10,16 +10,45 @@ const { chromium } = require("playwright");
 const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
 const routes = ["index.html", "player.html", "brand-story.html", "vip.html", "custom-rules.html"];
 try {
-  for (const width of [1440, 390, 320]) {
+  for (const width of [1440, 681, 680, 390, 320]) {
     for (const route of routes) {
       const context = await browser.newContext({ viewport: { width, height: 1000 }, reducedMotion: "reduce" });
       const page = await context.newPage();
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
       await page.addInitScript(() => { try { localStorage.setItem("belongs:intro-seen", "1"); } catch {} });
-      await page.goto(`file://${path.join(root, route)}`);
+      await page.goto(`file://${path.join(root, route)}?lang=zh`);
       assert.equal(await page.locator("#languageSelect").count(), 1, `${route}: shared language selector`);
       assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
+      if (["index.html", "player.html", "brand-story.html"].includes(route)) {
+        const layout = await page.evaluate(() => {
+          const select = document.querySelector("#languageSelect");
+          const title = document.querySelector(".brand h1").getBoundingClientRect();
+          const box = select.getBoundingClientRect();
+          return {
+            inBrand: select.closest(".language-control").parentElement.matches(".album-header .brand-heading"),
+            alongsideTitle: box.left >= title.right && Math.abs((box.top + box.bottom - title.top - title.bottom) / 2) <= 2,
+            labels: [...select.options].map((option) => option.textContent),
+          };
+        });
+        assert.equal(layout.inBrand, true, `${route} ${width}: language control belongs in the brand row`);
+        assert.equal(layout.alongsideTitle, true, `${route} ${width}: selector sits beside the title without overlap`);
+        assert.deepEqual(layout.labels, ["中文", "English"]);
+      } else {
+        assert.equal(await page.locator("#languageSelect").evaluate((node) => node.closest(".vip-header-actions") !== null), true,
+          `${route}: language control shares the header utility row`);
+      }
+      assert.equal(await page.locator(".language-icon").count(), 1, "compact language icon is present");
+      assert.equal(await page.locator(".language-icon").getAttribute("data-language"), "zh", "Chinese uses the China flag");
+      assert.equal(await page.locator(".language-icon svg").count(), 1, "flag is embedded without an external image request");
+      assert.equal(await page.locator(".language-icon").evaluate((node) => getComputedStyle(node).maskImage), "none", "flag remains visible without an external CSS mask");
+      assert.equal(await page.locator(".language-current").textContent(), "中");
+      assert.equal(await page.locator(".language-control").evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        const icon = node.querySelector(".language-icon").getBoundingClientRect();
+        return box.width <= 56 && box.height >= (innerWidth <= 680 ? 44 : 32)
+          && icon.width <= 20 && icon.height <= 20 && getComputedStyle(node).borderWidth === "0px";
+      }), true, "small borderless icon keeps a usable touch target");
       const initial = await page.evaluate(() => ({ images: [...document.querySelectorAll("#gallery .thumb > img")].map((node) => node.getAttribute("src")), form: document.querySelector("#vipForm")?.elements.length }));
       if (route === "vip.html") {
         await page.locator('input[name="称呼"]').fill("Alex 陈");
@@ -27,6 +56,8 @@ try {
       }
       await page.locator("#languageSelect").selectOption("en");
       assert.equal(await page.locator("html").getAttribute("lang"), "en");
+      assert.equal(await page.locator(".language-current").textContent(), "EN");
+      assert.equal(await page.locator(".language-icon").getAttribute("data-language"), "en", "switching to English also switches to the UK flag");
       assert.equal(await page.locator('.site-nav a[href*="player.html"]').evaluateAll((nodes) => nodes.every((node) => new URL(node.href).searchParams.get("lang") === "en")), true);
       assert.match(await page.title(), /BELONGS B&K/);
       assert.doesNotMatch(await page.title(), /官方|玩家|故事|定制/);
@@ -51,6 +82,8 @@ try {
       }
       await page.locator("#languageSelect").selectOption("zh");
       assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
+      assert.equal(await page.locator(".language-current").textContent(), "中");
+      assert.equal(await page.locator(".language-icon").getAttribute("data-language"), "zh", "switching back restores the China flag");
       assert.deepEqual(errors, [], `${route}: browser errors`);
       await context.close();
       console.log(`PASS bilingual static page and state: ${route} ${width}px`);
@@ -64,6 +97,8 @@ try {
   const pageTwo = await page.locator("#gallery .card").first().getAttribute("data-id");
   await page.locator("#languageSelect").selectOption("zh");
   assert.equal(await page.locator("#gallery .card").first().getAttribute("data-id"), pageTwo);
+  await page.locator("#searchInput").fill("羽翼 #21");
+  assert.equal(await page.locator("#visibleCount").textContent(), "1");
   await page.locator("#gallery .card").first().click();
   await page.locator("#nextImage").click();
   const image = await page.locator("#detailImage").getAttribute("src");
@@ -108,10 +143,10 @@ try {
   assert.notEqual(await page.locator("#dailyPick").getAttribute("data-discovery-id"), discoveryId);
   await page.locator(".site-egg-header button").click();
   await page.evaluate(() => openArticle(state.articles.keys().next().value));
-  const articleImages = await page.locator("#articleBody img").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("src")));
+  const articleImages = await page.locator("#articleBody img").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("src") || node.getAttribute("data-src")));
   await page.evaluate(() => window.BelongsI18n.setLanguage("zh"));
   assert.equal(await page.locator("#articleDialog").evaluate((node) => node.open), true);
-  assert.deepEqual(await page.locator("#articleBody img").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("src"))), articleImages);
+  assert.deepEqual(await page.locator("#articleBody img").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("src") || node.getAttribute("data-src"))), articleImages);
   await context.close();
   const blocked = await browser.newContext();
   const blockedPage = await blocked.newPage();

@@ -1,33 +1,61 @@
 .language-control {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
+  justify-content: center;
+  width: 52px;
+  height: 32px;
   flex: 0 0 auto;
-  min-width: 0;
+  border-radius: 4px;
   color: var(--header-secondary, #60686a);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0;
 }
 
+.language-display { display: inline-flex; align-items: center; gap: 6px; pointer-events: none; }
+.language-current { min-width: 16px; text-align: center; font-weight: 500; }
+.language-icon {
+  display: block;
+  width: 20px;
+  height: 14px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 1px;
+}
+.language-icon svg { display: block; width: 100%; height: 100%; }
+.language-control:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.language-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+
 .language-control select {
-  width: 112px;
-  min-height: 34px;
-  padding: 5px 8px;
-  border: 1px solid currentColor;
-  border-radius: 6px;
-  background: transparent;
-  color: inherit;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   cursor: pointer;
 }
 
 .language-control select option { color: #111315; background: #f4f1ea; }
-.language-control select:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.album-header > .language-control { grid-column: 1 / -1; justify-self: end; }
-.vip-hero > .language-control { margin: 0 0 20px; color: #60686a; }
+
+.album-header .brand { row-gap: 8px; }
+.album-header .brand-copy { display: contents; }
+.album-header .brand > .brand-mark { grid-column: 1; grid-row: 1 / span 2; }
+.album-header .brand-heading { display: flex; align-items: center; gap: 20px; min-width: 0; grid-column: 2; grid-row: 1; }
+.album-header .brand-heading h1 { min-width: 0; }
+.album-header .brand-description { grid-column: 2; grid-row: 2; margin-top: 0; }
+
+.vip-header-actions { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.vip-header-actions .back-link, .vip-header-actions .rules-link { position: static; margin: 0; }
+.vip-header-actions .back-link { flex: 0 0 auto; }
+.vip-header-actions .rules-link { min-width: 0; justify-content: center; text-align: center; line-height: 1.35; }
+.vip-header-actions > .language-control { margin-left: auto; color: #60686a; }
 .is-exporting .language-control { display: none; }
+.is-exporting .vip-header-actions { display: none; }
 
 html[lang="en"] .brand-description-line { display: inline; }
 html[lang="en"] .brand-description-line + .brand-description-line::before { content: " "; }
@@ -45,12 +73,16 @@ html[lang="en"] .detail-spec-row { grid-template-columns: minmax(80px, 110px) mi
 html[lang="en"] .release-nav { flex-wrap: wrap; }
 
 @media (min-width: 761px) {
-  .vip-page:not(.rules-page) > .vip-hero > .language-control { zoom: 1.53846154; }
+  .vip-page:not(.rules-page) .vip-header-actions > .language-control { zoom: 1.53846154; }
 }
 
 @media (max-width: 680px) {
-  .language-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .album-header > .language-control { margin-top: 2px; }
+  .album-header .brand-heading { justify-content: space-between; gap: 8px; }
+  .album-header .brand > .brand-mark { grid-row: 1; }
+  .album-header .brand-description { grid-column: 1 / -1; }
+  .language-control { height: 44px; }
+  .vip-header-actions { gap: 8px; margin-bottom: 24px; }
+  .vip-header-actions .back-link, .vip-header-actions .rules-link { min-height: 44px; padding-inline: 10px; font-size: 12px; }
   html[lang="en"] .album-navigation .site-nav { gap: 2px; }
   html[lang="en"] .album-navigation .site-nav .top-link { padding-inline: 6px; font-size: 12px; }
   html[lang="en"] .brand-description { font-size: 12px; }
@@ -62,6 +94,10 @@ html[lang="en"] .release-nav { flex-wrap: wrap; }
   html[lang="en"] .player-album .controls .search-wrap { grid-column: auto; }
   html[lang="en"] .vip-hero h1 { font-size: 22px; line-height: 1.35; }
   html[lang="en"] .back-link, html[lang="en"] .rules-link { font-size: 11px; padding-inline: 8px; }
+}
+
+@media (max-width: 580px) {
+  .album-header .brand { column-gap: 8px; }
 }
 
 @media (max-width: 360px) {

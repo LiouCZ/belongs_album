@@ -1,9 +1,24 @@
 (() => {
   const storageKey = "belongs:language";
+  const regionCacheKey = "belongs:region-language";
+  const regionCacheAge = 24 * 60 * 60 * 1000;
+  const flags = {
+    zh: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><path fill="#de2910" d="M0 0h30v20H0z"/><g fill="#ffde00"><path d="m5 2 1.76 5.43-4.61-3.36h5.7L3.24 7.43Z"/><path id="flag-star" d="m0-1 .59 1.81L-.95-.31h1.9L-.59.81Z" transform="translate(10 2) rotate(23)"/><path d="m0-1 .59 1.81L-.95-.31h1.9L-.59.81Z" transform="translate(12 4) rotate(46)"/><path d="m0-1 .59 1.81L-.95-.31h1.9L-.59.81Z" transform="translate(12 7) rotate(70)"/><path d="m0-1 .59 1.81L-.95-.31h1.9L-.59.81Z" transform="translate(10 9) rotate(20)"/></g></svg>',
+    en: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="m0 0 60 30M60 0 0 30"/><path fill="#c8102e" d="m0 0 30 15h-4L0 2zm60 0L30 15v-2L56 0zM0 30l30-15v2L4 30zm60 0L30 15h4l26 13z"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/></svg>',
+  };
   const supported = (value) => value === "en" ? "en" : value === "zh" || value === "zh-CN" ? "zh" : null;
   let stored;
-  try { stored = localStorage.getItem(storageKey); } catch { /* Static files may restrict storage. */ }
-  let language = supported(new URLSearchParams(location.search).get("lang")) || supported(stored) || "zh";
+  let cached;
+  try {
+    stored = localStorage.getItem(storageKey);
+    cached = JSON.parse(localStorage.getItem(regionCacheKey) || "null");
+  } catch { /* Static files may restrict storage, or contain an invalid cache. */ }
+  const preference = supported(new URLSearchParams(location.search).get("lang")) || supported(stored);
+  const cacheAge = Date.now() - cached?.at;
+  const cachedLanguage = Number.isFinite(cached?.at) && cacheAge >= 0 && cacheAge < regionCacheAge ? supported(cached?.language) : null;
+  const browserLanguage = navigator.languages?.[0] || navigator.language || "zh";
+  let language = preference || cachedLanguage || (browserLanguage.toLowerCase().startsWith("zh") ? "zh" : "en");
+  let languageChosen = Boolean(preference);
   const originals = new WeakMap();
   const originalAttributes = new WeakMap();
   const normalize = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
@@ -77,15 +92,26 @@
     document.documentElement.lang = language === "en" ? "en" : "zh-CN";
     const select = document.querySelector("#languageSelect");
     if (select) select.value = language;
+    const current = document.querySelector(".language-current");
+    const label = language === "en" ? "EN" : "中";
+    if (current && current.textContent !== label) current.textContent = label;
+    const icon = document.querySelector(".language-icon");
+    if (icon && icon.dataset.language !== language) {
+      icon.innerHTML = flags[language];
+      icon.dataset.language = language;
+    }
     updateLinks();
   }
 
-  function setLanguage(value, updateUrl = true) {
+  function setLanguage(value, updateUrl = true, remember = true) {
     const next = supported(value);
     if (!next) return;
     const changed = next !== language;
     language = next;
-    try { localStorage.setItem(storageKey, language); } catch { /* URL links also preserve the selection. */ }
+    if (remember) {
+      languageChosen = true;
+      try { localStorage.setItem(storageKey, language); } catch { /* URL links also preserve the selection. */ }
+    }
     if (updateUrl) {
       const url = new URL(location.href);
       url.searchParams.set("lang", language);
@@ -96,24 +122,49 @@
     apply();
   }
 
+  async function detectRegionLanguage() {
+    if (languageChosen || cachedLanguage) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2000);
+    try {
+      const response = await fetch("https://api.country.is/", {
+        signal: controller.signal, credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store",
+      });
+      if (!response.ok) return;
+      const { country } = await response.json();
+      if (!/^[A-Z]{2}$/.test(country) || languageChosen) return;
+      const detected = country === "CN" ? "zh" : "en";
+      try { localStorage.setItem(regionCacheKey, JSON.stringify({ language: detected, at: Date.now() })); }
+      catch { /* Region detection also works without persistent storage. */ }
+      setLanguage(detected, false, false);
+    } catch { /* Keep the browser-language fallback when the lookup is unavailable. */ }
+    finally { clearTimeout(timeout); }
+  }
+
   function mountSelector() {
     const control = document.createElement("label");
     control.className = "language-control";
     control.dataset.html2canvasIgnore = "true";
-    control.innerHTML = '<span class="language-label">Language</span><select id="languageSelect" aria-label="Language / 语言"><option value="zh">简体中文</option><option value="en">English</option></select>';
-    const mobile = matchMedia("(max-width: 680px)");
-    function position() {
-      const navigation = document.querySelector(".album-navigation");
-      const header = document.querySelector(".album-header");
-      const hero = document.querySelector(".vip-hero");
-      const parent = navigation && !mobile.matches ? navigation : header || hero;
-      if (!parent || control.parentNode === parent) return;
-      if (hero === parent) parent.prepend(control);
-      else parent.append(control);
+    control.dataset.i18nSkip = "true";
+    control.title = "切换语言 / Change language";
+    control.innerHTML = '<span class="language-display" aria-hidden="true"><span class="language-icon"></span><span class="language-current">中</span></span><select id="languageSelect" aria-label="Language / 语言"><option value="zh">中文</option><option value="en">English</option></select>';
+    const select = control.querySelector("select");
+    const brand = document.querySelector(".album-header .brand");
+    const hero = document.querySelector(".vip-hero");
+    if (brand) {
+      const title = brand.querySelector("h1");
+      const heading = document.createElement("div");
+      heading.className = "brand-heading";
+      title.before(heading);
+      heading.append(title, control);
+    } else if (hero) {
+      const actions = document.createElement("div");
+      actions.className = "vip-header-actions";
+      for (const link of hero.querySelectorAll(".back-link, .rules-link")) actions.append(link);
+      actions.append(control);
+      hero.prepend(actions);
     }
-    position();
-    mobile.addEventListener("change", position);
-    control.querySelector("select").addEventListener("change", (event) => setLanguage(event.target.value));
+    select.addEventListener("change", (event) => setLanguage(event.target.value));
   }
 
   window.BelongsI18n = Object.freeze({ t, content, date, apply, setLanguage, english: () => language === "en" });
@@ -130,5 +181,6 @@
     });
     observer.observe(document.body, { childList: true, subtree: true, characterData: true,
       attributes: true, attributeFilter: ["title", "aria-label", "placeholder", "alt", "href"] });
+    void detectRegionLanguage();
   }, { once: true });
 })();
