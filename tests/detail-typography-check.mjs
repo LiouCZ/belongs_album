@@ -29,8 +29,9 @@ async function checkOfficial(browser, width) {
   const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto(`file://${path.join(root, "index.html")}`);
+  await page.goto(`file://${path.join(root, "index.html")}?lang=zh`);
   await page.locator("#closeIntro").click();
+  await page.locator("#pageSizeSelect").selectOption("100");
   const articles = await page.evaluate(() => window.BELONGS_CURATED.articles);
   for (const article of articles) {
     await page.locator("#searchInput").fill(article.date);
@@ -40,7 +41,7 @@ async function checkOfficial(browser, width) {
       const caption = page.locator("#detailCaption");
       assert.equal(await caption.locator(".detail-specs").count(), 1, "type, motifs and specifications share one aligned section");
       assert.equal(await caption.locator(".detail-specs dt").count(), 5);
-      assert.deepEqual(await caption.locator(".detail-specs dt").evaluateAll((nodes) => nodes.map((node) => node.dataset.label || node.textContent)),
+      assert.deepEqual(await caption.locator(".detail-specs dt").evaluateAll((nodes) => nodes.map((node) => (node.dataset.label || node.textContent).replace(/^[*＊]/, ""))),
         ["制作类型：", "元素：", "搭配：", "规格：", "材质："]);
       assert.equal(await caption.locator('dt[data-label="制作类型："]').evaluate((node) => getComputedStyle(node, "::before").content), '"制作类型："');
       assert.equal(await caption.locator('dt[data-label="元素："]').evaluate((node) => getComputedStyle(node, "::before").content), '"元素："');
@@ -102,7 +103,7 @@ async function run() {
   try {
     for (const width of [1440, 390, 320]) await checkOfficial(browser, width);
     const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
-    await page.goto(`file://${path.join(root, "player.html")}`);
+    await page.goto(`file://${path.join(root, "player.html")}?lang=zh`);
     await page.locator("#searchInput").fill("羽翼 #21");
     await page.locator("#gallery .card").click();
     assert.equal(await page.locator("#detailCaption").textContent(), await page.evaluate(() => state.activeGroup.caption));

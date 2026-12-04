@@ -51,7 +51,7 @@ try {
     page.setDefaultTimeout(5000);
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto(`file://${path.join(root, "index.html")}${view === "list" ? "?view=list" : ""}`);
+    await page.goto(`file://${path.join(root, "index.html")}${view === "list" ? "?view=list&lang=zh" : "?lang=zh"}`);
     await page.locator("#closeIntro").click();
     const select = page.getByRole("combobox", { name: "品类筛选" });
     assert.equal(await select.isVisible(), true);
@@ -120,7 +120,7 @@ try {
     await page.close();
   }
   const player = await browser.newPage();
-  await player.goto(`file://${path.join(root, "player.html")}`);
+  await player.goto(`file://${path.join(root, "player.html")}?lang=zh`);
   assert.equal(await player.locator("#categorySelect").count(), 0);
   assert.equal(await player.locator("#visibleCount").textContent(), "30");
   await player.close();

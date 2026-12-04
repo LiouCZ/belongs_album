@@ -15,7 +15,7 @@ const chromePath = process.env.CHROME_EXECUTABLE || "/Applications/Google Chrome
 async function openHome(browser, query = "", viewport = { width: 1280, height: 900 }) {
   const page = await browser.newPage({ viewport });
   page.setDefaultTimeout(5000);
-  await page.goto(`file://${path.join(root, "index.html")}${query}`);
+  await page.goto(`file://${path.join(root, "index.html")}${query}${query ? "&" : "?"}lang=zh`);
   await page.locator("#closeIntro").click();
   return page;
 }
@@ -117,7 +117,7 @@ async function run() {
     }
 
     const player = await browser.newPage();
-    await player.goto(`file://${path.join(root, "player.html")}`);
+    await player.goto(`file://${path.join(root, "player.html")}?lang=zh`);
     assert.equal(await player.locator("#viewSwitch").count(), 0);
     assert.equal(await player.locator(".gallery .card-list").count(), 0);
     await player.close();

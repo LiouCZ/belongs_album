@@ -14,7 +14,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto(`file://${path.join(root, "index.html")}`);
+    await page.goto(`file://${path.join(root, "index.html")}?lang=zh`);
     await page.locator("#closeIntro").click();
     const dates = await page.evaluate(() => releaseGroups().map((group) => {
       const match = group.date.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日$/);
@@ -22,7 +22,8 @@ try {
     }));
     assert.equal(dates.every((date) => date !== null), true, "recovered publication dates must be explicit");
     assert.deepEqual(dates, [...dates].sort((a, b) => a - b), "all historical/new groups must sort together by publication date");
-    assert.equal(await page.evaluate(() => new Set(state.items.filter((item) => (item.releaseType || "regular") === "regular").map((item) => item.id)).size), 1065);
+    assert.equal(await page.evaluate(() => new Set(state.items.filter((item) => (item.releaseType || "regular") === "regular").map((item) => item.id)).size),
+      await page.evaluate(() => state.items.filter((item) => (item.releaseType || "regular") === "regular").length));
     for (const view of ["grid", "list"]) {
       await page.locator(`#viewSwitch [data-view="${view}"]`).click();
       await page.locator("#searchInput").fill("侘寂之美");

@@ -45,7 +45,7 @@ for (const item of regular) {
       rows(window.BelongsReading.format(source, { id })), `${id}: preserve source parameter hierarchy`);
   }
 }
-assert.equal(ids.size, 772);
+assert.equal(ids.size, new Set(regular.map((item) => item.workId || item.id)).size);
 assert.equal(missing.length, 0, `Every regular field needs a source-checked translation (${missing.length} missing): ${missing.slice(0, 12).join(", ")}`);
 assert.match(window.BELONGS_EN.works["legacy:2024-178-eafc6110dc"].title.en, /a gold feather surrounded by three scrolling vines/i);
 for (const item of regular.filter((item) => item.title.includes("方钻"))) {

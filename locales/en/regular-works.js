@@ -13652,6 +13652,138 @@
       "en": "Wide cuff with a flat-forged surface\nEstablished design\nGold tally, gilt feather, scrolling-vine feather, scrolling-vine eagle head\nPairing: none\nSize: ≈outer circumference 15cm + opening 3cm\nMaterials: formulated S925, Au750"
     }
   },
+  "wechat:bE9BWdIFu79X8zytdROM_Q:01": {
+    "title": {
+      "source": "雏翼戒指",
+      "en": "Young Wings Ring"
+    },
+    "caption": {
+      "source": "雏翼造型戒指\n固定品类\n金沙漏 鎏金嘴飞羽鹰首\n*搭配：无\n*规格：HK ≈18.5\n*材质：配方S925 Au750\n\n——祝福与羁绊——",
+      "en": "Young Wings ring\nEstablished design\nGold hourglass, soaring eagle head with a gilt beak\nPairing: none\n*Size: HK ≈18.5\nMaterials: formulated S925, Au750\n\n——Blessings and Bonds——"
+    },
+    "heading": {
+      "source": "雏翼戒指",
+      "en": "Young Wings Ring"
+    },
+    "lead": {
+      "source": "",
+      "en": ""
+    },
+    "description": {
+      "source": "雏翼造型戒指\n固定品类\n金沙漏 鎏金嘴飞羽鹰首\n*搭配：无\n*规格：HK ≈18.5\n*材质：配方S925 Au750",
+      "en": "Young Wings ring\nEstablished design\nGold hourglass, soaring eagle head with a gilt beak\nPairing: none\n*Size: HK ≈18.5\nMaterials: formulated S925, Au750"
+    }
+  },
+  "wechat:bE9BWdIFu79X8zytdROM_Q:02": {
+    "title": {
+      "source": "符节戒指",
+      "en": "Tally Ring"
+    },
+    "caption": {
+      "source": "符节造型戒指\n固定品类\n金符节 缰绳 唐草 鎏金花\n*搭配：无\n*规格：HK≈16\n*材质：配方S925 Au750 氧化\n\n——祝福与羁绊——",
+      "en": "Tally-shaped ring\nEstablished design\nGold tally, reins, arabesques, gilt flower\nPairing: none\n*Size: HK≈16\n*Materials: formulated S925, Au750, oxidized finish\n\n——Blessings and Bonds——"
+    },
+    "heading": {
+      "source": "符节戒指",
+      "en": "Tally Ring"
+    },
+    "lead": {
+      "source": "",
+      "en": ""
+    },
+    "description": {
+      "source": "符节造型戒指\n固定品类\n金符节 缰绳 唐草 鎏金花\n*搭配：无\n*规格：HK≈16\n*材质：配方S925 Au750 氧化",
+      "en": "Tally-shaped ring\nEstablished design\nGold tally, reins, arabesques, gilt flower\nPairing: none\n*Size: HK≈16\n*Materials: formulated S925, Au750, oxidized finish"
+    }
+  },
+  "wechat:bE9BWdIFu79X8zytdROM_Q:03": {
+    "title": {
+      "source": "合心牌",
+      "en": "Joined Hearts Tag"
+    },
+    "caption": {
+      "source": "锁芯双层吊坠\n固定品类\n金信使 金沙漏 唐草 羽翼\n*搭配：无\n*规格：标准\n*材质：配方S925 Au750 氧化\n\n——祝福与羁绊——",
+      "en": "Two-layer lock-cylinder pendant\nEstablished design\nGold messenger, gold hourglass, arabesques, wings\nPairing: none\nSize: standard\n*Materials: formulated S925, Au750, oxidized finish\n\n——Blessings and Bonds——"
+    },
+    "heading": {
+      "source": "合心牌",
+      "en": "Joined Hearts Tag"
+    },
+    "lead": {
+      "source": "",
+      "en": ""
+    },
+    "description": {
+      "source": "锁芯双层吊坠\n固定品类\n金信使 金沙漏 唐草 羽翼\n*搭配：无\n*规格：标准\n*材质：配方S925 Au750 氧化",
+      "en": "Two-layer lock-cylinder pendant\nEstablished design\nGold messenger, gold hourglass, arabesques, wings\nPairing: none\nSize: standard\n*Materials: formulated S925, Au750, oxidized finish"
+    }
+  },
+  "wechat:bE9BWdIFu79X8zytdROM_Q:04": {
+    "title": {
+      "source": "镂空M十字",
+      "en": "Openwork M Cross"
+    },
+    "caption": {
+      "source": "十字造型吊坠\n固定品类\n金沙漏 单侧内鎏金唐草Bless 鎏金唐草 十字刻印\n*搭配：无\n*规格：M\n*材质：配方S925  Au750 氧化\n\n——祝福与羁绊——",
+      "en": "Cross-shaped pendant\nEstablished design\nGold hourglass, gilt arabesques and Bless on one inner side, gilt arabesques, cross engraving\nPairing: none\n*Size: M\n*Materials: formulated S925, Au750, oxidized finish\n\n——Blessings and Bonds——"
+    },
+    "heading": {
+      "source": "镂空M十字",
+      "en": "Openwork M Cross"
+    },
+    "lead": {
+      "source": "",
+      "en": ""
+    },
+    "description": {
+      "source": "十字造型吊坠\n固定品类\n金沙漏 单侧内鎏金唐草Bless 鎏金唐草 十字刻印\n*搭配：无\n*规格：M\n*材质：配方S925  Au750 氧化",
+      "en": "Cross-shaped pendant\nEstablished design\nGold hourglass, gilt arabesques and Bless on one inner side, gilt arabesques, cross engraving\nPairing: none\n*Size: M\n*Materials: formulated S925, Au750, oxidized finish"
+    }
+  },
+  "wechat:bE9BWdIFu79X8zytdROM_Q:05": {
+    "title": {
+      "source": "狗牌",
+      "en": "Dog Tag"
+    },
+    "caption": {
+      "source": "狗牌造型吊坠\n固定品类\n金花 鎏金花 唐草 羽翼 剪影沙漏刻印\n*搭配：无\n*规格：标准\n*材质：配方S925 Au750\n\n——祝福与羁绊——",
+      "en": "Dog-tag-shaped pendant\nEstablished design\nGold flower, gilt flower, arabesques, wings, hourglass silhouette engraving\nPairing: none\nSize: standard\nMaterials: formulated S925, Au750\n\n——Blessings and Bonds——"
+    },
+    "heading": {
+      "source": "狗牌",
+      "en": "Dog Tag"
+    },
+    "lead": {
+      "source": "",
+      "en": ""
+    },
+    "description": {
+      "source": "狗牌造型吊坠\n固定品类\n金花 鎏金花 唐草 羽翼 剪影沙漏刻印\n*搭配：无\n*规格：标准\n*材质：配方S925 Au750",
+      "en": "Dog-tag-shaped pendant\nEstablished design\nGold flower, gilt flower, arabesques, wings, hourglass silhouette engraving\nPairing: none\nSize: standard\nMaterials: formulated S925, Au750"
+    }
+  },
+  "wechat:bE9BWdIFu79X8zytdROM_Q:06": {
+    "title": {
+      "source": "马首",
+      "en": "Horse Head"
+    },
+    "caption": {
+      "source": "马首造型吊坠\n固定品类\n金符节 唐草马 金眼 鎏金星光花 手刻bls\n*搭配：无\n*规格：标准\n*材质：配方S925 Au750  氧化\n\n——祝福与羁绊——",
+      "en": "Horse-head-shaped pendant\nEstablished design\nGold tally, arabesque horse, gold eye, gilt starlight flower, hand-engraved bls\nPairing: none\nSize: standard\n*Materials: formulated S925, Au750, oxidized finish\n\n——Blessings and Bonds——"
+    },
+    "heading": {
+      "source": "马首",
+      "en": "Horse Head"
+    },
+    "lead": {
+      "source": "",
+      "en": ""
+    },
+    "description": {
+      "source": "马首造型吊坠\n固定品类\n金符节 唐草马 金眼 鎏金星光花 手刻bls\n*搭配：无\n*规格：标准\n*材质：配方S925 Au750  氧化",
+      "en": "Horse-head-shaped pendant\nEstablished design\nGold tally, arabesque horse, gold eye, gilt starlight flower, hand-engraved bls\nPairing: none\nSize: standard\n*Materials: formulated S925, Au750, oxidized finish"
+    }
+  },
   "wechat:gRL-uK_4EeANmPEkVfJKmQ:01": {
     "title": {
       "source": "平打戒指",
@@ -14138,6 +14270,12 @@
     "theme": {
       "source": "——被温暖环绕——",
       "en": "-- Surrounded by warmth --"
+    }
+  },
+  "wechat:bE9BWdIFu79X8zytdROM_Q": {
+    "theme": {
+      "source": "——祝福与羁绊——",
+      "en": "——Blessings and Bonds——"
     }
   },
   "wechat:gRL-uK_4EeANmPEkVfJKmQ": {

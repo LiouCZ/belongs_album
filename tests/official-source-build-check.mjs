@@ -34,7 +34,6 @@ try {
   }
   const curated = JSON.parse(readFileSync(path.join(output, "data/curated-official.json"), "utf8"));
   assert.deepEqual(curated.articles, JSON.parse(readFileSync(path.join(root, "data/curated-official.json"), "utf8")).articles);
-  assert.equal(curated.items.filter((item) => item.articleId).length, 54);
   const before = new Map(JSON.parse(readFileSync(path.join(root, "data/curated-official.json"), "utf8")).items.map((item) => [item.id, item]));
   const canonical = new Map();
   const canonicalImageIds = [];

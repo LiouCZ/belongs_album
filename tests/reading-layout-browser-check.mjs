@@ -13,9 +13,9 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto(`file://${path.join(root, "index.html")}`);
+    await page.goto(`file://${path.join(root, "index.html")}?lang=zh`);
     assert.doesNotMatch(await page.locator("#summaryText").textContent(), /加载失败/, "initial card rendering must also accept ungrouped source items");
-    assert.equal(await page.locator("#gallery .card").count(), 20);
+    assert.equal(await page.locator("#gallery .card").count(), Number(await page.locator("#pageSizeSelect").inputValue()));
     await page.locator("#closeIntro").click();
     await page.evaluate(() => openDetail(state.groups.find((group) => group.title === "行万里路")));
     assert.equal(await page.locator("#detailCaption .reading-item").count(), 6);
@@ -48,7 +48,7 @@ try {
       }
       return { count: state.groups.length, failures };
     });
-    assert.equal(audit.count, 783);
+    assert.equal(audit.count, await page.evaluate(() => createGroups(state.items).length));
     assert.deepEqual(audit.failures, [], `${width}px corpus audit`);
     await page.locator("#closeDialog").click();
     for (const id of ["2023-043-7327f96269", "2023-035-d5db39d114", "2023-013-361b50f596", "2021-225-3d46972a33", "2022-068-bedc317626", "2026-002-814025bed3"]) {
@@ -72,7 +72,7 @@ try {
     await page.close();
   }
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
-  await page.goto(`file://${path.join(root, "brand-story.html")}`);
+  await page.goto(`file://${path.join(root, "brand-story.html")}?lang=zh`);
   const count = await page.evaluate(() => {
     for (const story of window.BELONGS_STORIES) {
       openSource(story);

@@ -331,6 +331,17 @@
     "金符节 唐草 远翔鹰": "Gold tally, scrolling vines, far-soaring eagle",
     "侧颜鹰 环抱金鹰盾 手刻沙漏 闪电Free 金孔": "Eagle in profile, embracing gold eagle shield, hand-engraved hourglass, lightning Free motif, gold eyelet",
     "Mini羽翼": "Mini Wings",
-    "唐草 羽毛 手刻沙漏": "Scrolling vines, feather, hand-engraved hourglass"
+    "唐草 羽毛 手刻沙漏": "Scrolling vines, feather, hand-engraved hourglass",
+    "金沙漏 鎏金嘴飞羽鹰首": "Gold hourglass, soaring eagle head with a gilt beak",
+    "*规格：HK ≈18.5": "*Size: HK ≈18.5",
+    "——祝福与羁绊——": "——Blessings and Bonds——",
+    "符节造型戒指": "Tally-shaped ring",
+    "金符节 缰绳 唐草 鎏金花": "Gold tally, reins, arabesques, gilt flower",
+    "*规格：HK≈16": "*Size: HK≈16",
+    "金信使 金沙漏 唐草 羽翼": "Gold messenger, gold hourglass, arabesques, wings",
+    "镂空M十字": "Openwork M Cross",
+    "金沙漏 单侧内鎏金唐草Bless 鎏金唐草 十字刻印": "Gold hourglass, gilt arabesques and Bless on one inner side, gilt arabesques, cross engraving",
+    "金花 鎏金花 唐草 羽翼 剪影沙漏刻印": "Gold flower, gilt flower, arabesques, wings, hourglass silhouette engraving",
+    "金符节 唐草马 金眼 鎏金星光花 手刻bls": "Gold tally, arabesque horse, gold eye, gilt starlight flower, hand-engraved bls"
   });
 })();
