@@ -100,7 +100,7 @@ try {
     });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto("https://belongs.test/brand-story.html");
+    await page.goto("https://belongs.test/brand-story.html?lang=zh");
     await page.waitForFunction(() => [...document.querySelectorAll(".story-ornament")]
       .every((host) => host.dataset.ornamentState === "ready"));
     const bone = page.locator(".story-ornament--bone");

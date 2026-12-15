@@ -47,164 +47,205 @@
   }
 
   function drawBones(context, image, path, width, progress) {
-    const unitWidth = width * image.width / image.height;
-    const count = Math.max(2, Math.floor((path.length - unitWidth) / (unitWidth * 0.83)) + 1);
-    const spacing = (path.length - unitWidth) / (count - 1);
-    // Keep the photographed hooks intact; rotate whole units along the spine.
-    for (let index = 0; index < count; index += 1) {
-      const reveal = clamp(progress * count - index, 0, 1);
-      if (!reveal) break;
-      const distance = unitWidth / 2 + index * spacing;
+    const aspect = image.width / image.height;
+    const thickness = (t) => width * (1 - .82 * Math.pow(t, 1.45));
+    const front = progress * (path.length + width * .55);
+    // Advance by local pitch so the photographed hooks interlock down to the tail.
+    let distance = width * aspect / 2;
+    while (distance < Math.min(front, path.length)) {
+      const height = thickness(distance / path.length);
+      const unitWidth = height * aspect;
+      const reveal = smooth((front - distance) / unitWidth);
       const point = pointAt(path, distance);
+      // A bend travels along the newest joints and settles behind the tip.
+      const phase = (front - distance) / width;
+      const wave = Math.sin(phase * 1.55) * Math.exp(-phase * .36) * (1 - smooth((progress - .8) / .2));
+      const shift = height * .14 * wave;
       context.save();
       context.globalAlpha = reveal;
-      context.translate(point.x, point.y);
-      context.rotate(Math.atan2(point.ty, point.tx));
-      context.drawImage(image, -unitWidth / 2, -width / 2, unitWidth, width);
+      context.translate(point.x - point.ty * shift, point.y + point.tx * shift);
+      context.rotate(Math.atan2(point.ty, point.tx) - .11 * wave);
+      context.drawImage(image, -unitWidth / 2, -height / 2, unitWidth, height);
       context.restore();
+      const nextHeight = thickness(Math.min(1, (distance + unitWidth * .81) / path.length));
+      distance += (height + nextHeight) * .5 * aspect * .81;
     }
   }
 
-  function stem(context, path, width = 1, progress = 1) {
+  const smooth = (t) => {
+    const x = clamp(t, 0, 1);
+    return x * x * (3 - 2 * x);
+  };
+
+  // Draw by distance so even a tight spiral unwinds at a steady speed.
+  function trace(ctx, path, progress, width, color) {
     if (progress <= 0) return;
-    const distance = path.length * clamp(progress, 0, 1);
+    const distance = path.length * Math.min(progress, 1);
     const end = pointAt(path, distance);
-    context.beginPath();
-    context.moveTo(path.points[0].x, path.points[0].y);
-    for (const point of path.points.slice(1)) {
+    ctx.beginPath();
+    ctx.moveTo(path.points[0].x, path.points[0].y);
+    for (const point of path.points) {
       if (point.distance >= distance) break;
-      context.lineTo(point.x, point.y);
+      ctx.lineTo(point.x, point.y);
     }
-    context.lineTo(end.x, end.y);
-    context.strokeStyle = "rgba(177, 199, 159, 0.76)";
-    context.lineWidth = width;
-    context.lineCap = "round";
-    context.stroke();
+    ctx.lineTo(end.x, end.y);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
   }
 
-  function drawLeaf(context, size, progress) {
+  // From the petiole notch to the crown. Each pair describes a curved
+  // valley and a sharp tooth. The five lobes share a single continuous edge.
+  const margin = [
+    [0, .21, .28, .16], [.22, .14, .43, .12], [.37, .09, .55, .055],
+    [.49, .02, .67, -.04], [.61, -.065, .79, -.22], [.71, -.2, .75, -.32],
+    [.61, -.28, .49, -.38], [.6, -.4, .71, -.54], [.62, -.51, .7, -.66],
+    [.63, -.61, .655, -.79], [.54, -.72, .5, -.77], [.48, -.71, .29, -.6],
+    [.36, -.74, .3, -.89], [.26, -.81, .17, -.99], [.135, -.93, 0, -1.105],
+  ];
+
+  function drawLeaf(ctx, size, age, index) {
+    if (age <= 0) return;
+    const length = smooth(age / .67);
+    const open = smooth((age - .1) / .68);
+    const hand = index % 2 ? -1 : 1;
+    ctx.save();
+    ctx.globalAlpha = smooth(age / .24);
+    ctx.rotate(hand * (.35 * (1 - open) - .055 * Math.sin(age * Math.PI)));
+    ctx.scale(.09 + .91 * open, .04 + .96 * length);
+    const half = (side) => {
+      const spread = .6 + .4 * smooth((age - (side === hand ? .24 : .13)) / .54);
+      const x = side * size * spread * (1 + side * hand * .035);
+      return margin.map(([a, b, c, d]) => [x * a, size * b, x * c, size * (d + .05 * side * c)]);
+    };
+    const left = half(-1);
+    const right = half(1);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    for (const segment of left) ctx.quadraticCurveTo(...segment);
+    for (let i = right.length - 1; i >= 0; i -= 1) {
+      const [, , x, y] = right[i - 1] || [0, 0, 0, 0];
+      ctx.quadraticCurveTo(right[i][0], right[i][1], x, y);
+    }
+    ctx.closePath();
+    const wash = ctx.createLinearGradient(-size * .72, -size * .25, size * .68, -size * .58);
+    wash.addColorStop(0, '#dce6c866');
+    wash.addColorStop(.36, '#a1b99a44');
+    wash.addColorStop(.53, '#597d6b99');
+    wash.addColorStop(.82, '#bdcfaf66');
+    wash.addColorStop(1, '#f4f1ea55');
+    ctx.fillStyle = wash;
+    ctx.fill();
+    ctx.strokeStyle = '#e2e7d5';
+    ctx.lineWidth = size > 44 ? 1.15 : .9;
+    ctx.stroke();
+    ctx.clip();
+
+    // Five ribs with feathered cuts, like a burin lifting off the silver.
+    const ribs = [[0, -1.1], [-.65, -.76], [.65, -.73], [-.78, -.24], [.79, -.18]];
+    for (const [i, [x, y]] of ribs.entries()) {
+      const reveal = smooth((age - .11 - i * .055) / .49);
+      const angle = Math.atan2(y, x);
+      const reach = Math.hypot(x, y) * size;
+      const bow = (i % 2 ? 1 : -1) * size * .065;
+      ctx.save();
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(reach * reveal / 2, bow * reveal, reach * reveal, 2 * bow * reveal * (1 - reveal));
+      ctx.strokeStyle = i ? '#e2e9d6da' : '#fff9e9';
+      ctx.lineWidth = i ? .8 : 1.15;
+      ctx.stroke();
+      const cuts = size < 36 ? 3 : 5;
+      for (let k = 0; k < cuts; k += 1) {
+        const t = .22 + k * .62 / cuts;
+        const detail = smooth((age - .35 - t * .4) / .31);
+        if (!detail) continue;
+        const base = 2 * bow * t * (1 - t);
+        for (const side of [-1, 1]) {
+          const span = size * (.31 - .13 * t) * detail;
+          ctx.beginPath();
+          ctx.moveTo(t * reach, base);
+          ctx.quadraticCurveTo(t * reach + span * .67, base + side * span * .28,
+            t * reach + span * .85, base + side * span);
+          ctx.lineWidth = .55;
+          ctx.strokeStyle = side === hand ? '#f5f0dcb5' : '#e6eedb80';
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawCurl(ctx, origin, radius, side, age) {
+    if (age <= 0) return;
+    ctx.save();
+    ctx.translate(origin.x, origin.y);
+    ctx.rotate(Math.atan2(origin.ty, origin.tx));
+    ctx.scale(radius, radius * side);
+    // The tip coils inward while the root follows the direction of the shoot.
+    const curl = new Path2D('M0 0 C1 .08 1.45 2.1 2.85 1.86 C4.62 1.55 4.02 -.74 2.72 -.32 C1.62 .04 2.2 1.32 2.96 .97 C3.4 .76 3.22 .25 2.93 .36');
+    ctx.strokeStyle = '#dbe4ccea';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = .95 / radius;
+    ctx.setLineDash([13 * smooth(age), 15]);
+    ctx.stroke(curl);
+    ctx.restore();
+  }
+
+  function drawVine(ctx, path, size, bottom, right, desktop, progress) {
+    const shoot = progress / .8;
+    const ink = ctx.createLinearGradient(0, 0, desktop ? 0 : ctx.canvas.clientWidth, desktop ? bottom : 0);
+    ink.addColorStop(0, '#a4b29a55');
+    ink.addColorStop(.18, '#e6e9d2');
+    ink.addColorStop(.62, '#bdcfaf');
+    ink.addColorStop(1, '#efeeda');
+    trace(ctx, path, shoot, desktop ? 1.65 : 1.3, ink);
     if (progress <= 0) return;
-    const growth = progress * progress * (3 - 2 * progress);
-    context.save();
-    context.globalAlpha = growth;
-    context.rotate((1 - growth) * -0.2);
-    context.scale(0.12 + growth * 0.88, 0.5 + growth * 0.5);
-    const lobes = [
-      [-0.05, -0.02, -0.1, 0.18, -0.27, 0.14],
-      [-0.39, 0.14, -0.57, 0.04, -0.6, -0.1],
-      [-0.73, -0.11, -0.8, -0.19, -0.78, -0.27],
-      [-0.74, -0.34, -0.61, -0.37, -0.57, -0.4],
-      [-0.67, -0.46, -0.72, -0.63, -0.66, -0.72],
-      [-0.52, -0.74, -0.39, -0.65, -0.32, -0.64],
-      [-0.25, -0.88, -0.12, -1, 0.015, -1.09],
-      [0.16, -0.98, 0.29, -0.88, 0.33, -0.68],
-      [0.45, -0.72, 0.59, -0.8, 0.67, -0.71],
-      [0.73, -0.62, 0.69, -0.47, 0.6, -0.42],
-      [0.77, -0.4, 0.83, -0.3, 0.81, -0.2],
-      [0.77, -0.07, 0.61, -0.04, 0.54, 0.04],
-      [0.45, 0.15, 0.3, 0.19, 0.2, 0.13],
-      [0.09, 0.15, 0.07, -0.04, 0, 0],
-    ];
-    const blade = curve({ x: 0, y: 0 }, lobes.map((segment) => [
-      { x: segment[0] * size, y: segment[1] * size },
-      { x: segment[2] * size, y: segment[3] * size },
-      { x: segment[4] * size, y: segment[5] * size },
-    ]));
-    context.beginPath();
-    context.moveTo(0, 0);
-    // Fine teeth follow a full five-lobed blade, leaving the petiole notch smooth.
-    for (let step = 1; step <= 64; step += 1) {
-      const point = pointAt(blade, blade.length * step / 64);
-      const tooth = step > 4 && step < 60 && step % 2 ? size * (0.025 + Math.sin(step * 2.3) * 0.006) : 0;
-      context.lineTo(point.x + point.ty * tooth, point.y - point.tx * tooth);
-    }
-    context.closePath();
-    const wash = context.createLinearGradient(-size * 0.65, -size * 0.25, size * 0.55, -size * 0.95);
-    wash.addColorStop(0, "rgba(158, 185, 144, 0.07)");
-    wash.addColorStop(0.48, "rgba(158, 185, 144, 0.28)");
-    wash.addColorStop(1, "rgba(186, 205, 170, 0.09)");
-    context.fillStyle = wash;
-    context.fill();
-    context.strokeStyle = "rgba(186, 205, 170, 0.85)";
-    context.lineWidth = 0.9;
-    context.stroke();
+    const tip = pointAt(path, path.length * Math.min(1, shoot));
+    ctx.save();
+    ctx.globalAlpha = smooth(progress * 16) * smooth((.85 - progress) * 12);
+    ctx.beginPath();
+    ctx.arc(tip.x, tip.y, 1.7, 0, 2 * Math.PI);
+    ctx.strokeStyle = '#fff8d9';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
 
-    // Five main veins radiate from the petiole without crowding the leaf surface.
-    const folds = [
-      [[0, -0.01], [-0.04, -0.37, 0.06, -0.75, 0.015, -1]],
-      [[-0.015, -0.025], [-0.18, -0.29, -0.35, -0.53, -0.6, -0.67]],
-      [[-0.025, -0.02], [-0.26, -0.14, -0.49, -0.2, -0.7, -0.24]],
-      [[0.012, -0.025], [0.21, -0.28, 0.42, -0.56, 0.63, -0.66]],
-      [[0.025, -0.018], [0.26, -0.1, 0.56, -0.13, 0.72, -0.24]],
-    ];
-    for (const [index, [start, segment]] of folds.entries()) {
-      const reveal = clamp((growth - 0.28 - index * 0.035) / 0.4, 0, 1);
-      const fold = curve({ x: start[0] * size, y: start[1] * size }, [[
-        { x: segment[0] * size, y: segment[1] * size },
-        { x: segment[2] * size, y: segment[3] * size },
-        { x: segment[4] * size, y: segment[5] * size },
-      ]]);
-      stem(context, fold, index === 0 ? 0.85 : 0.65, reveal);
-    }
-    context.restore();
-  }
-
-  function drawVine(context, path, size, portraitBottom, portraitRight, desktop, progress) {
-    stem(context, path, 1, progress / 0.8);
-    const positions = desktop ? [0.12, 0.38, 0.65, 0.91] : [0.17, 0.49, 0.81];
-    for (const [index, fraction] of positions.entries()) {
-      const reveal = clamp((progress - fraction * 0.8) / 0.18, 0, 1);
-      if (!reveal) continue;
-      const point = pointAt(path, path.length * fraction);
-      const side = index % 2 ? -1 : 1;
-      const normal = { x: point.ty * side, y: -point.tx * side };
-      let height = size * [0.9, 1.12, 0.88, 1.02][index % 4];
-      if (point.y > portraitBottom) height = Math.min(height, 28);
-      const branch = height * (desktop ? 0.53 : 0.35);
-      const lean = height * [0.4, -0.28, 0.36, -0.2][index % 4];
+    // Each petiole sprouts only after the growing tip reaches its node.
+    const nodes = desktop ? [.09, .31, .53, .865] : [.135, .425, .71];
+    for (const [i, fraction] of nodes.entries()) {
+      const age = (progress - fraction * .8) / .29;
+      if (age <= 0) continue;
+      const p = pointAt(path, path.length * fraction);
+      const lower = desktop && i === 3;
+      const span = lower ? 29 : size * (desktop ? [.82, 1.08, .94] : [.91, .85, 1])[i];
+      const angle = desktop ? [1.05, -1.02, 1.94, -.64][i] : [-.54, 2.7, .48][i];
       const attach = {
-        x: point.x + normal.x * branch + point.tx * lean,
-        y: point.y + normal.y * branch + point.ty * lean,
+        x: p.x + span * (desktop ? [.5, -.5, .42, -.78] : [.3, -.26, .37])[i],
+        y: p.y + span * (desktop ? [.5, .58, .45, -.28] : [-.31, .33, -.25])[i],
       };
-      if (desktop) {
-        const clearance = height * 1.2 + 14;
-        if (point.y > portraitBottom) attach.y = Math.max(attach.y, portraitBottom + clearance);
-        else attach.x = Math.max(attach.x, portraitRight + clearance);
-      }
-      stem(context, curve(point, [[
-        { x: point.x + normal.x * branch * 0.12 + point.tx * lean, y: point.y + normal.y * branch * 0.12 + point.ty * lean },
-        { x: attach.x - point.tx * height * 0.25, y: attach.y - point.ty * height * 0.25 }, attach,
-      ]]), 0.8, reveal * 2);
-      context.save();
-      context.translate(attach.x, attach.y);
-      context.rotate(Math.atan2(normal.y, normal.x) + Math.PI / 2 + [-0.3, 0.34, -0.2, 0.24][index % 4]);
-      drawLeaf(context, height, clamp((reveal - 0.15) / 0.85, 0, 1));
-      context.restore();
-    }
-    for (const [index, fraction] of [0.23, 0.49, 0.73, 0.95].entries()) {
-      const reveal = clamp((progress - fraction * 0.8) / 0.15, 0, 1);
-      if (!reveal) continue;
-      const point = pointAt(path, path.length * fraction);
-      const side = index % 2 ? -1 : 1;
-      const normal = { x: point.ty * side, y: -point.tx * side };
-      const radius = size * 0.32;
-      const reach = radius * 1.6;
-      const center = { x: point.x + normal.x * reach, y: point.y + normal.y * reach };
-      if (desktop && point.y > portraitBottom) center.y = Math.max(center.y, portraitBottom + radius + 14);
-      const start = { x: center.x + point.tx * radius, y: center.y + point.ty * radius };
-      const curl = curve(point, [[
-        { x: point.x + point.tx * radius, y: point.y + point.ty * radius },
-        { x: start.x - normal.x * radius, y: start.y - normal.y * radius }, start,
+      if (desktop && !lower) attach.x = clamp(attach.x, right + 15 + span * 1.16, ctx.canvas.clientWidth - 7 - span * 1.16);
+      if (lower) attach.y = bottom + 55;
+      const branch = curve(p, [[
+        { x: p.x + p.tx * span * .4, y: p.y + p.ty * span * .4 },
+        { x: attach.x - Math.sin(angle) * span * .28, y: attach.y + Math.cos(angle) * span * .28 }, attach,
       ]]);
-      for (let angle = 0.1; angle <= Math.PI * 2.2; angle += 0.1) {
-        const r = radius * (1 - angle / (Math.PI * 2.8));
-        const x = center.x + point.tx * Math.cos(angle) * r + normal.x * Math.sin(angle) * r;
-        const y = center.y + point.ty * Math.cos(angle) * r + normal.y * Math.sin(angle) * r;
-        const previous = curl.points[curl.points.length - 1];
-        curl.length += Math.hypot(x - previous.x, y - previous.y);
-        curl.points.push({ x, y, distance: curl.length });
-      }
-      stem(context, curl, 0.75, reveal);
+      trace(ctx, branch, smooth(age * 4), 1.05, '#e1e7d0');
+      ctx.save();
+      ctx.translate(attach.x, attach.y);
+      ctx.rotate(angle);
+      drawLeaf(ctx, span, clamp((age - .24) / .76, 0, 1), i);
+      ctx.restore();
+    }
+    const curls = desktop ? [.16, .39, .59, .81, .955] : [.24, .555, .86];
+    for (const [i, fraction] of curls.entries()) {
+      const origin = pointAt(path, path.length * fraction);
+      const radius = desktop ? (fraction > .8 ? 12 : size * .36) : Math.min(10, path.length * .03);
+      drawCurl(ctx, origin, radius, i % 2 ? -1 : 1, (progress - fraction * .8) / .22);
     }
   }
 
@@ -278,7 +319,7 @@
         const left = imageBox.x;
         const gap = Math.min(left - 12, 310);
         const h = boneScene.height;
-        boneWidth = clamp(gap * 0.2, 24, 50);
+        boneWidth = clamp(gap * .27, 28, 68);
         bonePath = curve({ x: left - gap * 0.42, y: boneWidth / 2 + 12 }, [
           [{ x: left - gap * 0.9, y: h * 0.18 }, { x: left - gap * 0.08, y: h * 0.3 }, { x: left - gap * 0.46, y: h * 0.48 }],
           [{ x: left - gap * 0.88, y: h * 0.7 }, { x: left - gap * 0.78, y: h - 92 }, { x: left - gap * 0.35, y: h - 55 }],
@@ -293,14 +334,20 @@
           [{ x: right + space * 0.9, y: figureTop + 190 }, { x: right + space * 0.68, y: figureBottom + 70 }, { x: right + space * 0.14, y: figureBottom + 58 }],
           [{ x: right - 70, y: figureBottom + 15 }, { x: right - 250, y: figureBottom + 78 }, { x: right - 420, y: figureBottom + 45 }],
         ]);
-        leafSize = clamp(space * 0.25, 24, 58);
+        leafSize = clamp(space * .265, 25, 74);
       } else {
         const h = boneScene.height;
-        bonePath = curve({ x: 24, y: h * 0.65 }, [[{ x: width * 0.34, y: -2 }, { x: width * 0.65, y: h + 8 }, { x: width - 24, y: h * 0.38 }]]);
+        boneWidth = clamp(width * .1, 32, 44);
+        bonePath = curve({ x: 19, y: h * .61 }, [
+          [{ x: width * .22, y: h * .07 }, { x: width * .33, y: h * .48 }, { x: width * .48, y: h * .63 }],
+          [{ x: width * .71, y: h * .89 }, { x: width * .75, y: h * .1 }, { x: width - 18, y: h * .4 }],
+        ]);
         const v = vineScene.height;
-        vinePath = curve({ x: 24, y: v * 0.67 }, [[{ x: width * 0.3, y: v * 0.44 }, { x: width * 0.75, y: v * 0.38 }, { x: width - 24, y: v * 0.68 }]]);
-        boneWidth = width < 500 ? 23 : 29;
-        leafSize = width < 500 ? 28 : 32;
+        vinePath = curve({ x: 18, y: v * .54 }, [
+          [{ x: width * .19, y: v * .96 }, { x: width * .29, y: v * .31 }, { x: width * .46, y: v * .34 }],
+          [{ x: width * .62, y: v * .35 }, { x: width * .7, y: v * .95 }, { x: width - 22, y: v * .41 }],
+        ]);
+        leafSize = width < 500 ? 32 : 34;
       }
       Object.assign(models[0], { scene: boneScene, path: bonePath, size: boneWidth });
       Object.assign(models[1], {
