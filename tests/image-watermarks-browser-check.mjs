@@ -17,7 +17,7 @@ try {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.addInitScript(() => localStorage.setItem("belongs:intro-seen", "1"));
     for (const [file, suffix] of [["index.html", "2025-095-0294d8da2c.jpg"], ["player.html", "wing-25-2.jpg"]]) {
-      await page.goto(`file://${path.join(root, file)}`);
+      await page.goto(`file://${path.join(root, file)}?lang=zh`);
       await page.evaluate((suffix) => {
         const group = state.groups.find((group) => group.items.some((item) => item.image.endsWith(suffix)));
         if (!group) throw new Error(`Missing photo: ${suffix}`);
@@ -27,7 +27,7 @@ try {
       }, suffix);
       await page.waitForFunction(() => els.detailImage.complete && els.detailImage.naturalWidth > 0);
       const result = await page.evaluate(() => {
-        const img = els.detailImage, box = img.getBoundingClientRect(), dialog = els.dialog.getBoundingClientRect();
+        const img = els.detailImage, box = (img.closest('.player-photo') || img).getBoundingClientRect(), dialog = els.dialog.getBoundingClientRect();
         return { loaded: img.naturalWidth > 0, fit: getComputedStyle(img).objectFit, contained: box.left >= dialog.left - 1 && box.right <= dialog.right + 1, overflow: document.documentElement.scrollWidth > innerWidth + 1 };
       });
       assert.deepEqual(result, { loaded: true, fit: "contain", contained: true, overflow: false }, `${file} ${width}px: preserve the full watermarked frame`);

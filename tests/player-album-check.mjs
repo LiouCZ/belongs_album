@@ -120,6 +120,26 @@ async function assertPlayerAlbumRendersWingGallery(browser) {
   await views.first().click();
   assert.equal(await page.locator("#carouselCount").textContent(), "1 / 2");
   await page.locator("#closeDialog").click();
+
+  // #25's back starts in the first scan. #26's front ends in the second.
+  for (const [number, joinedSide] of [[25, 2], [26, 1]]) {
+    await page.getByRole('searchbox').fill(`羽翼 #${number}`);
+    await page.locator('.player-card').click();
+    for (const side of [2, 1, 2]) {
+      await views.nth(side - 1).click();
+      const parts = await page.locator('.detail figure > .player-photo img').evaluateAll(async images => {
+        await Promise.all(images.map(img => img.decode()));
+        return images.map(img => {
+          const box = img.parentElement.getBoundingClientRect();
+          return { file: img.src.split('/').pop(), top: box.top, bottom: box.bottom };
+        });
+      });
+      assert.deepEqual(parts.map(p => p.file), (side === joinedSide ? [1, 2] : [side]).map(i => `wing-${number}-${i}.jpg`));
+      if (side === joinedSide) assert.ok(Math.abs(parts[0].bottom - parts[1].top) < .1);
+      assert.equal(await page.locator('#detailImage').count(), 1);
+    }
+    await page.locator('#closeDialog').click();
+  }
   assert.deepEqual(errors, []);
 
   await page.close();

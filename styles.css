@@ -39,7 +39,7 @@
 }
 
 #collectionPhotos button[aria-pressed="true"] { border-color: var(--bg); }
-#collectionPhotos img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: contain; }
+#collectionPhotos .player-preview { aspect-ratio: 4/3; }
 .player-album .player-collection h2, .story-source-dialog .story-source-section h3 {
   font-family: Georgia, "Songti SC", "Songti TC", "Hiragino Mincho ProN", serif;
   font-weight: 400;
@@ -62,19 +62,65 @@
   display: none;
 }
 
-.player-collection-image {
+.player-collection-image, .player-preview {
   display: grid;
   min-width: 0;
   place-items: center;
-  background: var(--paper-2);
+  background: var(--bg);
+  position: relative;
+  container-type: size;
+  isolation: isolate;
   overflow: hidden;
 }
 
-.player-collection-image img {
+.player-card .thumb .player-preview { position: absolute; inset: 0; }
+.player-photo {
+  position: relative;
   display: block;
-  width: 100%;
-  height: 210px;
-  object-fit: contain;
+  aspect-ratio: var(--photo-ratio);
+  overflow: hidden;
+}
+
+:is(.player-collection-image, .player-preview) > .player-photo {
+  position: absolute;
+  width: min(100cqw, 100cqh * var(--photo-ratio));
+}
+
+:is(.player-collection-image, .player-preview) > .player-backdrop {
+  width: max(100cqw, 100cqh * var(--photo-ratio));
+  z-index: -1;
+  transform: scale(1.18);
+  filter: blur(15px) brightness(.72);
+  pointer-events: none;
+}
+
+.player-piece {
+  position: absolute;
+  inset-inline: 0;
+  overflow: hidden;
+}
+
+.player-photo .player-piece img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+}
+
+#playerAlbum ~ .detail figure { background: #292f30; padding: 0; gap: 0; }
+#playerAlbum ~ .detail .carousel-controls { margin-block: 12px; }
+.detail figure > .player-photo {
+  width: min(100%, (100svh - 180px) * var(--photo-ratio));
+  touch-action: manipulation;
+}
+.detail-lens:has(.player-photo) { overflow: hidden; }
+@media (min-width: 861px) {
+  .detail figure:has(> .player-photo) { container-type: size; }
+  .detail figure > .player-photo { width: min(100cqw, 100cqh * var(--photo-ratio)); }
+  .detail figure:has(.carousel-controls:not([hidden])) > .player-photo {
+    width: min(100cqw, (100cqh - 78px) * var(--photo-ratio));
+  }
 }
 
 .player-collection-copy {
@@ -168,10 +214,6 @@
     grid-template-columns: 112px minmax(0, 1fr);
     min-height: 150px;
     margin-bottom: 18px;
-  }
-
-  .player-collection-image img {
-    height: 150px;
   }
 
   .player-collection-copy {
@@ -1835,7 +1877,7 @@ body.view-list-page {
 }
 
 .official-album .card-body h3 {
-  font: 400 23px/1.35 Baskerville, Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  font: 400 20px/1.35 Baskerville, Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
   letter-spacing: .025em;
 }
 
@@ -1848,7 +1890,7 @@ body.view-list-page {
 }
 
 .official-album:lang(en) .card-body h3 { letter-spacing: normal; }
-.is-list-view .card-list h3 { font-size: 21px; }
+.is-list-view .card-list h3 { font-size: 18px; }
 
 .official-album .card-motifs {
   color: #50595b;
@@ -2124,7 +2166,7 @@ body.view-list-page {
   overflow: hidden;
 }
 
-.detail figure img.is-zoomed {
+.detail figure .is-zoomed {
   z-index: 1;
   transform: translate(var(--pan-x, 0px), var(--pan-y, 0px)) scale(2);
   transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
@@ -3930,7 +3972,7 @@ img:is([src$="/2021-006-fe92bb95be.jpg"], [src$="/2021-007-cceabb1e9e.jpg"],
   }
 
   .is-list-view .card-list h3 {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .is-list-view .card-list .card-motifs {

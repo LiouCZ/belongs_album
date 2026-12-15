@@ -15,7 +15,7 @@ const chromePath = process.env.CHROME_EXECUTABLE || "/Applications/Google Chrome
 async function openAlbum(browser, filename, options = {}) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, ...options });
   page.setDefaultTimeout(5000);
-  await page.goto(`file://${path.join(root, filename)}`);
+  await page.goto(`file://${path.join(root, filename)}?lang=zh`);
   if (filename === "index.html") await page.locator("#closeIntro").click();
   return page;
 }
@@ -26,19 +26,23 @@ async function run() {
     for (const filename of ["index.html", "player.html"]) {
       const page = await openAlbum(browser, filename);
       const card = page.locator(".gallery .card").first();
+      await card.scrollIntoViewIfNeeded();
       const box = await card.boundingBox();
       await page.mouse.move(box.x + 28, box.y + 30);
       assert.equal(await card.evaluate((element) => element.style.getPropertyValue("--glint-x")), "28px");
       assert.match(await card.evaluate((element) => getComputedStyle(element, "::after").backgroundImage), /radial-gradient/);
 
       await card.click();
-      const image = page.locator("#detailImage");
+      const image = page.locator(filename === 'player.html' ? '.detail figure > .player-photo' : '#detailImage');
       await image.waitFor({ state: "visible" });
+      await page.locator('#detailImage').evaluate(img => img.decode());
       const imageBox = await image.boundingBox();
       await page.mouse.move(imageBox.x + imageBox.width / 2, imageBox.y + imageBox.height / 2);
       const lens = page.locator("#detailLens");
       assert.equal(await lens.isVisible(), true);
-      assert.match(await lens.evaluate((element) => getComputedStyle(element).backgroundImage), /url\(/);
+      if (filename === 'player.html') {
+        assert.equal(await lens.locator('img').getAttribute('src'), await page.locator('#detailImage').getAttribute('src'));
+      } else assert.match(await lens.evaluate((element) => getComputedStyle(element).backgroundImage), /url\(/);
       await page.locator("#closeDialog").click();
       assert.equal(await lens.isVisible(), false);
       await page.close();
@@ -55,7 +59,7 @@ async function run() {
     const mobile = await openAlbum(browser, "player.html", { hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
     const mobileCard = mobile.locator(".gallery .card").first();
     await mobileCard.click();
-    const mobileImage = mobile.locator("#detailImage");
+    const mobileImage = mobile.locator(".detail figure > .player-photo");
     const mobileBox = await mobileImage.boundingBox();
     const tapX = mobileBox.x + mobileBox.width / 2;
     const tapY = mobileBox.y + mobileBox.height / 2;
@@ -74,7 +78,7 @@ async function run() {
     await reduced.mouse.move(reducedBox.x + 28, reducedBox.y + 30);
     assert.equal(await reducedCard.evaluate((element) => element.style.getPropertyValue("--glint-x")), "");
     await reducedCard.click();
-    await reduced.locator("#detailImage").hover();
+    await reduced.locator(".detail figure > .player-photo").hover();
     assert.equal(await reduced.locator("#detailLens").isVisible(), false);
     await reduced.close();
   } finally {

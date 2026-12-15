@@ -346,7 +346,8 @@ function renderCollectionSpotlight() {
   const cover = groups[0];
   els.collectionSpotlight.hidden = !cover;
   if (!cover) return;
-  els.collectionCover.src = cover.thumb;
+  if (window.PlayerPhotos) window.PlayerPhotos.show(els.collectionCover, cover.items[0], "");
+  else els.collectionCover.src = cover.thumb;
   els.collectionTitle.textContent = t(state.collection === "all" ? "玩家分享合集" : state.collection);
   const imageCount = groups.reduce((total, group) => total + group.imageCount, 0);
   els.collectionCount.textContent = t("{count} 组作品 · {images} 张图片", { count: groups.length, images: imageCount });
@@ -370,7 +371,7 @@ function renderCards(items) {
       return `
       <article class="card player-card" tabindex="0" role="button" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(t("查看 {title}", { title: copy.title }))}">
         <div class="thumb${coverStamps(item).length ? " has-cover-stamps" : ""}">
-          <img src="${escapeHtml(item.thumb)}" alt="${escapeHtml(copy.title)}" loading="lazy" width="${item.thumbWidth}" height="${item.thumbHeight}" />
+          ${window.PlayerPhotos?.preview(item.items[0], copy.title) ?? `<img src="${escapeHtml(item.thumb)}" alt="${escapeHtml(copy.title)}" loading="lazy" />`}
           ${coverStampsHtml(item)}
           ${item.imageCount > 1 ? `<span class="image-count">${t("{count} 张", { count: item.imageCount })}</span>` : ""}
         </div>
@@ -599,12 +600,20 @@ function sourceRange(group) {
   return min === max ? `${min}` : `${min}-${max}`;
 }
 
+let detailSurface = els.detailImage;
+
 function renderDetailImage() {
   if (!state.activeGroup) return;
   resetImageInspection();
   const item = state.activeGroup.items[state.activeImageIndex];
-  els.detailImage.src = item.image;
-  els.detailImage.alt = workCopy(state.activeGroup).title;
+  const title = workCopy(state.activeGroup).title;
+  if (window.PlayerPhotos) {
+    detailSurface = window.PlayerPhotos.show(els.detailImage, item, title, true);
+    imageLens.replaceChildren();
+  } else {
+    els.detailImage.src = item.image;
+    els.detailImage.alt = title;
+  }
   els.carouselCount.textContent = `${state.activeImageIndex + 1} / ${state.activeGroup.imageCount}`;
   els.carouselControls.hidden = state.activeGroup.imageCount <= 1;
   updatePhotoSelection();
@@ -667,7 +676,7 @@ function renderDetailCopy(group) {
       photos.hidden = group.imageCount < 2;
       photos.innerHTML = photos.hidden ? "" : group.items.map((item, index) => `
         <button type="button" data-photo="${index}">
-          <img src="${escapeHtml(item.thumb)}" alt="${escapeHtml(workCopy(group).title)} · ${index + 1} / ${group.imageCount}" />
+          ${window.PlayerPhotos.preview(item, `${workCopy(group).title} · ${index + 1} / ${group.imageCount}`)}
         </button>`).join("");
       updatePhotoSelection();
     }
@@ -768,11 +777,8 @@ function resetImageInspection() {
   if (!imageLens || !els.detailFigure) return;
   imageLens.hidden = true;
   els.detailFigure.classList.remove("is-image-zoomed");
-  els.detailImage.classList.remove("is-zoomed");
-  els.detailImage.style.removeProperty("--zoom-x");
-  els.detailImage.style.removeProperty("--zoom-y");
-  els.detailImage.style.removeProperty("--pan-x");
-  els.detailImage.style.removeProperty("--pan-y");
+  detailSurface.classList.remove("is-zoomed");
+  for (const prop of ["--zoom-x", "--zoom-y", "--pan-x", "--pan-y"]) detailSurface.style.removeProperty(prop);
   lastImageTap = null;
   imageDrag = null;
   imagePanX = 0;
@@ -781,7 +787,7 @@ function resetImageInspection() {
 
 function updateImageLens(event) {
   if (!imageLens || !inspectMedia.matches || !els.detailImage.complete || !els.detailImage.naturalWidth) return;
-  const imageRect = els.detailImage.getBoundingClientRect();
+  const imageRect = detailSurface.getBoundingClientRect();
   const figureRect = els.detailFigure.getBoundingClientRect();
   const size = Math.min(152, imageRect.width, imageRect.height);
   if (size < 90) return;
@@ -792,25 +798,37 @@ function updateImageLens(event) {
   imageLens.style.height = `${size}px`;
   imageLens.style.left = `${imageRect.left - figureRect.left + Math.max(0, Math.min(x - size / 2, imageRect.width - size))}px`;
   imageLens.style.top = `${imageRect.top - figureRect.top + Math.max(0, Math.min(y - size / 2, imageRect.height - size))}px`;
-  imageLens.style.backgroundImage = `url(${JSON.stringify(els.detailImage.currentSrc)})`;
-  imageLens.style.backgroundSize = `${imageRect.width * zoom}px ${imageRect.height * zoom}px`;
-  imageLens.style.backgroundPosition = `${size / 2 - x * zoom}px ${size / 2 - y * zoom}px`;
+  if (window.PlayerPhotos) {
+    if (!imageLens.firstChild) {
+      const copy = detailSurface.cloneNode(true);
+      copy.querySelector('[id]').removeAttribute('id');
+      imageLens.append(copy);
+    }
+    const copy = imageLens.firstChild;
+    copy.style.width = `${imageRect.width * zoom}px`;
+    copy.style.height = `${imageRect.height * zoom}px`;
+    copy.style.transform = `translate(${size / 2 - x * zoom}px, ${size / 2 - y * zoom}px)`;
+  } else {
+    imageLens.style.backgroundImage = `url(${JSON.stringify(els.detailImage.currentSrc)})`;
+    imageLens.style.backgroundSize = `${imageRect.width * zoom}px ${imageRect.height * zoom}px`;
+    imageLens.style.backgroundPosition = `${size / 2 - x * zoom}px ${size / 2 - y * zoom}px`;
+  }
   imageLens.hidden = false;
 }
 
 function toggleTouchZoom(event) {
   if (!els.detailFigure) return;
-  if (els.detailImage.classList.contains("is-zoomed")) {
+  if (detailSurface.classList.contains("is-zoomed")) {
     resetImageInspection();
     return;
   }
-  const rect = els.detailImage.getBoundingClientRect();
+  const rect = detailSurface.getBoundingClientRect();
   zoomOriginX = Math.max(0, Math.min((event.clientX - rect.left) / rect.width, 1));
   zoomOriginY = Math.max(0, Math.min((event.clientY - rect.top) / rect.height, 1));
-  els.detailImage.style.setProperty("--zoom-x", `${zoomOriginX * 100}%`);
-  els.detailImage.style.setProperty("--zoom-y", `${zoomOriginY * 100}%`);
+  detailSurface.style.setProperty("--zoom-x", `${zoomOriginX * 100}%`);
+  detailSurface.style.setProperty("--zoom-y", `${zoomOriginY * 100}%`);
   els.detailFigure.classList.add("is-image-zoomed");
-  els.detailImage.classList.add("is-zoomed");
+  detailSurface.classList.add("is-zoomed");
 }
 
 function bindImageInspection() {
@@ -825,27 +843,29 @@ function bindImageInspection() {
   });
 
   els.detailImage.draggable = false;
-  els.detailImage.addEventListener("pointermove", (event) => {
+  const inspection = window.PlayerPhotos ? els.detailFigure : els.detailImage;
+  inspection.addEventListener("pointermove", (event) => {
+    if (!imageDrag && !detailSurface.contains(event.target)) { imageLens.hidden = true; return; }
     if (imageDrag && event.pointerId === imageDrag.pointerId) {
       if (Math.hypot(event.clientX - imageDrag.x, event.clientY - imageDrag.y) > 8) imageDrag.moved = true;
-      const width = els.detailImage.offsetWidth;
-      const height = els.detailImage.offsetHeight;
+      const width = detailSurface.offsetWidth;
+      const height = detailSurface.offsetHeight;
       imagePanX = Math.max(-(width * (1 - zoomOriginX)), Math.min(width * zoomOriginX, imageDrag.panX + event.clientX - imageDrag.x));
       imagePanY = Math.max(-(height * (1 - zoomOriginY)), Math.min(height * zoomOriginY, imageDrag.panY + event.clientY - imageDrag.y));
-      els.detailImage.style.setProperty("--pan-x", `${imagePanX}px`);
-      els.detailImage.style.setProperty("--pan-y", `${imagePanY}px`);
+      detailSurface.style.setProperty("--pan-x", `${imagePanX}px`);
+      detailSurface.style.setProperty("--pan-y", `${imagePanY}px`);
       return;
     }
     updateImageLens(event);
   });
-  els.detailImage.addEventListener("pointerleave", () => { imageLens.hidden = true; });
-  els.detailImage.addEventListener("pointerdown", (event) => {
-    if (event.pointerType !== "touch" || !els.detailImage.classList.contains("is-zoomed")) return;
+  inspection.addEventListener("pointerleave", () => { imageLens.hidden = true; });
+  inspection.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch" || !detailSurface.contains(event.target) || !detailSurface.classList.contains("is-zoomed")) return;
     imageDrag = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, panX: imagePanX, panY: imagePanY, moved: false };
-    els.detailImage.setPointerCapture(event.pointerId);
+    detailSurface.setPointerCapture(event.pointerId);
   });
-  els.detailImage.addEventListener("pointerup", (event) => {
-    if (event.pointerType !== "touch") return;
+  inspection.addEventListener("pointerup", (event) => {
+    if (event.pointerType !== "touch" || !detailSurface.contains(event.target)) return;
     if (imageDrag?.moved) {
       imageDrag = null;
       lastImageTap = null;
@@ -861,7 +881,7 @@ function bindImageInspection() {
       lastImageTap = { time: now, x: event.clientX, y: event.clientY };
     }
   });
-  els.detailImage.addEventListener("pointercancel", () => { imageDrag = null; lastImageTap = null; imageLens.hidden = true; });
+  inspection.addEventListener("pointercancel", () => { imageDrag = null; lastImageTap = null; imageLens.hidden = true; });
   inspectMedia.addEventListener("change", () => { imageLens.hidden = true; });
 }
 

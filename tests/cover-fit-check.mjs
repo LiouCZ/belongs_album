@@ -46,16 +46,28 @@ try {
       const url = new URL(`file://${path.join(root, route.split("?")[0])}`);
       url.search = route.split("?")[1] || "";
       url.searchParams.set("view", view);
+      url.searchParams.set("lang", "zh");
       await page.goto(url.href);
       if (await page.locator("#closeIntro").isVisible()) await page.locator("#closeIntro").click();
-      const photos = page.locator("#gallery .thumb img");
+      const photos = page.locator(route === "player.html" ? "#gallery .thumb .player-photo:not(.player-backdrop)" : "#gallery .thumb img");
       assert.ok(await photos.count() > 0, `${route}: gallery must contain real covers`);
       for (const photo of await photos.all()) {
         await photo.scrollIntoViewIfNeeded();
-        await photo.evaluate((image) => image.decode());
-        const fit = await photo.evaluate((image) => {
+        const fit = await photo.evaluate(async (image) => {
+          const scans = image.matches('img') ? [image] : [...image.querySelectorAll('img')];
+          await Promise.all(scans.map(scan => scan.decode()));
           const frame = image.closest(".thumb").getBoundingClientRect();
           const box = image.getBoundingClientRect();
+          if (image.matches('.player-photo')) {
+            return box.width > 0 && box.height > 0 && box.left >= frame.left - 1 && box.right <= frame.right + 1
+              && box.top >= frame.top - 1 && box.bottom <= frame.bottom + 1 && scans.length > 0 && scans.every(scan => {
+                const source = scan.getBoundingClientRect();
+                const part = scan.parentElement.getBoundingClientRect();
+                return getComputedStyle(scan.parentElement).overflow === 'hidden' && source.left <= part.left + 1
+                  && source.right >= part.right - 1 && source.top <= part.top + 1 && source.bottom >= part.bottom - 1
+                  && Math.abs(source.width / source.height - scan.naturalWidth / scan.naturalHeight) < .02;
+              });
+          }
           if (image.closest('.official-album:not(.is-list-view)') && image.closest('.gallery').clientWidth >= 372) {
             if (image.src.endsWith('/2021-001-aca3e4ea91.jpg')) return getComputedStyle(image).objectPosition === '50% 100%';
             if (getComputedStyle(image).clipPath !== 'none') return box.width >= frame.width && box.height >= frame.height

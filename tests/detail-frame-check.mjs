@@ -67,7 +67,7 @@ async function checkPage(browser, filename, viewport) {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   try {
-    await page.goto(`file://${path.join(root, filename)}`);
+    await page.goto(`file://${path.join(root, filename)}?lang=zh`);
     if (filename === "index.html") {
       await page.locator("#closeIntro").click();
       await page.locator("#searchInput").fill("2026年11月6日");
@@ -79,7 +79,7 @@ async function checkPage(browser, filename, viewport) {
     await checkFrame(detail, close);
     if (viewport.width <= 860) {
       assert.equal(await close.evaluate((button) => button.getBoundingClientRect().bottom
-        <= document.querySelector("#detailImage").getBoundingClientRect().top), true,
+        <= document.querySelector(".detail figure > .player-photo, #detailImage").getBoundingClientRect().top), true,
       "mobile close control must sit above the image without covering it");
     }
     assert.equal(await page.locator("#detailImage").evaluate((image) => getComputedStyle(image).objectFit), "contain");
@@ -90,7 +90,14 @@ async function checkPage(browser, filename, viewport) {
       const article = page.locator("#articleDialog");
       const closeArticle = page.locator("#closeArticle");
       await checkFrame(article, closeArticle);
-      await page.locator("#articleDialog img").evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
+      for (const photo of await article.locator('img').all()) {
+        await photo.scrollIntoViewIfNeeded();
+        await photo.evaluate(async img => {
+          if (!img.hasAttribute('src')) await new Promise(resolve => img.addEventListener('load', resolve, { once: true }));
+          await img.decode();
+        });
+      }
+      await article.evaluate(dialog => { dialog.scrollTop = 0; });
       await screenshot(page, `${filename}-${viewport.width}x${viewport.height}-article`);
       await article.evaluate((node) => { node.scrollTop = node.scrollHeight; });
       assert.equal(await closeArticle.evaluate((node) => {
