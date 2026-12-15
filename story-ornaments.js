@@ -46,13 +46,112 @@
     return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, tx: (b.x - a.x) / length, ty: (b.y - a.y) / length };
   }
 
+  // A single chased link, drawn at print resolution and reused along the curve.
+  // The opposing hooks taper at the tips and meet around a pierced teardrop.
+  function silverLink(texture) {
+    const tile = document.createElement('canvas');
+    tile.width = 360;
+    tile.height = 480;
+    const ctx = tile.getContext('2d');
+    ctx.scale(4, 4);
+    ctx.translate(0, 60);
+    const hook = new Path2D('M62 0 C83 -15 77 -42 58 -51 C37 -62 15 -48 13 -26 C23 -45 40 -50 54 -40 C67 -31 67 -13 52 0 Z');
+    const drop = new Path2D('M0 0 C24 -2 39 -13 53 -12 Q66 -11 72 0 Q66 11 53 12 C39 13 24 2 0 0 Z M20 0 C36 -1 53 -13 60 0 C53 13 36 1 20 0 Z');
+    const metal = ctx.createLinearGradient(10, -45, 76, -12);
+    for (const [stop, color] of [[0, '#535958'], [.18, '#e6e1d4'], [.35, '#fffdf4'], [.55, '#999e97'], [.8, '#eee8d7'], [1, '#737970']]) {
+      metal.addColorStop(stop, color);
+    }
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    function chase(shape) {
+      ctx.strokeStyle = '#242c2e';
+      ctx.lineWidth = 2.6;
+      ctx.stroke(shape);
+      ctx.fillStyle = metal;
+      ctx.fill(shape, 'evenodd');
+    }
+    for (const side of [1, -1]) {
+      ctx.save();
+      ctx.scale(1, side);
+      chase(hook);
+      ctx.strokeStyle = '#fffcee';
+      ctx.lineWidth = 2;
+      ctx.stroke(new Path2D('M18 -36 C35 -63 79 -55 72 -19'));
+      ctx.strokeStyle = '#495053';
+      ctx.stroke(new Path2D('M28 -43 C51 -53 75 -25 54 -2'));
+      ctx.restore();
+    }
+    chase(drop);
+    ctx.strokeStyle = '#fff9e8';
+    ctx.lineWidth = 1.8;
+    ctx.stroke(new Path2D('M9 0 C34 -3 52 -21 67 -3 M37 4 Q53 11 59 2'));
+    // Let the photographed silver texture break up the polished edges only.
+    ctx.globalCompositeOperation = 'source-atop';
+    ctx.globalAlpha = .26;
+    ctx.drawImage(texture, -3, -65, 92, 124);
+    return tile;
+  }
+
+  function desktopSpine(scene, left, gap, width) {
+    const h = scene.height;
+    // Follow the sketch margin, then taper into the whitespace under the quote.
+    return curve({ x: left - gap * .43, y: width / 2 + 10 }, [
+      [{ x: left - gap * 1.08, y: h * .18 }, { x: left - gap * .03, y: h * .32 }, { x: left - gap * .51, y: h * .52 }],
+      [{ x: left - gap * .88, y: h * .68 }, { x: left - gap * .92, y: h - 108 }, { x: left - gap * .34, y: h - 55 }],
+      [{ x: left + 65, y: h + 12 }, { x: left + 220, y: h - 106 }, { x: left + 394, y: h - 65 }],
+      [{ x: left + 496, y: h - 41 }, { x: left + 554, y: h - 30 }, { x: left + 648, y: h - 76 }],
+    ]);
+  }
+
+  function infinityPath(scene, width) {
+    const h = scene.height;
+    const x = scene.width / 2;
+    const y = h / 2;
+    const a = Math.min(x - width * .62 - 9, 232);
+    const b = Math.min(h / 2 - width * .58 - 6, a * .39);
+    const loopStart = { x: x - a, y };
+    // Four mirrored arcs meet tangentially, with two passes through the centre.
+    const turn = 1.44 * b;
+    const slope = 1.2 * b;
+    const mid = { x, y };
+    const path = curve(loopStart, [
+      [{ x: x - a, y: y + turn }, { x: x - a * .53, y: y + slope }, mid],
+      [{ x: x + a * .53, y: y - slope }, { x: x + a, y: y - turn }, { x: x + a, y }],
+      [{ x: x + a, y: y + turn }, { x: x + a * .53, y: y + slope }, mid],
+      [{ x: x - a * .53, y: y - slope }, { x: x - a, y: y - turn }, loopStart],
+    ]);
+    const crossings = path.points.filter(p => p.x === x && p.y === y);
+    return {
+      ...path, crossing: crossings[1].distance,
+      turn: (crossings[0].distance + crossings[1].distance) / 2,
+    };
+  }
+
   function drawBones(context, image, path, width, progress) {
     const aspect = image.width / image.height;
-    const thickness = (t) => width * (1 - .82 * Math.pow(t, 1.45));
-    const front = progress * (path.length + width * .55);
-    // Advance by local pitch so the photographed hooks interlock down to the tail.
+    const thickness = (t) => width * (1 - .8 * Math.pow(t, 1.26));
+    const end = path.length;
+    const front = progress * (end + width * .55);
+    const bridgeStart = path.crossing == null ? Infinity : path.crossing - width;
+    let bridged = false;
+    // The tip of one teardrop seats in the previous link's shoulders.
     let distance = width * aspect / 2;
-    while (distance < Math.min(front, path.length)) {
+    while (distance < Math.min(front, end)) {
+      if (!bridged && front > bridgeStart && distance >= path.turn) {
+        // Cut a narrow channel through the lower strand before laying the upper links.
+        context.save();
+        context.globalCompositeOperation = 'destination-out';
+        context.lineWidth = thickness(path.crossing / path.length) + 4;
+        context.lineCap = 'round';
+        context.beginPath();
+        for (let d = bridgeStart; d <= Math.min(front, path.crossing + width); d += 1) {
+          const p = pointAt(path, d);
+          context.lineTo(p.x, p.y);
+        }
+        context.stroke();
+        context.restore();
+        bridged = true;
+      }
       const height = thickness(distance / path.length);
       const unitWidth = height * aspect;
       const reveal = smooth((front - distance) / unitWidth);
@@ -60,15 +159,15 @@
       // A bend travels along the newest joints and settles behind the tip.
       const phase = (front - distance) / width;
       const wave = Math.sin(phase * 1.55) * Math.exp(-phase * .36) * (1 - smooth((progress - .8) / .2));
-      const shift = height * .14 * wave;
+      const shift = height * .09 * wave;
       context.save();
       context.globalAlpha = reveal;
       context.translate(point.x - point.ty * shift, point.y + point.tx * shift);
-      context.rotate(Math.atan2(point.ty, point.tx) - .11 * wave);
+      context.rotate(Math.atan2(point.ty, point.tx) - .09 * wave);
       context.drawImage(image, -unitWidth / 2, -height / 2, unitWidth, height);
       context.restore();
-      const nextHeight = thickness(Math.min(1, (distance + unitWidth * .81) / path.length));
-      distance += (height + nextHeight) * .5 * aspect * .81;
+      const nextHeight = thickness(Math.min(1, (distance + unitWidth * .78) / path.length));
+      distance += (height + nextHeight) * .5 * aspect * .78;
     }
   }
 
@@ -287,7 +386,7 @@
   }
 
   async function initialize() {
-    const bone = await load("snake-bone");
+    const bone = silverLink(await load("snake-bone"));
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const models = hosts.map((host) => ({ host, progress: 0, elapsed: 0, lastTime: null, visible: false }));
     let frame = 0;
@@ -311,20 +410,14 @@
       const desktop = width >= 1024;
       const boneScene = prepare(0, openingBox, desktop ? imageBox.y - 16 : introBox.bottom + 12, portraitBox.y - 12, width);
       const vineScene = prepare(1, portraitBox, desktop ? imageBox.y + 72 : portraitBox.bottom + 12, portraitBox.bottom + 100, width);
-      let bonePath;
+      const gap = Math.min(imageBox.x - 12, 310);
+      const boneWidth = desktop ? clamp(gap * .32, 32, 78) : clamp(width * .098, 32, 47);
+      const bonePath = desktop
+        ? desktopSpine(boneScene, imageBox.x, gap, boneWidth)
+        : infinityPath(boneScene, boneWidth);
       let vinePath;
-      let boneWidth;
       let leafSize;
       if (desktop) {
-        const left = imageBox.x;
-        const gap = Math.min(left - 12, 310);
-        const h = boneScene.height;
-        boneWidth = clamp(gap * .27, 28, 68);
-        bonePath = curve({ x: left - gap * 0.42, y: boneWidth / 2 + 12 }, [
-          [{ x: left - gap * 0.9, y: h * 0.18 }, { x: left - gap * 0.08, y: h * 0.3 }, { x: left - gap * 0.46, y: h * 0.48 }],
-          [{ x: left - gap * 0.88, y: h * 0.7 }, { x: left - gap * 0.78, y: h - 92 }, { x: left - gap * 0.35, y: h - 55 }],
-          [{ x: left + 70, y: h - 20 }, { x: left + 260, y: h - 70 }, { x: left + 440, y: h - 36 }],
-        ]);
         const right = portraitBox.right;
         const space = Math.min(width - right - 12, 310);
         const figureTop = portraitBox.y - vineScene.top;
@@ -336,12 +429,6 @@
         ]);
         leafSize = clamp(space * .265, 25, 74);
       } else {
-        const h = boneScene.height;
-        boneWidth = clamp(width * .1, 32, 44);
-        bonePath = curve({ x: 19, y: h * .61 }, [
-          [{ x: width * .22, y: h * .07 }, { x: width * .33, y: h * .48 }, { x: width * .48, y: h * .63 }],
-          [{ x: width * .71, y: h * .89 }, { x: width * .75, y: h * .1 }, { x: width - 18, y: h * .4 }],
-        ]);
         const v = vineScene.height;
         vinePath = curve({ x: 18, y: v * .54 }, [
           [{ x: width * .19, y: v * .96 }, { x: width * .29, y: v * .31 }, { x: width * .46, y: v * .34 }],

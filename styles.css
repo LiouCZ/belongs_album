@@ -2746,7 +2746,7 @@ img:is([src$="/2021-006-fe92bb95be.jpg"], [src$="/2021-007-cceabb1e9e.jpg"],
   position: relative;
   width: min(100%, 780px);
   margin: 0 auto;
-  padding: 20px 0 104px;
+  padding: 20px 0 148px;
 }
 
 .story-ornament {
@@ -2769,7 +2769,11 @@ img:is([src$="/2021-006-fe92bb95be.jpg"], [src$="/2021-007-cceabb1e9e.jpg"],
 }
 
 .story-ornament--bone {
-  opacity: 0.64;
+  opacity: 0.9;
+}
+
+@media (max-width: 1023px) {
+  .story-main .philosophy-opening { padding-bottom: clamp(190px, 51vw, 242px); }
 }
 
 .story-ornament--vine {
