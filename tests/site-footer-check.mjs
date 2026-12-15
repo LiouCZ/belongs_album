@@ -15,7 +15,9 @@ async function checkFooter(browser, filename, width) {
   const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto(`file://${path.join(root, filename)}`);
+  const url = new URL(`file://${path.join(root, filename)}`);
+  url.searchParams.set("lang", "zh");
+  await page.goto(url.href);
   if (await page.locator("#closeIntro").isVisible()) await page.locator("#closeIntro").click();
 
   const footer = page.getByRole("contentinfo", { name: "品牌落款" });

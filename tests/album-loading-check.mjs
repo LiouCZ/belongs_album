@@ -15,6 +15,9 @@ function load({ width = 1440, storage = new Map(), blocked = false, player = fal
   const nodes = new Map([...ids, ...(player ? ["playerAlbum"] : [])].map((id) => [id, {
     innerHTML: "", textContent: "", hidden: false, value: "", handlers: {},
     classList: { toggle() {} },
+    matches() { return false; },
+    querySelector() { return null; },
+    scrollIntoView() {},
     setAttribute() {},
     addEventListener(type, handler) { this.handlers[type] = handler; },
     showModal() { this.open = true; },

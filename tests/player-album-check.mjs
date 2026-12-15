@@ -39,13 +39,14 @@ async function assertHomeLinksToPlayerAlbum(browser) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = await collectPageErrors(page);
 
-  await page.goto(`file://${path.join(root, "index.html")}`);
+  await page.goto(`file://${path.join(root, "index.html")}?lang=zh`);
+  if (await page.locator("#closeIntro").isVisible()) await page.locator("#closeIntro").click();
 
   const officialLink = page.getByRole("link", { name: "官方画册" });
   const playerLink = page.getByRole("link", { name: "玩家分享" });
   await expectVisible(officialLink, "official album nav link should be visible");
   await expectVisible(playerLink, "player album nav link should be visible");
-  assert.equal(await playerLink.getAttribute("href"), "player.html");
+  assert.equal(await playerLink.getAttribute("href"), "player.html?lang=zh");
   assert.deepEqual(errors, []);
 
   await page.close();
@@ -55,7 +56,7 @@ async function assertPlayerAlbumRendersWingGallery(browser) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = await collectPageErrors(page);
 
-  await page.goto(`file://${path.join(root, "player.html")}`);
+  await page.goto(`file://${path.join(root, "player.html")}?lang=zh`);
 
   assert.equal(await page.locator("h1").textContent(), "BELONGS B&K");
   assert.equal(await page.locator(".brand-description").textContent(), "玩家分享合集");
@@ -113,6 +114,11 @@ async function assertPlayerAlbumRendersWingGallery(browser) {
   assert.equal(await page.locator("#carouselCount").textContent(), "1 / 2");
   await page.locator("#nextImage").click();
   assert.equal(await page.locator("#carouselCount").textContent(), "2 / 2");
+  const views = page.locator("#collectionPhotos button");
+  assert.equal(await views.count(), 2);
+  assert.equal(await views.last().getAttribute("aria-pressed"), "true");
+  await views.first().click();
+  assert.equal(await page.locator("#carouselCount").textContent(), "1 / 2");
   await page.locator("#closeDialog").click();
   assert.deepEqual(errors, []);
 
@@ -129,7 +135,7 @@ async function assertPlayerControlsResponsive(browser) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     page.setDefaultTimeout(5000);
     const errors = await collectPageErrors(page);
-    await page.goto(`file://${path.join(root, "player.html")}`);
+    await page.goto(`file://${path.join(root, "player.html")}?lang=zh`);
     const search = page.getByRole("searchbox");
     const select = page.getByRole("combobox", { name: "每页显示数量" });
     assert.equal(await page.locator("#collectionSpotlight").evaluate((node) => getComputedStyle(node).backgroundColor),

@@ -73,6 +73,7 @@ const els = {
   releaseNav: document.querySelector("#releaseNav"),
   collectionFilter: document.querySelector("#collectionFilter"),
   yearFilter: document.querySelector("#yearFilter"),
+  archiveOrder: document.querySelector("#archiveOrder"),
   playerAlbum: document.querySelector("#playerAlbum"),
   collectionSpotlight: document.querySelector("#collectionSpotlight"),
   collectionCover: document.querySelector("#collectionCover"),
@@ -178,12 +179,12 @@ function sortOfficialGroups(groups) {
     if (explicitDateKey !== undefined) previousDateKey = explicitDateKey;
     return { group, dateKey: explicitDateKey ?? previousDateKey ?? Number(group.year) * 10000 };
   }).sort((a, b) => a.dateKey - b.dateKey || a.group.sourceIndex - b.group.sourceIndex)
-    .map(({ group }) => group);
+    .map(({ group, dateKey }) => ({ ...group, dateKey }));
 }
 
-function groupDate(group, includeYear = false) {
+function groupDate(group) {
   if (group.datePrecision === "year" || group.date === group.year) return t("{year} 年", { year: group.year });
-  return `${displayDate(group.date)}${includeYear && !english() ? ` · ${group.year}` : ""}`;
+  return displayDate(group.date);
 }
 
 function searchableText(group) {
@@ -288,6 +289,7 @@ function renderScopeFilters() {
     if (!state.categories.includes(state.category)) state.category = "all";
   }
   renderYearFilter(years);
+  window.BelongsEdition?.renderYears(years);
 }
 
 function setReleaseType(type, updateUrl = false) {
@@ -350,7 +352,18 @@ function renderCollectionSpotlight() {
   els.collectionCount.textContent = t("{count} 组作品 · {images} 张图片", { count: groups.length, images: imageCount });
 }
 
+function archiveCardCopy(group, copy) {
+  const article = state.articles.get(group.articleId);
+  const theme = articleTheme(article).replace(/^—+|—+$/g, "").trim();
+  const { motifs } = formatWorkCaption(group, copy);
+  const meta = [groupDate(group), theme].filter(Boolean).join(" · ");
+  return `<p class="meta">${escapeHtml(meta)}</p>
+    <h3>${window.BelongsReading.headingHtml(copy.title)}</h3>
+    ${motifs.length ? `<p class="card-motifs">${escapeHtml(motifs.join(" · "))}</p>` : ""}`;
+}
+
 function renderCards(items) {
+  window.BelongsEdition?.sync();
   if (els.playerAlbum) {
     els.gallery.innerHTML = items.map((item) => {
       const copy = workCopy(item);
@@ -377,11 +390,8 @@ function renderCards(items) {
       <article class="card card-list ${item.articleId ? "curated-card" : ""}" tabindex="0" role="button" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(t("查看 {title}", { title: copy.title }))}">
         <div class="thumb${coverStamps(item).length ? " has-cover-stamps" : ""}"><img src="${escapeHtml(item.thumb)}" alt="${escapeHtml(copy.title)}" loading="lazy" width="${item.thumbWidth}" height="${item.thumbHeight}" />${coverStampsHtml(item)}</div>
         <div class="card-body">
-          <p class="meta">${escapeHtml(groupDate(item))}</p>
           <div class="list-details">
-            <span class="list-count">${escapeHtml(item.year)} · ${t("{count} 张", { count: item.imageCount })}</span>
-            <h3>${window.BelongsReading.headingHtml(copy.title)}</h3>
-            ${copy.caption || usesCaptionPlaceholder(item) ? `<p class="excerpt">${escapeHtml(excerpt(copy.caption))}</p>` : ""}
+            ${archiveCardCopy(item, copy)}
           </div>
           <svg class="list-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </div>
@@ -402,9 +412,7 @@ function renderCards(items) {
             ${item.imageCount > 1 ? `<span class="image-count">${t("{count} 张", { count: item.imageCount })}</span>` : ""}
           </div>
           <div class="card-body">
-            <p class="meta">${escapeHtml(groupDate(item, true))}</p>
-            <h3>${window.BelongsReading.headingHtml(copy.title)}</h3>
-            ${copy.caption || usesCaptionPlaceholder(item) ? `<p class="excerpt">${escapeHtml(excerpt(copy.caption))}</p>` : ""}
+            ${archiveCardCopy(item, copy)}
           </div>
         </article>
       `;
@@ -539,6 +547,12 @@ function applyFilters() {
   });
   renderCategoryFilter(matching);
   state.filtered = matching.filter((item) => state.category === "all" || item.categories.includes(state.category));
+  if (els.archiveOrder?.value === "desc") {
+    // Sort before pagination. Keep equal dates stable and year-only records last within each year.
+    state.filtered.sort((a, b) => Number(b.year) - Number(a.year)
+      || Number(a.datePrecision === "year") - Number(b.datePrecision === "year")
+      || b.dateKey - a.dateKey);
+  }
   state.page = Math.min(Math.max(1, state.page), totalPages());
 
   els.visibleCount.textContent = state.filtered.length;
@@ -591,6 +605,15 @@ function renderDetailImage() {
   els.detailImage.alt = workCopy(state.activeGroup).title;
   els.carouselCount.textContent = `${state.activeImageIndex + 1} / ${state.activeGroup.imageCount}`;
   els.carouselControls.hidden = state.activeGroup.imageCount <= 1;
+  updatePhotoSelection();
+}
+
+function updatePhotoSelection() {
+  const photos = document.querySelector("#collectionPhotos");
+  if (!photos) return;
+  Array.from(photos.children).forEach((button, index) => {
+    button.setAttribute("aria-pressed", String(index === state.activeImageIndex));
+  });
 }
 
 function moveDetailImage(delta) {
@@ -599,20 +622,23 @@ function moveDetailImage(delta) {
   renderDetailImage();
 }
 
-function renderDetailCaption(group) {
-  const copy = workCopy(group);
+function formatWorkCaption(group, copy) {
   const caption = copy.caption || (usesCaptionPlaceholder(group) ? t("无文字说明") : "");
   const article = state.articles.get(group.articleId);
   const work = article?.works.find((candidate) => candidate.id === group.items[0].workId);
-  const result = window.BelongsReading.format(caption, {
+  return window.BelongsReading.format(caption, {
     id: group.items[0].workId || group.items[0].id,
     language: language(),
     source: copy.sourceCaption,
     theme: work ? articleTheme(article).trim() : "",
     trustedSpecs: Boolean(work),
   });
+}
+
+function renderDetailCaption(group) {
+  const result = formatWorkCaption(group, workCopy(group));
   els.detailCaption.innerHTML = result.html;
-  els.detailCaption.hidden = !caption;
+  els.detailCaption.hidden = !result.html;
   els.dialog.classList.toggle("detail--long", result.long);
 }
 
@@ -634,10 +660,20 @@ function renderDetailCopy(group) {
   if (els.playerAlbum) {
     els.detailMeta.textContent = t(group.collection);
     els.detailIndex.textContent = t("第 {index} 组 · {images} 张图片", { index: String(group.index).padStart(2, "0"), images: group.imageCount });
+    const photos = document.querySelector("#collectionPhotos");
+    if (photos) {
+      photos.hidden = group.imageCount < 2;
+      photos.innerHTML = photos.hidden ? "" : group.items.map((item, index) => `
+        <button type="button" data-photo="${index}">
+          <img src="${escapeHtml(item.thumb)}" alt="${escapeHtml(workCopy(group).title)} · ${index + 1} / ${group.imageCount}" />
+        </button>`).join("");
+      updatePhotoSelection();
+    }
   } else {
-    els.detailMeta.textContent = `${groupDate(group, true)} · ${releaseLabel(group.releaseType)}`;
+    els.detailMeta.textContent = `${groupDate(group)} · ${releaseLabel(group.releaseType)}`;
     els.detailIndex.textContent = t("{year} 第 {index} 组 · {images} 张图片 · 全集 Item {range}", { year: group.year, index: String(group.index).padStart(3, "0"), images: group.imageCount, range: sourceRange(group) });
     els.openArticle.hidden = !group.articleId;
+    window.BelongsEdition?.related(group);
   }
   renderDetailCaption(group);
 }
@@ -828,6 +864,16 @@ function bindImageInspection() {
 }
 
 function bindEvents() {
+  els.archiveOrder?.addEventListener("change", () => {
+    state.page = 1;
+    applyFilters();
+  });
+  document.querySelector("#collectionPhotos")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-photo]");
+    if (!button) return;
+    state.activeImageIndex = Number(button.dataset.photo);
+    renderDetailImage();
+  });
   bindImageInspection();
   if (els.releaseNav) {
     els.releaseNav.addEventListener("click", (event) => {
@@ -874,9 +920,10 @@ function bindEvents() {
       els.pageSizeSelect.value = String(state.pageSize);
       return;
     }
+    const firstVisibleIndex = (state.page - 1) * state.pageSize;
     state.pageSize = size;
     try { window.localStorage.setItem(pageSizeStorageKey, String(size)); } catch {}
-    state.page = 1;
+    state.page = Math.floor(firstVisibleIndex / size) + 1;
     applyFilters();
   });
 
@@ -907,8 +954,12 @@ function bindEvents() {
   }
 
   function goToPage(page) {
+    const keyboard = els.pagination.matches(":focus-within") && els.pagination.querySelector(":focus-visible");
     state.page = Math.min(Math.max(1, page), totalPages());
     applyFilters();
+    const firstCard = els.gallery.querySelector(".card");
+    if (keyboard) firstCard?.focus({ preventScroll: true });
+    els.gallery.scrollIntoView({ block: "start" });
   }
 
   els.firstPage.addEventListener("click", () => goToPage(1));
@@ -938,6 +989,14 @@ function bindEvents() {
 
   els.prevImage.addEventListener("click", () => moveDetailImage(-1));
   els.nextImage.addEventListener("click", () => moveDetailImage(1));
+  els.dialog.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      if (!state.activeGroup || state.activeGroup.imageCount < 2) return;
+      event.preventDefault();
+      moveDetailImage(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
   els.closeDialog.addEventListener("click", closeDetail);
   if (els.openArticle) {
     els.openArticle.addEventListener("click", () => {
@@ -980,7 +1039,7 @@ async function init() {
   if (els.categorySelect) {
     state.groups = state.groups.map((group) => ({ ...group, categories: window.BELONGS_CATEGORIES.forGroup(group) }));
   }
-  state.filtered = state.items;
+  state.filtered = state.groups;
   const collections = [...new Set(state.groups.map((group) => group.collection))];
   if (els.playerAlbum && collections.length === 1) state.collection = collections[0];
   const query = new URLSearchParams(window.location.search).get("q");
@@ -989,6 +1048,7 @@ async function init() {
     els.searchInput.value = query;
   }
   if (els.releaseNav) state.releaseType = normalizeReleaseType(new URLSearchParams(window.location.search).get("release"));
+  window.BelongsEdition?.init();
   if (els.viewSwitch) setView(new URLSearchParams(window.location.search).get("view"));
   renderScopeFilters();
   renderDiscovery();
@@ -998,6 +1058,7 @@ async function init() {
 window.addEventListener?.("belongs:language-change", () => {
   if (!state.groups.length) return;
   const scrollY = window.scrollY;
+  window.BelongsEdition?.refresh();
   renderScopeFilters();
   if (els.viewSwitch) setView(state.view);
   applyFilters();

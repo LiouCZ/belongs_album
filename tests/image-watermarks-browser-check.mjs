@@ -35,6 +35,16 @@ try {
       if (file === "index.html") {
         await page.evaluate(() => { closeDetail(); openArticle([...state.articles.keys()][0]); });
         await page.locator(".article-work-images img").first().waitFor();
+        // The article observer assigns src only as each photograph approaches the viewport.
+        for (const photo of await page.locator(".article-work-images img").all()) {
+          await photo.scrollIntoViewIfNeeded();
+          await photo.evaluate((img) => new Promise((resolve, reject) => {
+            if (img.complete && img.naturalWidth) return resolve();
+            img.addEventListener("load", resolve, { once: true });
+            img.addEventListener("error", () => reject(new Error(`Failed to load ${img.src}`)), { once: true });
+          }));
+        }
+        await page.locator("#articleDialog").evaluate((dialog) => { dialog.scrollTop = 0; });
         await page.waitForFunction(() => [...els.articleBody.querySelectorAll("img")].every((img) => img.complete && img.naturalWidth));
         if (screenshots) await page.screenshot({ path: path.join(screenshots, `article-${width}.png`) });
       }

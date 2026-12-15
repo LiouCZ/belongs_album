@@ -32,7 +32,7 @@ async function checkPage(browser, file, width, view = "grid") {
   page.setDefaultTimeout(5000);
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto(`file://${path.join(root, file)}${view === "list" ? "?view=list" : ""}`);
+  await page.goto(`file://${path.join(root, file)}?lang=zh${view === "list" ? "&view=list" : ""}`);
   if (file === "index.html") await page.locator("#closeIntro").click();
   assert.equal(await page.locator("#gallery .card").count(), width <= 680 ? 5 : 10);
   assert.equal(await page.locator("#pageSizeSelect").inputValue(), width <= 680 ? "5" : "10");
@@ -65,7 +65,11 @@ async function checkPage(browser, file, width, view = "grid") {
   }
 
   const firstCardId = await page.locator("#gallery .card").first().getAttribute("data-id");
-  await page.locator('#pageNumbers [data-page="2"]').click();
+  await page.keyboard.press("Enter");
+  assert.ok(await page.locator('#gallery .card').first().evaluate((card) => {
+    const top = card.getBoundingClientRect().top;
+    return document.activeElement === card && top >= document.querySelector('.album-navigation').getBoundingClientRect().bottom && top < innerHeight;
+  }), "keyboard pagination puts the first card in view below navigation");
   assert.match(await page.locator("#pageInfo").textContent(), /第 2 \/ /);
   assert.equal(await page.locator("#firstPage").isEnabled(), true);
   assert.equal(await page.locator('#pageNumbers [aria-current="page"]').textContent(), "2");
@@ -107,11 +111,24 @@ async function checkPage(browser, file, width, view = "grid") {
   await page.locator("#pageSizeSelect").selectOption("25");
   assert.equal(await page.locator('#pageNumbers [aria-current="page"]').textContent(), "1");
   await page.locator("#nextPage").click();
+  const anchor = await page.locator("#gallery .card").first().getAttribute("data-id");
+  await page.locator("#pageSizeSelect").selectOption("10");
+  assert.equal(await page.locator(`#gallery [data-id="${anchor}"]`).count(), 1, "keep the previous first work on the current page");
   await page.locator("#searchInput").fill(file === "index.html" ? "2026年9月11日" : "羽翼 #21");
   assert.equal(await page.locator("#pageNumbers [data-page]").count(), 1);
   assert.equal(await page.locator("#lastPage").isDisabled(), true);
   assert.equal(await page.locator('#pageNumbers [aria-current="page"]').textContent(), "1");
   await assertPaginationFits(page);
+  await page.locator("#searchInput").fill(file === "index.html" ? "侘寂之美" : "羽翼 #21");
+  await page.locator("#gallery .card").first().click();
+  const initialImage = await page.locator("#detailImage").getAttribute("src");
+  const caption = await page.locator("#detailCaption").textContent();
+  await page.keyboard.press("ArrowRight");
+  assert.notEqual(await page.locator("#detailImage").getAttribute("src"), initialImage);
+  assert.equal(await page.locator("#detailCaption").textContent(), caption);
+  await page.keyboard.press("ArrowLeft");
+  assert.equal(await page.locator("#detailImage").getAttribute("src"), initialImage);
+  await page.locator("#closeDialog").click();
   await page.locator("#searchInput").fill("no-matching-album-entry");
   assert.equal(await page.locator("#pagination").isHidden(), true);
   assert.equal(await page.locator("#emptyState").isVisible(), true);

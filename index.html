@@ -8,9 +8,11 @@
     <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-white.png" media="(prefers-color-scheme: dark)" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="i18n.css" />
+    <link rel="stylesheet" href="edition.css" />
     <script src="locales/en/ui.js"></script>
     <script src="locales/en/works.js"></script>
     <script src="locales/en/regular-works.js"></script>
+    <script src="locales/en/story.js"></script>
     <script src="locales/zh-Hant.js"></script>
     <script src="locales/ja.js"></script>
     <script src="i18n.js"></script>
@@ -64,7 +66,36 @@
       </nav>
     </div>
 
-    <main class="official-album" id="albumMain">
+    <section id="latestIssue" hidden data-i18n-content aria-labelledby="issueTheme">
+      <div class="issue-heading">
+        <span id="issueDate"></span>
+        <a href="#albumMain" id="archiveJump"></a>
+      </div>
+      <button class="issue-photo" type="button"><img fetchpriority="high" alt="" /></button>
+      <div class="issue-notes">
+        <h2 id="issueTheme"></h2>
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="issueTitle"></h3>
+          <div id="issueDescription"></div>
+        </div>
+        <div class="issue-links">
+          <button type="button" id="issueDetail"></button>
+          <button type="button" id="issueArticle"></button>
+        </div>
+      </div>
+      <div class="issue-turn">
+        <button type="button" data-step="-1">←</button>
+        <span id="issueNumber"></span>
+        <button type="button" data-step="1">→</button>
+      </div>
+      <div id="issueStrip"></div>
+    </section>
+
+    <main class="official-album" id="albumMain" tabindex="-1">
+      <div class="archive-index" data-i18n-content>
+        <h2 id="archiveTitle"></h2>
+        <div id="archiveYears"></div>
+      </div>
       <nav class="release-nav" id="releaseNav" aria-label="官方作品分类">
         <a href="index.html" data-release-type="regular" aria-current="page">常规发售</a>
         <a href="index.html?release=invited" data-release-type="invited">邀约作品</a>
@@ -141,6 +172,10 @@
             <span id="totalCount">0</span>
             <span class="stats-unit">组</span>
           </div>
+          <select id="archiveOrder" aria-label="时间排序">
+            <option value="asc">最早在前</option>
+            <option value="desc">最新在前</option>
+          </select>
           <div class="view-switch" id="viewSwitch" role="group" aria-label="展示方式">
             <button type="button" data-view="grid" aria-label="网格视图" title="网格视图" aria-pressed="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
@@ -215,9 +250,12 @@
         <article>
           <div class="detail-meta" id="detailMeta"></div>
           <h2 id="detailTitle"></h2>
-          <p class="detail-index" id="detailIndex"></p>
           <div class="detail-caption" id="detailCaption"></div>
-          <button class="detail-article-link" id="openArticle" type="button" hidden>查看整篇图文 ↗</button>
+          <div class="detail-links">
+            <button class="detail-article-link" id="openArticle" type="button" hidden>查看整篇图文 ↗</button>
+            <a id="detailStory" data-i18n-content hidden></a>
+          </div>
+          <p class="detail-index" id="detailIndex"></p>
         </article>
       </div>
     </dialog>
@@ -237,6 +275,8 @@
 
     <script src="data/items.js"></script>
     <script src="data/curated-official.js"></script>
+    <script src="data/story-catalog.js"></script>
+    <script src="edition.js"></script>
     <script src="album-categories.js"></script>
     <script src="reading-layout.js"></script>
     <script src="app.js"></script>

@@ -461,3 +461,6 @@ setupStorySketch();
 renderFeatures();
 renderYearFilter();
 renderCatalog();
+const requestedStory = new URLSearchParams(location.search).get("story");
+const linkedStory = stories.find(story => story.key === requestedStory);
+if (linkedStory) openSource(linkedStory);

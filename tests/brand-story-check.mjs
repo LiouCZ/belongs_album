@@ -97,14 +97,15 @@ async function run() {
   try {
     for (const pageName of ["index.html", "player.html"]) {
       const page = await browser.newPage();
-      await page.goto(`file://${path.join(root, pageName)}`);
-      assert.equal(await page.getByRole("link", { name: "品牌故事" }).getAttribute("href"), "brand-story.html");
+      await page.goto(`file://${path.join(root, pageName)}?lang=zh`);
+      if (await page.locator("#closeIntro").isVisible()) await page.locator("#closeIntro").click();
+      assert.equal(await page.getByRole("link", { name: "品牌故事" }).getAttribute("href"), "brand-story.html?lang=zh");
       await page.close();
     }
 
     for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 900 }, { width: 1024, height: 900 }, { width: 768, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 720 }]) {
       const page = await browser.newPage({ viewport });
-      await page.goto(`file://${path.join(root, "brand-story.html")}`);
+      await page.goto(`file://${path.join(root, "brand-story.html")}?lang=zh`);
       assert.equal(await page.locator("h1").textContent(), "BELONGS B&K");
       assert.equal(await page.locator(".brand-description").textContent(), "手作银饰 · 创作与影像");
       assert.equal(await page.title(), "BELONGS B&K | 品牌故事");
@@ -229,7 +230,7 @@ async function run() {
       await page.close();
     }
     const touch = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-    await touch.goto(`file://${path.join(root, "brand-story.html")}`);
+    await touch.goto(`file://${path.join(root, "brand-story.html")}?lang=zh`);
     const male = touch.getByRole("button", { name: "与 binbin 打招呼" });
     const female = touch.getByRole("button", { name: "与 Lydia 打招呼" });
     await male.tap();

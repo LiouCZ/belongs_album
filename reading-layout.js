@@ -110,6 +110,7 @@
       }
     }
     const inferred = new Map();
+    const motifs = [];
     const verifiedSpecs = new Set();
     // Infer bare fields only inside the verified type / elements / specification structure.
     for (let index = 0; index < lines.length; index += 1) {
@@ -220,6 +221,9 @@
             after = lines[index + 1].after;
             count += 1;
           }
+          if ((derived && label === localizedLabel("元素")) || current.original.match(field)?.[2] === "元素") {
+            motifs.push(value.trim());
+          }
           const syntax = prefix ? `<span class="reading-syntax" aria-hidden="true">${escape(prefix)}</span>` : "";
           const term = derived ? `<dt data-label="${escape(label)}${translated ? ":" : "："}" aria-label="${escape(label)}"></dt>`
             : `<dt>${syntax}${escape(label + colon)}</dt>`;
@@ -246,7 +250,7 @@
     }
     flush();
     if (suffix) output.push(`\n\n<p class="detail-theme reading-theme">${escape(theme)}</p>`);
-    return { html: output.join(""), long: raw.length > 240, verse: autoVerse || verseEnd > 0 };
+    return { html: output.join(""), long: raw.length > 240, verse: autoVerse || verseEnd > 0, motifs };
   }
 
   window.BelongsReading = Object.freeze({ title, headingHtml, format, anchors });

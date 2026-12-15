@@ -620,6 +620,39 @@ legend em,
   font-weight: 500;
 }
 
+@media screen {
+  body:not(.is-exporting) {
+    --ink: #111315;
+    --page: #f4f1ea;
+    --text: #353d3f;
+    --line: #c9c4b8;
+    --line-strong: #5f696b;
+    --muted: #60686a;
+    --gold: #5f696b;
+    --gold-dark: #414b4d;
+    --shadow: none;
+    background: var(--page);
+  }
+  body:not(.is-exporting) .vip-hero { padding-block: 14px 12px; }
+  body:not(.is-exporting) :is(.brand-subtitle, .hero-note) { color: var(--muted); }
+  body:not(.is-exporting) .form-card {
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  body:not(.is-exporting) .section-title span {
+    background: var(--gold);
+    box-shadow: none;
+    border-radius: 50%;
+  }
+  body:not(.is-exporting) .section-title h2 {
+    font-family: Georgia, "Songti SC", "Songti TC", "Hiragino Mincho ProN", serif;
+    font-weight: 500;
+  }
+}
+
 body.is-exporting .back-link,
 body.is-exporting .rules-link,
 body.is-exporting .action-row,

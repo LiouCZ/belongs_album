@@ -2,6 +2,9 @@
 // Contextual character choices are reviewed; see locales/README.md.
 window.BELONGS_LOCALES ||= {};
 window.BELONGS_LOCALES["zh-Hant"] = {
+  "最新发售": "最新發售", "时间档案": "時間檔案", "相关手记": "相關手記",
+  "上一件": "上一件", "下一件": "下一件",
+  "时间排序": "時間排序", "最早在前": "最早在前", "最新在前": "最新在前",
   "BELONGS B&K | 官方画册": "BELONGS B&K | 官方畫冊",
   "BELONGS B&K | 玩家分享": "BELONGS B&K | 玩家分享",
   "BELONGS B&K | 品牌故事": "BELONGS B&K | 品牌故事",

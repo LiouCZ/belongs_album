@@ -65,7 +65,15 @@ try {
       await page.locator("#searchInput").fill("梦想与现实");
       assert.equal(await page.locator("#gallery .card").count(), 1);
       assert.equal(await page.locator("#gallery .card h3").textContent(), "2.狗牌");
-      assert.match(await page.locator("#gallery .card .excerpt").textContent(), /梦想与现实/);
+      const card = page.locator("#gallery .card");
+      assert.doesNotMatch(await card.innerText(), /梦想与现实|材质/);
+      await card.click();
+      assert.match(await page.locator("#detailCaption").textContent(), /梦想与现实/);
+      await page.locator("#closeDialog").click();
+      await page.locator("#searchInput").fill("2026年12月4日");
+      const pendant = page.locator("#gallery .card").filter({ hasText: "合心牌" });
+      assert.deepEqual(await pendant.locator(".card-body").innerText().then(text => text.split(/\n+/)),
+        ["2026年12月4日 · 祝福与羁绊", "合心牌", "金信使 金沙漏 唐草 羽翼"]);
     }
     assert.deepEqual(errors, []);
     console.log(`PASS all ${audit.count} reading layouts preserve text and fit ${width}px; special works, grid/list and original images`);

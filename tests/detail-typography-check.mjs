@@ -51,9 +51,13 @@ async function checkOfficial(browser, width) {
       assert.equal(await caption.locator(".detail-theme").count(), 1);
       assert.equal(await caption.evaluate((node) => getComputedStyle(node).fontSize), "16px");
       assert.equal(await caption.evaluate((node) => getComputedStyle(node).lineHeight), "30.4px");
-      assert.equal(await page.locator("#detailTitle").evaluate((node) => getComputedStyle(node).borderBottomWidth), "1px");
+      assert.equal(await page.locator("#detailTitle").evaluate((node) => getComputedStyle(node).borderBottomWidth), "0px");
       assert.match(await page.locator("#detailTitle").evaluate((node) => getComputedStyle(node).fontFamily), /Songti/);
-      assert.equal(await page.locator("#detailTitle").evaluate((node) => getComputedStyle(node).fontSize), width <= 680 ? "22px" : "26px");
+      assert.ok(await page.locator("#detailTitle").evaluate((title) => {
+        const size = node => parseFloat(getComputedStyle(node).fontSize);
+        return [...title.parentElement.querySelectorAll(".detail-meta, .detail-index, .detail-caption, dt, dd, .reading-theme")]
+          .every(node => size(title) > size(node));
+      }), "the piece title should lead the detail typography");
       if (width <= 680) assert.equal(await page.locator("#detailDialog article").evaluate((node) => getComputedStyle(node).paddingLeft), "22px");
       assert.equal(await page.locator("#detailImage").evaluate((node) => getComputedStyle(node).objectFit), "contain");
       await assertDetailFits(page);

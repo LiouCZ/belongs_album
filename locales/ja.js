@@ -2,6 +2,9 @@
 // Reviewed against the Chinese source; see locales/README.md for maintenance.
 window.BELONGS_LOCALES ||= {};
 window.BELONGS_LOCALES["ja"] = {
+  "最新发售": "最新の作品", "时间档案": "年代別アーカイブ", "相关手记": "関連する制作ノート",
+  "上一件": "前の作品", "下一件": "次の作品",
+  "时间排序": "日付順", "最早在前": "古い順", "最新在前": "新しい順",
   "BELONGS B&K | 官方画册": "BELONGS B&K | 公式作品集",
   "BELONGS B&K | 玩家分享": "BELONGS B&K | コレクターの作品",
   "BELONGS B&K | 品牌故事": "BELONGS B&K | ブランドストーリー",

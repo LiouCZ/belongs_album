@@ -13,7 +13,11 @@ if (nav) {
   trigger.type = "button";
   trigger.title = "Belongs 印记";
   trigger.setAttribute("aria-label", "打开 Belongs 印记");
-  trigger.textContent = "✧";
+  const mark = document.createElement("img");
+  mark.src = "assets/belongs-stamp.svg";
+  mark.alt = "";
+  mark.width = mark.height = 22;
+  trigger.append(mark);
 
   nav.insertAdjacentElement(Math.random() < 0.5 ? "beforebegin" : "afterend", trigger);
 

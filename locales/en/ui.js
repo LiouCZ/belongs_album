@@ -1,6 +1,9 @@
 (() => {
   const en = window.BELONGS_EN ||= {};
   Object.assign(en.text ||= {}, {
+    "最新发售": "Latest release", "时间档案": "Archive by year", "相关手记": "Related journal entry",
+    "上一件": "Previous piece", "下一件": "Next piece",
+    "时间排序": "Sort by date", "最早在前": "Oldest first", "最新在前": "Newest first",
     "BELONGS B&K | 官方画册": "BELONGS B&K | Official Album",
     "BELONGS B&K | 玩家分享": "BELONGS B&K | Collector Stories",
     "BELONGS B&K | 品牌故事": "BELONGS B&K | Brand Story",
