@@ -53,7 +53,7 @@ try {
       const page = await browser.newPage({ viewport: { width, height: 1000 } });
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
-      await page.goto(`file://${path.join(root, "index.html")}?view=${view}`);
+      await page.goto(`file://${path.join(root, "index.html")}?view=${view}&lang=zh`);
       if (await page.locator("#closeIntro").isVisible()) await page.locator("#closeIntro").click();
       const count = await page.evaluate(() => {
         const tagged = state.groups.filter((group) => group.coverStamps.length);

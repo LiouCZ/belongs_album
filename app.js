@@ -404,9 +404,11 @@ function renderCards(items) {
     .map(
       (item) => {
         const copy = workCopy(item);
+        const needsMatte = Math.abs(item.thumbWidth / item.thumbHeight - 1.5) > 0.015;
+        const matte = needsMatte ? ` style="--frame-image:url(${escapeHtml(JSON.stringify(item.thumb))})"` : "";
         return `
         <article class="card ${item.articleId ? "curated-card" : ""}" tabindex="0" role="button" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(t("查看 {title}", { title: copy.title }))}">
-          <div class="thumb${coverStamps(item).length ? " has-cover-stamps" : ""}">
+          <div class="thumb${coverStamps(item).length ? " has-cover-stamps" : ""}"${matte}>
             <img src="${escapeHtml(item.thumb)}" alt="${escapeHtml(copy.title)}" loading="lazy" width="${item.thumbWidth}" height="${item.thumbHeight}" />
             ${coverStampsHtml(item)}
             ${item.imageCount > 1 ? `<span class="image-count">${t("{count} 张", { count: item.imageCount })}</span>` : ""}

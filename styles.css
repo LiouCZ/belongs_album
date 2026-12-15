@@ -2459,7 +2459,9 @@ body.view-list-page {
   object-fit: contain;
 }
 
-/* Let each archive photograph set the height of its own frame. */
+/* One column keeps the natural photograph. Two 180px columns plus a 12px gap
+   are the first layout where adjacent covers need a common baseline. */
+.official-album:not(.is-list-view) .gallery { container-type: inline-size; }
 .official-album:not(.is-list-view) .thumb {
   aspect-ratio: auto;
   background: transparent;
@@ -2503,6 +2505,40 @@ img:is([src$="/2021-006-fe92bb95be.jpg"], [src$="/2021-007-cceabb1e9e.jpg"],
 }
 .official-album:not(.is-list-view) .thumb:has(img[src$="/2021-006-fe92bb95be.jpg"]) {
   margin: -2.35% -2.2% -2.5% -1.85%;
+}
+@container (min-width: 372px) {
+  #gallery .card .thumb {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    margin: 0;
+    background: var(--paper-2);
+  }
+  #gallery .thumb img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: contain;
+  }
+  /* 启程 has open sky above the bracelet. Anchor the crop to the signature. */
+  #gallery .thumb img[src$="/2021-001-aca3e4ea91.jpg"] {
+    object-fit: cover;
+    object-position: center bottom;
+  }
+  #gallery .thumb[style]::before {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    background: var(--frame-image) center / cover;
+    filter: blur(14px) brightness(.75);
+  }
+  /* Align the visible part of each scanned print, including the signature. */
+  #gallery .thumb img:is([src$="/2021-002-788d71b651.jpg"], [src$="/2021-006-fe92bb95be.jpg"]) {
+    inset: auto auto -4% 0;
+    height: auto;
+    transform-origin: center bottom;
+    transform: scale(1.069);
+  }
+  #gallery .thumb img[src$="/2021-006-fe92bb95be.jpg"] { transform: scale(1.043); }
 }
 .is-list-view .thumb, .story-image-link {
   display: grid;
